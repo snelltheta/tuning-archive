@@ -2,11 +2,11 @@
 
 A free, playable encyclopedia of musical tunings for **tuningarchive.com**. Every page has a keyboard you can play, the computed numbers behind the sound, and downloadable Scala (`.scl`) and AnaMark (`.tun`) files.
 
-The site has 258 pages:
+The site has 281 pages:
 
 - 68 EDO pages (5 to 72)
-- 101 scale pages across 12, 15, 16, 17, 19, 22, 24, 26, 31, 41, 53 and 72 EDO
-- 25 chords
+- 115 scale pages across 12, 15, 16, 17, 19, 22, 24, 26, 31, 41, 53 and 72 EDO
+- 34 chords
 - 18 just intonation and historical tunings
 - 23 world tunings
 - 10 concept pages
@@ -65,7 +65,7 @@ Each page's intro lives in `content/`:
 | Concept | `content/learn/cents.md` |
 | Hub | `content/hubs/edo.md` |
 
-All 258 were drafted by the build agent and start with:
+All 281 were drafted by the build agent and start with:
 
 ```md
 ---

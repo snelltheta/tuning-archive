@@ -1,6 +1,6 @@
 {
  "/": {
-  "hash": "4cdec55da21e4fd8",
+  "hash": "935a643e7c6f7669",
   "date": "2026-12-21"
  },
  "/about/": {
@@ -8,15 +8,15 @@
   "date": "2026-12-21"
  },
  "/chords/": {
-  "hash": "8b98dbf9a76f7c9d",
+  "hash": "ad5627c662c995fe",
   "date": "2026-12-21"
  },
  "/chords/add-nine/": {
-  "hash": "7da915259a647017",
+  "hash": "70721419c82f40e6",
   "date": "2026-12-21"
  },
  "/chords/added-sixth/": {
-  "hash": "1f42781156f7e44b",
+  "hash": "02117c1341f76ae5",
   "date": "2026-12-21"
  },
  "/chords/augmented-triad/": {
@@ -28,7 +28,7 @@
   "date": "2026-12-21"
  },
  "/chords/dominant-ninth/": {
-  "hash": "58b7d21a8bbd89d1",
+  "hash": "3dfbc2377aa3f440",
   "date": "2026-12-21"
  },
  "/chords/dominant-seventh-5-limit/": {
@@ -40,7 +40,7 @@
   "date": "2026-12-21"
  },
  "/chords/half-diminished-5-6-7-9/": {
-  "hash": "fc5f900741cf61f4",
+  "hash": "99f85e194253dd2c",
   "date": "2026-12-21"
  },
  "/chords/half-diminished-5-limit/": {
@@ -48,23 +48,23 @@
   "date": "2026-12-21"
  },
  "/chords/harmonic-seventh/": {
-  "hash": "ad27087e06a98139",
+  "hash": "23b5d74656558a17",
   "date": "2026-12-21"
  },
  "/chords/italian-sixth/": {
-  "hash": "a015d96c2365e111",
+  "hash": "484b838c215f55d9",
   "date": "2026-12-21"
  },
  "/chords/major-ninth/": {
-  "hash": "06e1afdb024fdd9a",
+  "hash": "2cf6d6c190fba8ab",
   "date": "2026-12-21"
  },
  "/chords/major-seventh/": {
-  "hash": "ff1c1cf68d49613c",
+  "hash": "62b2039c4c37176d",
   "date": "2026-12-21"
  },
  "/chords/major-triad/": {
-  "hash": "dbdc62e7c8bd389b",
+  "hash": "9cbaf04665809850",
   "date": "2026-12-21"
  },
  "/chords/minor-major-seventh/": {
@@ -72,11 +72,11 @@
   "date": "2026-12-21"
  },
  "/chords/minor-ninth/": {
-  "hash": "4430f33438ffb73d",
+  "hash": "ee8e16ae56fc1101",
   "date": "2026-12-21"
  },
  "/chords/minor-seventh/": {
-  "hash": "739d97169df43995",
+  "hash": "a99a0a7856fe854b",
   "date": "2026-12-21"
  },
  "/chords/minor-sixth/": {
@@ -84,7 +84,7 @@
   "date": "2026-12-21"
  },
  "/chords/minor-triad/": {
-  "hash": "3d65423da7e28953",
+  "hash": "29d5cbc028f61498",
   "date": "2026-12-21"
  },
  "/chords/neutral-seventh/": {
@@ -96,7 +96,7 @@
   "date": "2026-12-21"
  },
  "/chords/orwell-tetrad/": {
-  "hash": "0f4dc4e48b2293f6",
+  "hash": "233068dd587e4488",
   "date": "2026-12-21"
  },
  "/chords/otonal-hexad/": {
@@ -104,11 +104,11 @@
   "date": "2026-12-21"
  },
  "/chords/power-chord/": {
-  "hash": "06576f6557157ed5",
+  "hash": "313cfe6c9d899ff0",
   "date": "2026-12-21"
  },
  "/chords/quartal-triad/": {
-  "hash": "ab37d5f94f1d938e",
+  "hash": "5f7bf63f538b32ea",
   "date": "2026-12-21"
  },
  "/chords/septimal-diminished-seventh/": {
@@ -116,27 +116,27 @@
   "date": "2026-12-21"
  },
  "/chords/septimal-diminished-triad/": {
-  "hash": "968c20e33f96536a",
+  "hash": "9ecbd40c0092fb02",
   "date": "2026-12-21"
  },
  "/chords/subminor-seventh/": {
-  "hash": "24f4722f40f8d60d",
+  "hash": "6e7d8c7188327cd9",
   "date": "2026-12-21"
  },
  "/chords/subminor-triad/": {
-  "hash": "abb87d867237544d",
+  "hash": "9a26d8770af56acb",
   "date": "2026-12-21"
  },
  "/chords/supermajor-triad/": {
-  "hash": "54b14269dcea12cb",
+  "hash": "cd31ea8a07fd4942",
   "date": "2026-12-21"
  },
  "/chords/sus2/": {
-  "hash": "7ebd906063c8b522",
+  "hash": "f35c8633ea8e90d9",
   "date": "2026-12-21"
  },
  "/chords/sus4/": {
-  "hash": "e5db80ce9099053f",
+  "hash": "848ebdd15d9a9fc0",
   "date": "2026-12-21"
  },
  "/chords/utonal-hexad/": {
@@ -144,7 +144,7 @@
   "date": "2026-12-21"
  },
  "/chords/utonal-tetrad/": {
-  "hash": "53f2702aca3d755a",
+  "hash": "0c4c85c1c02698b8",
   "date": "2026-12-21"
  },
  "/compare/": {
@@ -152,7 +152,7 @@
   "date": "2026-12-21"
  },
  "/edo/": {
-  "hash": "88228fb58d277c9d",
+  "hash": "3859c8912bb2104a",
   "date": "2026-12-21"
  },
  "/edo/10/": {
@@ -384,7 +384,7 @@
   "date": "2026-12-21"
  },
  "/edo/22/porcupine-5/": {
-  "hash": "6bf75a1b9ae536f9",
+  "hash": "57929826a8d217b8",
   "date": "2026-12-21"
  },
  "/edo/22/porcupine-6/": {
@@ -492,7 +492,7 @@
   "date": "2026-12-21"
  },
  "/edo/31/": {
-  "hash": "b2e3fa3733138a66",
+  "hash": "81659f1d0c041400",
   "date": "2026-12-21"
  },
  "/edo/31/bayati/": {
@@ -540,11 +540,11 @@
   "date": "2026-12-21"
  },
  "/edo/31/miracle-10/": {
-  "hash": "104f9b7016a3c77b",
+  "hash": "2a53bca86b1ac4be",
   "date": "2026-12-21"
  },
  "/edo/31/miracle-11/": {
-  "hash": "82b67272974e3fd8",
+  "hash": "ac1c5841f17f41fa",
   "date": "2026-12-21"
  },
  "/edo/31/mohajira-10/": {
@@ -553,6 +553,22 @@
  },
  "/edo/31/mosh/": {
   "hash": "d796cd66c6a7d541",
+  "date": "2026-12-21"
+ },
+ "/edo/31/mothra-11/": {
+  "hash": "7d852497ece591ed",
+  "date": "2026-12-21"
+ },
+ "/edo/31/mothra-16/": {
+  "hash": "e3110724a740203c",
+  "date": "2026-12-21"
+ },
+ "/edo/31/mothra-5/": {
+  "hash": "f5603a298f482bce",
+  "date": "2026-12-21"
+ },
+ "/edo/31/mothra-6/": {
+  "hash": "aa195e4423d40ebe",
   "date": "2026-12-21"
  },
  "/edo/31/orwell-13/": {
@@ -568,7 +584,7 @@
   "date": "2026-12-21"
  },
  "/edo/31/pentatonic/": {
-  "hash": "83ee1b6a11fa7d84",
+  "hash": "a4807427942f90a0",
   "date": "2026-12-21"
  },
  "/edo/31/rast-like-neutral/": {
@@ -1000,11 +1016,11 @@
   "date": "2026-12-21"
  },
  "/scales/": {
-  "hash": "e84e4c1956124e1b",
+  "hash": "2e4d66109d497faa",
   "date": "2026-12-21"
  },
  "/scales/tree/": {
-  "hash": "4a9b84afde464c16",
+  "hash": "4c7565744713f557",
   "date": "2026-12-21"
  },
  "/search/": {

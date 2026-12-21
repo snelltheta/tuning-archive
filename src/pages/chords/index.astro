@@ -7,7 +7,7 @@ import { chords, chord } from '../../lib/data';
 import { HOME, familyCrumb, withSuffix } from '../../lib/pages';
 const demo = chord('harmonic-seventh');
 ---
-<Base title={withSuffix('Chords in every tuning: just, 12-note and beyond')} description="25 chords, from the major triad to the 4:5:6:7:9:11 otonal chord, matched in every tuning on the site. Play it free in your browser." path="/chords/" crumbs={[HOME, familyCrumb('chords')]} pageId="hubs/chords" family="chords" pageType="hub" contentId="hubs/chords">
+<Base title={withSuffix('Chords in every tuning: just, 12-note and beyond')} description={`${chords.length} chords, from the major triad to the 4:5:6:7:9:11 otonal chord, matched in every tuning on the site. Play it free in your browser.`} path="/chords/" crumbs={[HOME, familyCrumb('chords')]} pageId="hubs/chords" family="chords" pageType="hub" contentId="hubs/chords">
   <h1>Chords</h1>
   <HubIntro id="chords" />
   <p>Hear one: the harmonic seventh chord.</p>

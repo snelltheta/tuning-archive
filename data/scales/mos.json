@@ -22,5 +22,6 @@
  {"tuning":"31-edo","steps":3,"name":"Miracle","sizes":[10,11]},
  {"tuning":"72-edo","steps":7,"name":"Miracle","sizes":[10,11]},
  {"tuning":"22-edo","steps":7,"name":"Magic","sizes":[7,10]},
- {"tuning":"19-edo","steps":2,"name":"Negri","sizes":[9,10]}
+ {"tuning":"19-edo","steps":2,"name":"Negri","sizes":[9,10]},
+ {"tuning":"31-edo","steps":6,"name":"Mothra","sizes":[5,6,11,16]}
 ]

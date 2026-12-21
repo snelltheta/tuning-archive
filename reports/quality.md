@@ -1,6 +1,6 @@
 # Quality report
 
-Built 2026-12-21. 277 pages checked: 0 indexed, 277 marked noindex and left out of the sitemap.
+Built 2026-12-21. 281 pages checked: 0 indexed, 281 marked noindex and left out of the sitemap.
 
 ## Failures by gate
 
@@ -8,7 +8,7 @@ Built 2026-12-21. 277 pages checked: 0 indexed, 277 marked noindex and left out 
 | --- | ---: |
 | 1 plays | 0 |
 | 2 observes | 0 |
-| 3 written | 277 |
+| 3 written | 281 |
 | 4 original | 0 |
 | 5 connects | 0 |
 | 6 labelled | 0 |
@@ -158,6 +158,10 @@ Gate 3 fails until a person reads the intro in `content/<id>.md` and sets `revie
 | /edo/31/miracle-11/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/31/mohajira-10/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/31/mosh/ | scale | 3 written: intro not reviewed (set reviewed: true) |
+| /edo/31/mothra-11/ | scale | 3 written: intro not reviewed (set reviewed: true) |
+| /edo/31/mothra-16/ | scale | 3 written: intro not reviewed (set reviewed: true) |
+| /edo/31/mothra-5/ | scale | 3 written: intro not reviewed (set reviewed: true) |
+| /edo/31/mothra-6/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/31/orwell-13/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/31/orwell-5/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/31/orwell-9/ | scale | 3 written: intro not reviewed (set reviewed: true) |

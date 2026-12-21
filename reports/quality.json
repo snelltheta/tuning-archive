@@ -1668,6 +1668,54 @@
   "indexed": false
  },
  {
+  "path": "/edo/31/mothra-11/",
+  "pageId": "31-edo/mothra-11",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/31/mothra-16/",
+  "pageId": "31-edo/mothra-16",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/31/mothra-5/",
+  "pageId": "31-edo/mothra-5",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/31/mothra-6/",
+  "pageId": "31-edo/mothra-6",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
   "path": "/edo/31/orwell-13/",
   "pageId": "31-edo/orwell-13",
   "type": "scale",
