@@ -2,6 +2,8 @@
 // 10 ms attack, 80 ms release, up to 10 voices. One AudioContext, made on the first tap.
 // The release is short and a new note cuts any fading tail to 15 ms: a tail left ringing
 // under the next note beats against it (two notes a few cents apart warble).
+// Scales and chords are put on the audio clock all at once, not started by page timers:
+// a busy page (or a slow phone) used to delay notes and leave gaps of silence.
 
 const MAX_VOICES = 10;
 const ATTACK = 0.01;
@@ -15,6 +17,8 @@ interface Voice {
   oscs: OscillatorNode[];
   env: GainNode;
   started: number;
+  /** Sounding as far as the page knows: set when its note-on event fires, cleared at note-off. */
+  held: boolean;
   releasing: boolean;
   endsAt: number;
 }
@@ -24,6 +28,17 @@ export interface NoteEventDetail {
   key: string;
   freq: number;
 }
+
+/** A note to play at a set time, in ms from the start of the run. */
+export interface Planned {
+  key: string;
+  freq: number;
+  on: number;
+  off: number;
+}
+
+/** How far ahead of now a played run starts, in seconds, so the first notes are not late. */
+const LOOKAHEAD = 0.06;
 
 class Synth {
   ctx: AudioContext | null = null;
@@ -50,7 +65,9 @@ class Synth {
       this.master.gain.value = this.volume;
       this.master.connect(this.ctx.destination);
     }
-    if (this.ctx.state === 'suspended') void this.ctx.resume();
+    // Safari reports 'interrupted' after a phone call or another app took the sound.
+    const state = this.ctx.state as string;
+    if (state === 'suspended' || state === 'interrupted') void this.ctx.resume();
     return this.ctx;
   }
 
@@ -64,23 +81,16 @@ class Synth {
   }
 
   get activeVoices() {
-    return this.voices.filter((v) => !v.releasing).length;
+    return this.voices.filter((v) => v.held).length;
   }
 
-  noteOn(key: string, freq: number) {
-    const ctx = this.ensure();
-    this.noteOff(key);
-    // Cut tails still fading out, so the last note does not ring under this one.
-    for (const v of this.voices) if (v.releasing && v.endsAt > ctx.currentTime + CUT) this.kill(v, CUT);
-    const held = this.voices.filter((v) => !v.releasing);
-    // Voice stealing: the oldest held note goes when all ten are in use.
-    if (held.length >= MAX_VOICES) {
-      const victim = held[0];
-      const victimKey = victim.key;
-      this.kill(victim, 0.005);
-      window.dispatchEvent(new CustomEvent<NoteEventDetail>('ta-note', { detail: { on: false, key: victimKey, freq: victim.freq } }));
-    }
-    const t = ctx.currentTime;
+  private emit(on: boolean, key: string, freq: number) {
+    window.dispatchEvent(new CustomEvent<NoteEventDetail>('ta-note', { detail: { on, key, freq } }));
+  }
+
+  /** Build one voice's nodes, starting at time t on the audio clock. */
+  private voice(key: string, freq: number, t: number): Voice {
+    const ctx = this.ctx!;
     const env = ctx.createGain();
     env.gain.setValueAtTime(0, t);
     env.gain.linearRampToValueAtTime(PEAK, t + ATTACK);
@@ -100,38 +110,114 @@ class Synth {
     filter.connect(env).connect(this.master!);
     o1.start(t);
     o2.start(t);
-    this.voices.push({ key, freq, oscs: [o1, o2], env, started: t, releasing: false, endsAt: Infinity });
-    window.dispatchEvent(new CustomEvent<NoteEventDetail>('ta-note', { detail: { on: true, key, freq } }));
+    const v: Voice = { key, freq, oscs: [o1, o2], env, started: t, held: false, releasing: false, endsAt: Infinity };
+    o1.onended = () => {
+      env.disconnect();
+      this.voices = this.voices.filter((x) => x !== v);
+    };
+    this.voices.push(v);
+    return v;
+  }
+
+  /** Live notes (keys, fingers, MIDI): they start now and stop when let go. */
+  noteOn(key: string, freq: number) {
+    const ctx = this.ensure();
+    this.noteOff(key);
+    // Cut tails still fading out, so the last note does not ring under this one.
+    for (const v of this.voices) if (v.releasing && v.endsAt > ctx.currentTime + CUT) this.kill(v, CUT);
+    const held = this.voices.filter((v) => v.held);
+    // Voice stealing: the oldest held note goes when all ten are in use.
+    if (held.length >= MAX_VOICES) {
+      const victim = held[0];
+      const victimKey = victim.key;
+      this.kill(victim, 0.005);
+      this.emit(false, victimKey, victim.freq);
+    }
+    const v = this.voice(key, freq, ctx.currentTime);
+    v.held = true;
+    this.emit(true, key, freq);
   }
 
   noteOff(key: string) {
-    const v = this.voices.find((x) => x.key === key && !x.releasing);
+    const v = this.voices.find((x) => x.key === key && x.held);
     if (v) {
       this.kill(v, RELEASE);
-      window.dispatchEvent(new CustomEvent<NoteEventDetail>('ta-note', { detail: { on: false, key, freq: v.freq } }));
+      this.emit(false, key, v.freq);
     }
   }
 
+  /** Stop everything: sounding notes fade out, notes not yet started never sound. */
   allOff() {
-    for (const v of [...this.voices]) if (!v.releasing) this.noteOff(v.key);
     this.timers.forEach((t) => clearTimeout(t));
     this.timers = [];
+    if (!this.ctx) return;
+    const now = this.ctx.currentTime;
+    for (const v of [...this.voices]) {
+      if (v.started > now) {
+        // Planned but not started: silence it now; it still runs to its stop time, unheard.
+        v.env.disconnect();
+        this.voices = this.voices.filter((x) => x !== v);
+        if (v.held) this.emit(false, v.key, v.freq);
+      } else if (v.held) this.noteOff(v.key);
+      else if (!v.releasing) this.kill(v, RELEASE);
+    }
   }
 
   private kill(v: Voice, release: number) {
     const ctx = this.ctx!;
     const t = ctx.currentTime;
-    if (!v.releasing) v.key = `${v.key}#released${t}`;
+    if (v.held || !v.releasing) v.key = `${v.key}#released${t}`;
+    v.held = false;
     v.releasing = true;
     v.endsAt = t + release;
     v.env.gain.cancelScheduledValues(t);
     v.env.gain.setValueAtTime(v.env.gain.value, t);
     v.env.gain.linearRampToValueAtTime(0, t + release);
-    for (const o of v.oscs) o.stop(t + release + 0.02);
-    v.oscs[0].onended = () => {
-      v.env.disconnect();
-      this.voices = this.voices.filter((x) => x !== v);
-    };
+    for (const o of v.oscs) {
+      try {
+        o.stop(t + release + 0.02);
+      } catch {
+        /* an older browser refuses a second stop; the envelope is already at zero */
+      }
+    }
+  }
+
+  /** Put a whole run of notes on the audio clock at once. The audio thread then plays them
+   *  on time even if the page is busy; timers only move the lights and MIDI. */
+  private run(notes: Planned[], cues: { at: number; f: () => void }[] = []) {
+    const ctx = this.ensure();
+    const base = ctx.currentTime + LOOKAHEAD;
+    const ons = notes.map((n) => n.on).sort((a, b) => a - b);
+    for (const n of notes) {
+      const t0 = base + n.on / 1000;
+      const t1 = base + n.off / 1000;
+      // The release ends by the next note's start (plus the 15 ms cut), so tails never ring
+      // under the next note.
+      const next = ons.find((o) => o >= n.off);
+      const release = next === undefined ? RELEASE : Math.min(RELEASE, (next - n.off) / 1000 + CUT);
+      const v = this.voice(n.key, n.freq, t0);
+      v.env.gain.setValueAtTime(PEAK, Math.max(t0 + ATTACK, t1));
+      v.env.gain.linearRampToValueAtTime(0, Math.max(t0 + ATTACK, t1) + release);
+      for (const o of v.oscs) o.stop(Math.max(t0 + ATTACK, t1) + release + 0.02);
+      const ms = (t: number) => Math.max(0, (t - ctx.currentTime) * 1000);
+      this.timers.push(
+        window.setTimeout(() => {
+          if (!this.voices.includes(v) || v.releasing) return;
+          v.held = true;
+          this.emit(true, v.key, v.freq);
+        }, ms(t0)),
+      );
+      this.timers.push(
+        window.setTimeout(() => {
+          if (!v.held) return;
+          v.held = false;
+          v.releasing = true;
+          v.endsAt = t1 + release;
+          this.emit(false, v.key, v.freq);
+        }, ms(t1)),
+      );
+    }
+    for (const c of cues) this.timers.push(window.setTimeout(c.f, Math.max(0, (base + c.at / 1000 - ctx.currentTime) * 1000)));
   }
 
   /** Play notes one after another (a scale), together (a chord), or one at a time and
@@ -139,7 +225,10 @@ class Synth {
   play(freqs: number[], mode: PlayMode, prefix = 'play') {
     this.ensure();
     this.allOff();
-    return this.schedule(freqs, mode, prefix, 0);
+    const notes: Planned[] = [];
+    const len = plan(freqs, mode, prefix, 0, notes);
+    this.run(notes);
+    return len;
   }
 
   /** Play groups one after another with a pause between (for "compare with 12-note").
@@ -147,36 +236,32 @@ class Synth {
   sequence(groups: { freqs: number[]; mode: PlayMode }[], onGroup?: (i: number) => void) {
     this.ensure();
     this.allOff();
+    const notes: Planned[] = [];
+    const cues: { at: number; f: () => void }[] = [];
     let t = 0;
     groups.forEach((g, gi) => {
-      if (onGroup) this.timers.push(window.setTimeout(() => onGroup(gi), t));
-      t += this.schedule(g.freqs, g.mode, `seq${gi}`, t) + GROUP_GAP;
+      if (onGroup) cues.push({ at: t, f: () => onGroup(gi) });
+      t += plan(g.freqs, g.mode, `seq${gi}`, t, notes) + GROUP_GAP;
     });
-    if (onGroup) this.timers.push(window.setTimeout(() => onGroup(-1), t - GROUP_GAP));
+    if (onGroup) cues.push({ at: t - GROUP_GAP, f: () => onGroup(-1) });
+    this.run(notes, cues);
     return t - GROUP_GAP;
   }
+}
 
-  private schedule(freqs: number[], mode: PlayMode, prefix: string, at: number): number {
-    const later = (ms: number, f: () => void) => {
-      if (at + ms === 0) f(); // start right away, inside the tap, as before
-      else this.timers.push(window.setTimeout(f, at + ms));
-    };
-    const chordAt = (ms: number) => {
-      later(ms, () => freqs.forEach((f, i) => this.noteOn(`${prefix}-c${i}`, f)));
-      later(ms + CHORD_MS, () => freqs.forEach((_, i) => this.noteOff(`${prefix}-c${i}`)));
-      return ms + CHORD_MS;
-    };
-    const notesAt = (dur: number) => {
-      freqs.forEach((f, i) => {
-        later(i * dur, () => this.noteOn(`${prefix}-${i}`, f));
-        later(i * dur + dur * 0.9, () => this.noteOff(`${prefix}-${i}`));
-      });
-      return freqs.length * dur;
-    };
-    if (mode === 'chord') return chordAt(0);
-    if (mode === 'broken') return chordAt(notesAt(BROKEN_NOTE_MS) + 150);
-    return notesAt(scaleNoteMs(freqs.length));
-  }
+/** Lay out a scale, chord or broken chord as timed notes starting at `at` ms. Returns its length. */
+export function plan(freqs: number[], mode: PlayMode, prefix: string, at: number, out: Planned[]): number {
+  const chordAt = (ms: number) => {
+    freqs.forEach((f, i) => out.push({ key: `${prefix}-c${i}`, freq: f, on: at + ms, off: at + ms + CHORD_MS }));
+    return ms + CHORD_MS;
+  };
+  const notesAt = (dur: number) => {
+    freqs.forEach((f, i) => out.push({ key: `${prefix}-${i}`, freq: f, on: at + i * dur, off: at + i * dur + dur * 0.9 }));
+    return freqs.length * dur;
+  };
+  if (mode === 'chord') return chordAt(0);
+  if (mode === 'broken') return chordAt(notesAt(BROKEN_NOTE_MS) + 150);
+  return notesAt(scaleNoteMs(freqs.length));
 }
 
 export type PlayMode = 'scale' | 'chord' | 'broken';

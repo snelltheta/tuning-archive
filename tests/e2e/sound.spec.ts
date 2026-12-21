@@ -165,3 +165,20 @@ test('pitch circle: a played key lights its dot, the view switches, and tapping 
   await page.locator('pitch-circle [data-pane="chain"] .pc-note[data-step="18"] circle').click();
   await expect.poll(() => page.evaluate(() => (window as any).__notes.filter((n: any) => n.on).map((n: any) => n.freq).at(-1))).toBeCloseTo(freq, 1);
 });
+
+test('Play puts every note on the audio clock up front, evenly spaced, so a busy page cannot leave gaps', async ({ page }) => {
+  await page.goto('/keyboard/');
+  const n: number = await page.evaluate(() => JSON.parse((document.querySelector('tuning-player') as HTMLElement).dataset.notes!).length);
+  // Press Play, read the planned notes at once, then stall the page for half a second as a
+  // slow phone might: the notes are already on the audio clock, so the run carries on.
+  const starts: number[] = await page.evaluate(() => {
+    (document.querySelector('tuning-player button[data-play]') as HTMLButtonElement).click();
+    const s = (window as any).__taSynth.voices.map((v: any) => v.started);
+    const end = performance.now() + 500;
+    while (performance.now() < end);
+    return s;
+  });
+  expect(starts.length).toBe(2 * n - 1);
+  const step = Math.max(80, Math.min(300, 6000 / (2 * n - 1))) / 1000;
+  for (let i = 1; i < starts.length; i++) expect(starts[i] - starts[i - 1]).toBeCloseTo(step, 4);
+});

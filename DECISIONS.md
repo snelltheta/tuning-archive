@@ -140,3 +140,18 @@ Choices made where the build spec was silent or left an option open. One line ea
 - **Sentences may run a little past 25 words where an explanation needs it.** Steve said 25 words is a target, not a hard limit. Glosses that pushed a sentence well past it became separate sentences.
 - **Each concept is linked once per page.** An intro is linked once in the pipeline and again on its page. The second pass used to link the next use of a term a second time; it now treats concepts already linked as used.
 
+
+## Link previews and gaps in playback
+
+- **Share images had black keys.** The pressed-key styling moved key colours into CSS variables, which the image renderer can't read. `pipeline/share.ts` now turns them back into plain fills, and a test checks the 31 EDO image has its coloured keys.
+- **Every page now has Twitter tags and image alt text,** as well as the Open Graph tags it had. Discord, iMessage, WhatsApp, Slack and X read these.
+- **Previews still need the domain to work.** The tags point at `https://tuningarchive.com`, and Cloudflare shows that zone as pending until the Namecheap nameservers are changed. Until then a link to the domain can't be fetched, so no preview shows.
+- **Scales and chords are now scheduled on the audio clock.** Each note used to be started by a page timer. When the page was busy (garbage collection, the keyboard and pitch-circle lights, a slow phone), the next note started late and left a gap of silence.
+  - Now a run's notes are all placed on the audio clock when Play is pressed, 60 ms ahead. The browser's audio thread plays them on time whatever the page is doing. Timers now only move the lights and MIDI.
+  - Releases still end by the next note's start, so tails don't warble under the next note.
+  - Live keys, fingers and MIDI work as before: a note starts when pressed.
+  - The cost: a run creates all its sound nodes at once (about 360 for a 31-note scale up and down). That takes a few milliseconds.
+- **Options kept in reserve, if gaps still happen on some phones:**
+  - a larger audio buffer (`latencyHint: 'playback'`), which is steadier but makes live keys lag by around 50–100 ms;
+  - rendering each run to a sound file first (`OfflineAudioContext`), which can't glitch but adds a short pause before playback starts;
+  - dimming the lights while a run plays, to give a slow phone less work.
