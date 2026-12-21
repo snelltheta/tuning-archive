@@ -108,3 +108,12 @@ Choices made where the build spec was silent or left an option open. One line ea
 - **Counts that go stale were removed from prose.** "Matches all 25 chords" and "seven temperaments" were out of date as soon as pages were added. The computed lists on each page carry those numbers instead.
 - **Intros stay `reviewed: false`.** The fact-check corrects and cites; it doesn't replace Steve's read.
 
+
+## Full-screen keyboards
+
+- **Every keyboard has a Full screen button,** in a bar above the keys so it never covers one. Without JavaScript it stays hidden.
+- **Android Chrome and desktop browsers** use the browser's real full screen on the keyboard and ask for landscape (Android grants this only in full screen; elsewhere the request fails quietly). Escape, the back gesture or Close leaves.
+- **iPhone Safari** won't put anything but a video in full screen, so there the keyboard fills the window as a fixed overlay. Page scroll, pull-to-refresh and zoom are blocked behind it. Steve asked that iPhones degrade gracefully, and this is that.
+- **A phone held upright turns the keyboard a quarter turn in full screen,** so it runs the length of the screen, with a "hold your phone sideways" hint. An iPhone can't be locked to landscape, and the rotation makes keys about half again as big as fitting the keyboard across the width. Touches still land on the right key, because the browser hit-tests through the rotation; a test checks every key's centre.
+- **The screen stays awake** in full screen (Screen Wake Lock, where supported).
+- **On phones the keyboard runs edge to edge on the page too,** and may take up to 60% of the screen height, so keys are bigger even outside full screen.
