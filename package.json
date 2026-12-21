@@ -9,7 +9,7 @@
   "scripts": {
     "pipeline": "tsx pipeline/run.ts",
     "dev": "npm run pipeline && astro dev",
-    "build": "npm run pipeline && astro build && pagefind --site dist && tsx pipeline/postbuild.ts",
+    "build": "npm run pipeline && astro build && tsx pipeline/postbuild.ts && pagefind --site dist",
     "preview": "astro preview",
     "test": "vitest run",
     "test:e2e": "playwright test --trace off",

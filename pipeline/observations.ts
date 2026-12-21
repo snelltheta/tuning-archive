@@ -26,6 +26,9 @@ const primeLimit = (r: string) => {
   return p;
 };
 
+const gcdN = (a: number, b: number): number => (b ? gcdN(b, a % b) : a);
+const stepLabel = (t: DTuning, i: number) => t.steps[i].name ?? `degree ${i + 1}`;
+
 const NOTABLE = ['neutral-triad', 'harmonic-seventh', 'subminor-triad', 'supermajor-triad', 'otonal-hexad', 'major-triad', 'minor-triad'];
 
 function chordSentence(d: Derived, matched: string[], what: string): string | null {
@@ -63,6 +66,12 @@ function edoObservations(d: Derived, t: DTuning): string[] {
   );
   const e11 = t.harmonics.find((h) => h.h === 11)!.error;
   if (Math.abs(e11) <= 8) out.push(`The 11th harmonic (11:8) is within ${f1(Math.abs(e11))} cents, which few tunings manage.`);
+  const e13 = t.harmonics.find((h) => h.h === 13)!.error;
+  out.push(`The 13th harmonic (13:8) is ${Math.abs(e13) < 0.05 ? 'hit exactly' : `${f1(Math.abs(e13))} cents ${e13 > 0 ? 'sharp' : 'flat'}`}.`);
+  const g = gcdN(n, 12);
+  out.push(g === 12 ? 'All 12 piano pitches are among its notes.' : g === 1 ? 'Apart from the root, none of its notes lands on a piano pitch.' : `${g} of its notes per octave land exactly on piano pitches.`);
+  const farthest = Math.max(...Array.from({ length: n }, (_, k) => { const c = k * step; return Math.abs(c - Math.round(c / 100) * 100); }));
+  if (farthest > 0.05) out.push(`Its note furthest from any piano key is ${f1(farthest)} cents away.`);
   const L = hexLayout(n);
   if (!L.fallback)
     out.push(
@@ -114,6 +123,16 @@ function otherTuningObservations(d: Derived, t: DTuning): string[] {
       return { i, j, c: up, e: up - ratioCents('3/2') };
     });
     const pure = fifths.filter((f) => Math.abs(f.e) < 0.5).length;
+    if (pure > 0 && pure < 12) {
+      // Walk the circle from C and name the run of tempered fifths.
+      const circle = Array.from({ length: 12 }, (_, k) => fifths[(k * 7) % 12]);
+      const temp = circle.map((f) => Math.abs(f.e) >= 0.5);
+      const startK = temp.findIndex((x, k) => x && !temp[(k + 11) % 12]);
+      let len = 0;
+      while (len < 12 && temp[(startK + len) % 12]) len++;
+      if (len === 12 - pure) out.push(`Its tempered fifths form one unbroken run, from ${name(circle[startK].i)} up to ${name(circle[(startK + len - 1) % 12].j)}.`);
+      else out.push(`Its tempered fifths are split into separate runs around the circle; the first starts on ${name(circle[startK].i)}.`);
+    }
     const worst = [...fifths].sort((a, b) => Math.abs(b.e) - Math.abs(a.e))[0];
     out.push(pure === 12 ? 'All twelve of its fifths are pure.' : pure === 0 ? 'None of its twelve fifths is pure: every one is tempered.' : `${pure} of its twelve fifths are pure; the other ${12 - pure} are tempered.`);
     if (Math.abs(worst.e) > 15) out.push(`Its worst fifth, ${name(worst.i)} to ${name(worst.j)}, is ${f1(worst.c)} cents: a "wolf" ${f1(Math.abs(worst.e))} cents from pure.`);
@@ -124,6 +143,8 @@ function otherTuningObservations(d: Derived, t: DTuning): string[] {
     });
     const best = [...thirds].sort((a, b) => Math.abs(a.c - 386.31) - Math.abs(b.c - 386.31))[0];
     const widest = [...thirds].sort((a, b) => b.c - a.c)[0];
+    const t3 = (i: number) => thirds[i].c;
+    out.push(`Its major thirds on C, F and G, the main chords of C major, are ${f1(t3(0))}, ${f1(t3(5))} and ${f1(t3(7))} cents.`);
     out.push(`Its major thirds range from ${f1(Math.min(...thirds.map((x) => x.c)))} to ${f1(widest.c)} cents; the sweetest is ${name(best.i)} to ${name(best.j)}.`);
   }
   if (t.steps.every((s) => s.ratio)) {
@@ -136,10 +157,26 @@ function otherTuningObservations(d: Derived, t: DTuning): string[] {
   }
   const edo = t.similar.map((s) => d.tunings.find((x) => x.id === s.id)!).find((x) => x.kind === 'edo');
   if (edo) out.push(`The EDO nearest to it by fifth and major third is ${edo.name}.`);
+  const top = t.similar[0] && d.tunings.find((x) => x.id === t.similar[0].id);
+  if (top && top !== edo) out.push(`The tuning on this site most like it, by fifth and major third, is ${top.name}.`);
+  const dev = t.cents.map((c, i) => ({ i, e: c - Math.round(c / 100) * 100 }));
+  const far = [...dev].sort((a, b) => Math.abs(b.e) - Math.abs(a.e))[0];
+  if (Math.abs(far.e) >= 0.05) out.push(`Its note furthest from the piano is ${stepLabel(t, far.i)}, ${f1(Math.abs(far.e))} cents ${far.e > 0 ? 'above' : 'below'} the nearest piano key.`);
+  const between = dev.filter((x) => Math.abs(x.e) > 25).length;
+  out.push(between ? `${between} of its ${N} notes ${between === 1 ? "sits" : "sit"} more than 25 cents from any piano key, in the cracks between them.` : `All its notes are within 25 cents of a piano key.`);
+  const maxStep = Math.max(...steps);
+  const wides = steps.map((x, i) => (maxStep - x < 0.05 ? i : -1)).filter((i) => i >= 0);
+  const span = (i: number) => `${stepLabel(t, i)} to ${i + 1 < N ? stepLabel(t, i + 1) : 'the octave'}`;
+  out.push(wides.length === 1 ? `Its widest step, ${f1(maxStep)} cents, runs from ${span(wides[0])}.` : `Its widest step, ${f1(maxStep)} cents, appears ${wides.length} times: ${list(wides.map(span))}.`);
   const cs = chordSentence(d, t.chords.map((c) => c.id), 'It plays');
   if (cs) out.push(cs);
   const versions = d.scales.filter((s) => s.approximates === t.id);
   if (versions.length) out.push(`Its nearest versions in equal tunings are on the ${list(versions.map((s) => d.tunings.find((x) => x.id === s.tuning)!.name))} scale pages.`);
+  for (const v of versions) {
+    const vt = d.tunings.find((x) => x.id === v.tuning)!;
+    const diff = Math.max(...v.degrees.map((k, i) => Math.abs((k * 1200) / vt.size - t.cents[i])));
+    out.push(`Rounding it to ${vt.name} moves its notes by up to ${f1(diff)} cents.`);
+  }
   return out;
 }
 
@@ -162,11 +199,22 @@ function scaleObservations(d: Derived, s: DScale): string[] {
   if (s.signature)
     out.push(`Its steps come in two sizes, ${sizes[0]} and ${sizes[1]} (${f1((sizes[0] * 1200) / t.size)} and ${f1((sizes[1] * 1200) / t.size)} cents), arranged as a ${s.signature} MOS pattern.`);
   else out.push(`Its steps come in ${sizes.length} sizes, from ${f1((sizes[sizes.length - 1] * 1200) / t.size)} to ${f1((sizes[0] * 1200) / t.size)} cents, so it is not a MOS scale.`);
-  const nearJ = s.intervals.filter((x) => x.nearest && Math.abs(x.nearest.error) <= 5).length;
-  out.push(`${nearJ} of its ${N} notes are within 5 cents of a simple ratio.`);
+  const nearJ = s.intervals.filter((x) => x.degree > 1 && x.nearest && Math.abs(x.nearest.error) <= 5).map((x) => x.nearest!.ratio);
+  out.push(nearJ.length ? `Above the root, ${nearJ.length} of its notes ${nearJ.length === 1 ? 'is' : 'are'} within 5 cents of a simple ratio: ${list(nearJ)}.` : `Above the root, none of its notes is within 5 cents of a simple ratio.`);
   const worst = [...s.intervals].sort((a, b) => Math.abs(b.closest12.error) - Math.abs(a.closest12.error))[0];
   if (Math.abs(worst.closest12.error) < 0.5) out.push(`Every note matches 12-note equal tuning exactly.`);
   else out.push(`Its biggest difference from the closest 12-note notes is ${f1(Math.abs(worst.closest12.error))} cents, on degree ${worst.degree} (a ${worst.closest12.name} ${worst.closest12.error > 0 ? 'raised' : 'lowered'}).`);
+  const multiples = d.tunings.filter((x) => x.kind === 'edo' && x.size > t.size && x.size % t.size === 0).map((x) => `${x.size}`);
+  if (multiples.length) out.push(`Every note of it also exists in ${list(multiples)} EDO, which contain ${t.name}.`);
+  const avg = s.intervals.filter((x) => x.nearest).reduce((a, x) => a + Math.abs(x.nearest!.error), 0) / Math.max(1, s.intervals.filter((x) => x.nearest).length);
+  out.push(`On average its notes sit ${f1(avg)} cents from the nearest simple ratio.`);
+  const fifth = s.intervals.find((x) => Math.abs(x.cents - 702) < 30);
+  out.push(fifth ? `Its fifth above the root is ${f1(fifth.cents)} cents (${off(fifth.cents - ratioCents('3/2'))}).` : `It has no fifth above its root, which gives it an unsettled sound.`);
+  if (s.approximates) {
+    const src = d.tunings.find((x) => x.id === s.approximates)!;
+    const diff = Math.max(...s.intervals.map((x, i) => Math.abs(x.cents - src.cents[i])));
+    out.push(`It stays within ${f1(diff)} cents of the just version of ${src.name}.`);
+  }
   const third = s.intervals.find((x) => x.cents >= 250 && x.cents < 450);
   if (third && thirdQuality(third.cents)) out.push(`Its first third above the root is ${f1(third.cents)} cents: ${thirdQuality(third.cents)}.`);
   const cs = chordSentence(d, s.chords.map((c) => c.id), 'It contains');
@@ -176,8 +224,34 @@ function scaleObservations(d: Derived, s: DScale): string[] {
   if (parentNames.length) out.push(`Every note of it is also in ${list(parentNames)}.`);
   const childNames = s.children.map((p) => d.scales.find((x) => x.id === p)!.name);
   if (childNames.length) out.push(`${list(childNames)} ${childNames.length === 1 ? 'sits' : 'sit'} inside it.`);
+  // Scales elsewhere with exactly the same notes, or the same notes from another starting point.
+  const cents = s.intervals.map((x) => Math.round(x.cents * 100));
+  const twins: string[] = [];
+  const modesOf: string[] = [];
+  for (const o of d.scales) {
+    if (o === s || o.degrees.length !== N) continue;
+    const ot = d.tunings.find((x) => x.id === o.tuning)!;
+    const oc = o.intervals.map((x) => Math.round(x.cents * 100));
+    const label = `${o.name} in ${ot.name}`;
+    if (oc.every((c, i) => c === cents[i])) twins.push(label);
+    else if (o.tuning === s.tuning || ot.size % t.size === 0 || t.size % ot.size === 0) {
+      const set = new Set(cents.map((c) => c % 120000));
+      for (let r = 1; r < N; r++) {
+        const rot = oc.map((c) => (((c - oc[r]) % 120000) + 120000) % 120000);
+        if (rot.every((c) => set.has(c))) {
+          modesOf.push(label);
+          break;
+        }
+      }
+    }
+  }
+  if (twins.length) out.push(`${list(twins)} ${twins.length === 1 ? 'has' : 'have'} exactly the same notes.`);
+  if (modesOf.length) out.push(`It uses the same notes as ${list(modesOf.slice(0, 3))}, starting from a different note.`);
   const elsewhere = s.sameElsewhere.filter((x) => x.type === 'scale').length;
-  if (elsewhere) out.push(`The same ${s.sameElsewhere[0].reason === 'name' ? 'name or step pattern' : 'step pattern'} appears in ${elsewhere} other tuning${elsewhere === 1 ? '' : 's'} on this site.`);
+  if (elsewhere) {
+    const where = s.sameElsewhere.filter((x) => x.type === 'scale').map((x) => d.tunings.find((y) => y.id === d.scales.find((z) => z.id === x.id)!.tuning)!.name);
+    out.push(`The same ${s.sameElsewhere[0].reason === 'name' ? 'name or step pattern' : 'step pattern'} appears in ${list([...new Set(where)])}.`);
+  }
   return out;
 }
 

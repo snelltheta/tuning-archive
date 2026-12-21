@@ -5,7 +5,7 @@ import type { Derived, DTuning, DScale, DChord, Family } from '../src/lib/types'
 import { type TuningRecord, stepCents, periodCents, rootHz, stepFreq, isEqual, MIDDLE_C_12 } from '../src/music/tuning';
 import { nearestRatio, ratioCents, closest12, parseRatio, gcd } from '../src/music/ratio';
 import { hexLayout, edoNoteNames, edoError } from '../src/music/edo';
-import { mosFromGenerator, mosSignature, modeIndex, isInside, rotate, stepPattern, modeName, findGenerator } from '../src/music/scales';
+import { chainDegrees, mosFromGenerator, mosSignature, modeIndex, isInside, rotate, stepPattern, modeName, findGenerator } from '../src/music/scales';
 import { matchChord, chordRootsInScale } from '../src/music/chords';
 
 export const FEATURED_EDOS = [12, 17, 19, 22, 24, 31, 41, 53];
@@ -73,13 +73,22 @@ export function expandScales(raw: RawData): ScaleRecord[] {
         for (const a of [label, m.signature]) if (a !== named.name && !named.aka!.includes(a)) named.aka!.push(a);
         continue;
       }
+      // Show the MOS in the mode (chain start) that holds the most of this tuning's named
+      // scales, so containment reads naturally (Meantone[12] holds Major); ties keep 0..N-1.
+      let best = { from: 0, degrees: m.degrees, score: -1 };
+      for (let from = 0; from >= -(m.size - 1); from--) {
+        const degrees = chainDegrees(n, spec.steps, from, from + m.size - 1);
+        const set = new Set(degrees);
+        const score = scales.filter((o) => o.tuning === spec.tuning && o.degrees.length < m.size && o.degrees.every((x) => set.has(x))).length;
+        if (score > best.score) best = { from, degrees, score };
+      }
       scales.push({
         id: `${spec.tuning}/${slugify(spec.name)}-${m.size}`,
         tuning: spec.tuning,
         name: label,
         aka: [m.signature],
-        degrees: m.degrees,
-        generator: m.generator,
+        degrees: best.degrees,
+        generator: { steps: spec.steps, from: best.from, to: best.from + m.size - 1 },
         sources: [{ name: 'Xenharmonic Wiki: MOS scale', url: 'https://en.xen.wiki/w/MOS_scale' }],
       });
     }

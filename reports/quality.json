@@ -1,0 +1,2630 @@
+[
+ {
+  "path": "/",
+  "pageId": "hubs/home",
+  "type": "hub",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/about/",
+  "pageId": "hubs/about",
+  "type": "hub",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/chords/",
+  "pageId": "hubs/chords",
+  "type": "hub",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/chords/added-sixth/",
+  "pageId": "added-sixth",
+  "type": "chord",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/chords/augmented-triad/",
+  "pageId": "augmented-triad",
+  "type": "chord",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/chords/dominant-ninth/",
+  "pageId": "dominant-ninth",
+  "type": "chord",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/chords/dominant-seventh/",
+  "pageId": "dominant-seventh",
+  "type": "chord",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/chords/half-diminished-5-6-7-9/",
+  "pageId": "half-diminished-5-6-7-9",
+  "type": "chord",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/chords/harmonic-seventh/",
+  "pageId": "harmonic-seventh",
+  "type": "chord",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/chords/major-ninth/",
+  "pageId": "major-ninth",
+  "type": "chord",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/chords/major-seventh/",
+  "pageId": "major-seventh",
+  "type": "chord",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/chords/major-triad/",
+  "pageId": "major-triad",
+  "type": "chord",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/chords/minor-seventh/",
+  "pageId": "minor-seventh",
+  "type": "chord",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/chords/minor-triad/",
+  "pageId": "minor-triad",
+  "type": "chord",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/chords/neutral-seventh/",
+  "pageId": "neutral-seventh",
+  "type": "chord",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/chords/neutral-triad/",
+  "pageId": "neutral-triad",
+  "type": "chord",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/chords/orwell-tetrad/",
+  "pageId": "orwell-tetrad",
+  "type": "chord",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/chords/otonal-hexad/",
+  "pageId": "otonal-hexad",
+  "type": "chord",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/chords/power-chord/",
+  "pageId": "power-chord",
+  "type": "chord",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/chords/quartal-triad/",
+  "pageId": "quartal-triad",
+  "type": "chord",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/chords/septimal-diminished-seventh/",
+  "pageId": "septimal-diminished-seventh",
+  "type": "chord",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/chords/septimal-diminished-triad/",
+  "pageId": "septimal-diminished-triad",
+  "type": "chord",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/chords/subminor-seventh/",
+  "pageId": "subminor-seventh",
+  "type": "chord",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/chords/subminor-triad/",
+  "pageId": "subminor-triad",
+  "type": "chord",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/chords/supermajor-triad/",
+  "pageId": "supermajor-triad",
+  "type": "chord",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/chords/sus2/",
+  "pageId": "sus2",
+  "type": "chord",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/chords/sus4/",
+  "pageId": "sus4",
+  "type": "chord",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/chords/utonal-tetrad/",
+  "pageId": "utonal-tetrad",
+  "type": "chord",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/compare/",
+  "pageId": "hubs/compare",
+  "type": "hub",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/",
+  "pageId": "hubs/edo",
+  "type": "hub",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/10/",
+  "pageId": "10-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/11/",
+  "pageId": "11-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/12/",
+  "pageId": "12-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/12/blues/",
+  "pageId": "12-edo/blues",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/12/double-harmonic/",
+  "pageId": "12-edo/double-harmonic",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/12/harmonic-minor/",
+  "pageId": "12-edo/harmonic-minor",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/12/hungarian-minor/",
+  "pageId": "12-edo/hungarian-minor",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/12/major/",
+  "pageId": "12-edo/major",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/12/melodic-minor/",
+  "pageId": "12-edo/melodic-minor",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/12/octatonic/",
+  "pageId": "12-edo/octatonic",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/12/pentatonic/",
+  "pageId": "12-edo/pentatonic",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/12/whole-tone/",
+  "pageId": "12-edo/whole-tone",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/13/",
+  "pageId": "13-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/14/",
+  "pageId": "14-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/15/",
+  "pageId": "15-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/16/",
+  "pageId": "16-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/17/",
+  "pageId": "17-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/17/major/",
+  "pageId": "17-edo/major",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/17/mohajira-10/",
+  "pageId": "17-edo/mohajira-10",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/17/mohajira-7/",
+  "pageId": "17-edo/mohajira-7",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/17/pentatonic/",
+  "pageId": "17-edo/pentatonic",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/17/superpyth-12/",
+  "pageId": "17-edo/superpyth-12",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/18/",
+  "pageId": "18-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/19/",
+  "pageId": "19-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/19/harmonic-minor/",
+  "pageId": "19-edo/harmonic-minor",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/19/kleismic-11/",
+  "pageId": "19-edo/kleismic-11",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/19/kleismic-7/",
+  "pageId": "19-edo/kleismic-7",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/19/magic-10/",
+  "pageId": "19-edo/magic-10",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/19/magic-7/",
+  "pageId": "19-edo/magic-7",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/19/major/",
+  "pageId": "19-edo/major",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/19/meantone-12/",
+  "pageId": "19-edo/meantone-12",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/19/pentatonic/",
+  "pageId": "19-edo/pentatonic",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/20/",
+  "pageId": "20-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/21/",
+  "pageId": "21-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/22/",
+  "pageId": "22-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/22/major/",
+  "pageId": "22-edo/major",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/22/orwell-5/",
+  "pageId": "22-edo/orwell-5",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/22/orwell-9/",
+  "pageId": "22-edo/orwell-9",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/22/pentatonic/",
+  "pageId": "22-edo/pentatonic",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/22/porcupine-5/",
+  "pageId": "22-edo/porcupine-5",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/22/porcupine-6/",
+  "pageId": "22-edo/porcupine-6",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/22/porcupine-7/",
+  "pageId": "22-edo/porcupine-7",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/22/porcupine-8/",
+  "pageId": "22-edo/porcupine-8",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 2,
+    "why": "4 distinct observations (needs 5)"
+   },
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/22/superpyth-12/",
+  "pageId": "22-edo/superpyth-12",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/23/",
+  "pageId": "23-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/24/",
+  "pageId": "24-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/24/ajam/",
+  "pageId": "24-edo/ajam",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/24/bayati/",
+  "pageId": "24-edo/bayati",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/24/hijaz/",
+  "pageId": "24-edo/hijaz",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/24/huzam/",
+  "pageId": "24-edo/huzam",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/24/jiharkah/",
+  "pageId": "24-edo/jiharkah",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/24/kurd/",
+  "pageId": "24-edo/kurd",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/24/mohajira-10/",
+  "pageId": "24-edo/mohajira-10",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/24/mohajira-7/",
+  "pageId": "24-edo/mohajira-7",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/24/nahawand/",
+  "pageId": "24-edo/nahawand",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/24/rast/",
+  "pageId": "24-edo/rast",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/24/saba/",
+  "pageId": "24-edo/saba",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/24/sikah/",
+  "pageId": "24-edo/sikah",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/25/",
+  "pageId": "25-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/26/",
+  "pageId": "26-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/27/",
+  "pageId": "27-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/28/",
+  "pageId": "28-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/29/",
+  "pageId": "29-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/30/",
+  "pageId": "30-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/31/",
+  "pageId": "31-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/31/harmonic-8-16/",
+  "pageId": "31-edo/harmonic-8-16",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/31/major/",
+  "pageId": "31-edo/major",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/31/meantone-12/",
+  "pageId": "31-edo/meantone-12",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/31/meantone-19/",
+  "pageId": "31-edo/meantone-19",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/31/mohajira-10/",
+  "pageId": "31-edo/mohajira-10",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/31/mosh/",
+  "pageId": "31-edo/mosh",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/31/orwell-13/",
+  "pageId": "31-edo/orwell-13",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/31/orwell-5/",
+  "pageId": "31-edo/orwell-5",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/31/orwell-9/",
+  "pageId": "31-edo/orwell-9",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/31/pentatonic/",
+  "pageId": "31-edo/pentatonic",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/31/rast-like-neutral/",
+  "pageId": "31-edo/rast-like-neutral",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/32/",
+  "pageId": "32-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/33/",
+  "pageId": "33-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/34/",
+  "pageId": "34-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/35/",
+  "pageId": "35-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/36/",
+  "pageId": "36-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/37/",
+  "pageId": "37-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/38/",
+  "pageId": "38-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/39/",
+  "pageId": "39-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/40/",
+  "pageId": "40-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/41/",
+  "pageId": "41-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/41/magic-10/",
+  "pageId": "41-edo/magic-10",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/41/magic-7/",
+  "pageId": "41-edo/magic-7",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/41/major/",
+  "pageId": "41-edo/major",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/41/pentatonic/",
+  "pageId": "41-edo/pentatonic",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/41/pythagorean-12/",
+  "pageId": "41-edo/pythagorean-12",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/42/",
+  "pageId": "42-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/43/",
+  "pageId": "43-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/44/",
+  "pageId": "44-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/45/",
+  "pageId": "45-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/46/",
+  "pageId": "46-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/47/",
+  "pageId": "47-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/48/",
+  "pageId": "48-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/49/",
+  "pageId": "49-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/5/",
+  "pageId": "5-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/50/",
+  "pageId": "50-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/51/",
+  "pageId": "51-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/52/",
+  "pageId": "52-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/53/",
+  "pageId": "53-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/53/ajam/",
+  "pageId": "53-edo/ajam",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/53/bayati/",
+  "pageId": "53-edo/bayati",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/53/hijaz/",
+  "pageId": "53-edo/hijaz",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/53/huzam/",
+  "pageId": "53-edo/huzam",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/53/jiharkah/",
+  "pageId": "53-edo/jiharkah",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/53/kurd/",
+  "pageId": "53-edo/kurd",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/53/major/",
+  "pageId": "53-edo/major",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/53/nahawand/",
+  "pageId": "53-edo/nahawand",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/53/orwell-5/",
+  "pageId": "53-edo/orwell-5",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/53/orwell-9/",
+  "pageId": "53-edo/orwell-9",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/53/pentatonic/",
+  "pageId": "53-edo/pentatonic",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/53/pythagorean-12/",
+  "pageId": "53-edo/pythagorean-12",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/53/rast/",
+  "pageId": "53-edo/rast",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/53/saba/",
+  "pageId": "53-edo/saba",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/53/sikah/",
+  "pageId": "53-edo/sikah",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/54/",
+  "pageId": "54-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/55/",
+  "pageId": "55-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/56/",
+  "pageId": "56-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/57/",
+  "pageId": "57-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/58/",
+  "pageId": "58-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/59/",
+  "pageId": "59-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/6/",
+  "pageId": "6-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/60/",
+  "pageId": "60-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/61/",
+  "pageId": "61-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/62/",
+  "pageId": "62-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/63/",
+  "pageId": "63-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/64/",
+  "pageId": "64-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/65/",
+  "pageId": "65-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/66/",
+  "pageId": "66-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/67/",
+  "pageId": "67-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/68/",
+  "pageId": "68-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/69/",
+  "pageId": "69-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/7/",
+  "pageId": "7-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/70/",
+  "pageId": "70-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/71/",
+  "pageId": "71-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/72/",
+  "pageId": "72-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/8/",
+  "pageId": "8-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/9/",
+  "pageId": "9-edo",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/historical/",
+  "pageId": "hubs/historical",
+  "type": "hub",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/historical/kirnberger-3/",
+  "pageId": "kirnberger-3",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/historical/pythagorean/",
+  "pageId": "pythagorean",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/historical/quarter-comma-meantone/",
+  "pageId": "quarter-comma-meantone",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/historical/sixth-comma-meantone/",
+  "pageId": "sixth-comma-meantone",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/historical/vallotti/",
+  "pageId": "vallotti",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/historical/werckmeister-3/",
+  "pageId": "werckmeister-3",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/historical/young/",
+  "pageId": "young",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/just-intonation/",
+  "pageId": "hubs/just-intonation",
+  "type": "hub",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/just-intonation/harmonic-series-8-16/",
+  "pageId": "harmonic-series-8-16",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/just-intonation/ji-5-limit-12/",
+  "pageId": "ji-5-limit-12",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/just-intonation/ji-7-limit-12/",
+  "pageId": "ji-7-limit-12",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/just-intonation/partch-43/",
+  "pageId": "partch-43",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/just-intonation/ptolemy-intense-diatonic/",
+  "pageId": "ptolemy-intense-diatonic",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 2,
+    "why": "1 distinct observations (needs 5)"
+   },
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/keyboard/",
+  "pageId": "hubs/keyboard",
+  "type": "hub",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/learn/",
+  "pageId": "hubs/learn",
+  "type": "hub",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/learn/cents/",
+  "pageId": "learn/cents",
+  "type": "concept",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/learn/comma/",
+  "pageId": "learn/comma",
+  "type": "concept",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/learn/edo/",
+  "pageId": "learn/edo",
+  "type": "concept",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/learn/generator/",
+  "pageId": "learn/generator",
+  "type": "concept",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/learn/just-intonation/",
+  "pageId": "learn/just-intonation",
+  "type": "concept",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/learn/mos-scale/",
+  "pageId": "learn/mos-scale",
+  "type": "concept",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/learn/neutral-third/",
+  "pageId": "learn/neutral-third",
+  "type": "concept",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/learn/reading-the-keyboard/",
+  "pageId": "learn/reading-the-keyboard",
+  "type": "concept",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/learn/seventh-harmonic/",
+  "pageId": "learn/seventh-harmonic",
+  "type": "concept",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/learn/temperament/",
+  "pageId": "learn/temperament",
+  "type": "concept",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/scales/",
+  "pageId": "hubs/scales",
+  "type": "hub",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/scales/tree/",
+  "pageId": "hubs/tree",
+  "type": "hub",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/search/",
+  "pageId": "hubs/search",
+  "type": "hub",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/world/",
+  "pageId": "hubs/world",
+  "type": "hub",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/world/dastgah-chahargah/",
+  "pageId": "dastgah-chahargah",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/world/dastgah-segah/",
+  "pageId": "dastgah-segah",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/world/dastgah-shur/",
+  "pageId": "dastgah-shur",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/world/maqam-ajam/",
+  "pageId": "maqam-ajam",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 2,
+    "why": "2 distinct observations (needs 5)"
+   },
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/world/maqam-bayati/",
+  "pageId": "maqam-bayati",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/world/maqam-hijaz/",
+  "pageId": "maqam-hijaz",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/world/maqam-huzam/",
+  "pageId": "maqam-huzam",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/world/maqam-jiharkah/",
+  "pageId": "maqam-jiharkah",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/world/maqam-kurd/",
+  "pageId": "maqam-kurd",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/world/maqam-nahawand/",
+  "pageId": "maqam-nahawand",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/world/maqam-rast/",
+  "pageId": "maqam-rast",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/world/maqam-saba/",
+  "pageId": "maqam-saba",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/world/maqam-sikah/",
+  "pageId": "maqam-sikah",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/world/pelog/",
+  "pageId": "pelog",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/world/shruti-22/",
+  "pageId": "shruti-22",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/world/slendro/",
+  "pageId": "slendro",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ }
+]

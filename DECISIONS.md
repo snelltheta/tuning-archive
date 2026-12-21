@@ -52,3 +52,17 @@ Choices made where the build spec was silent or left an option open. One line ea
 - **Thai 7 EDO** stays at `/edo/7/` and is listed in the World hub, rather than having a second page.
 - **Compare links** use query strings (`/compare/?a=31-edo&b=12-edo`). The compare page is one indexed page, and the query only preselects the two tunings.
 - **Keyboard page** counts as a hub, with intro `content/hubs/keyboard.md`.
+
+## Quality gates
+
+- **Where gates run.** `pipeline/postbuild.ts` runs after `astro build` and reads the finished HTML. It scores every page, adds `<meta name="robots" content="noindex">` to failing pages, writes `reports/quality.md` (and `quality.json`), and writes sitemaps from the pages that pass. Pagefind runs after postbuild and indexes every page, drafts included, so search on the site still finds them.
+- **Which gates apply.** Tuning, scale and chord pages: all six. Concept pages: 1, 3, 4 and 5 (they have demos rather than computed observations, and no unverified data). Hubs: 3 and 5.
+- **Gate 1 (plays)** is checked two ways: postbuild checks the HTML for a Play bar with notes (or demos on concept pages), and `tests/e2e/plays.spec.ts` clicks Play on every gated page and waits for a note.
+- **Gate 2 (observations)** counts observations that no neighbour repeats word for word. A neighbour is any page of the same type that the page links to. Comparing against every page on the site was too strict: common facts such as "It plays none of the site's chords" legitimately recur.
+- **Gate 3 (intro)** counts words in the Markdown body, and needs `reviewed: true` in the front matter.
+- **Gate 4 (near copy)** compares intros only, using word 3-gram Jaccard similarity, against every other intro of the same type. Over 0.8 fails. Comparing whole pages would flag every page, since the templates are shared.
+- **Gate 5 (connects)** needs a link up (breadcrumbs count) and at least 3 sideways links. Chord links and concept links count as sideways. Hubs need a link up (except home) and at least one link down or sideways.
+- **Gate 6 (labelled)** checks that pages whose record has `unverified: true` show an "unverified" label.
+- **Known gate 2 failures**: Ptolemy's intense diatonic and the just version of maqam Ajam have identical notes, so their computed facts match. 22 EDO Porcupine[8] differs from Porcupine[7] by one note. The gate is doing its job here, so these were left as they are.
+- **MOS mode.** A generated MOS scale is shown in the mode (chain start) that holds the most named scales of its tuning, so Meantone[12] in 19 EDO contains its Major scale. Before this change, the chain always started at 0.
+- **Sitemap lastmod** comes from a hash of each page's title and main content, stored in `data/lastmod.json`. Commit that file after a local build. A Cloudflare build that finds a changed hash uses the build date.
