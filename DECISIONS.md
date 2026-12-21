@@ -155,3 +155,10 @@ Choices made where the build spec was silent or left an option open. One line ea
   - a larger audio buffer (`latencyHint: 'playback'`), which is steadier but makes live keys lag by around 50–100 ms;
   - rendering each run to a sound file first (`OfflineAudioContext`), which can't glitch but adds a short pause before playback starts;
   - dimming the lights while a run plays, to give a slow phone less work.
+
+## Showing notes as they play
+
+- **Notes played by any button light their key on the keyboard as they sound,** in the same pressed look as a finger. This covers the Play bar, chord rows and the pitch circle. A key is matched by pitch, within half a cent.
+- **Hex keyboards show each pitch more than once.** The lit key is one of the page's scale, nearest the key lit before it, so a scale climbs across the keyboard in one line rather than jumping about.
+- **The family hubs (EDOs, just intonation, historical, world) had a Play bar but no keyboard,** so they now show the demo tuning's keyboard under it.
+- **The Chords hub is left as it is.** Its button plays one just chord whose pitches aren't on any single keyboard, and it plays them together rather than up and down.

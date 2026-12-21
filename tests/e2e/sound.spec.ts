@@ -182,3 +182,27 @@ test('Play puts every note on the audio clock up front, evenly spaced, so a busy
   const step = Math.max(80, Math.min(300, 6000 / (2 * n - 1))) / 1000;
   for (let i = 1; i < starts.length; i++) expect(starts[i] - starts[i - 1]).toBeCloseTo(step, 4);
 });
+
+for (const path of ['/edo/31/', '/edo/31/major/', '/keyboard/', '/', '/edo/', '/historical/', '/historical/werckmeister-3/']) {
+  test(`Play lights each note on the keyboard as it sounds: ${path}`, async ({ page }) => {
+    await page.goto(path);
+    const want: number[] = await page.evaluate(() => JSON.parse((document.querySelector('tuning-player') as HTMLElement).dataset.notes!));
+    await page.evaluate(() => {
+      (window as any).__lit = [];
+      window.addEventListener('ta-note', (e: any) => {
+        if (!e.detail.on) return;
+        // after the keyboard's own listener has run
+        queueMicrotask(() => {
+          const k = document.querySelectorAll('tuning-keyboard .key.sounding');
+          (window as any).__lit.push([...k].map((x) => Number(x.getAttribute('data-freq'))));
+        });
+      });
+    });
+    await page.locator('tuning-player button[data-play]').click();
+    await page.waitForFunction(() => (window as any).__lit.length >= 4);
+    const lit: number[][] = await page.evaluate(() => (window as any).__lit.slice(0, 4));
+    // One key lit per note, the note that is sounding.
+    expect(lit.map((k) => k.length)).toEqual([1, 1, 1, 1]);
+    lit.forEach(([f], i) => expect(Math.abs(1200 * Math.log2(f / want[i]))).toBeLessThan(0.5));
+  });
+}

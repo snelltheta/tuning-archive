@@ -55,9 +55,9 @@ h3 { font-size: 1.1rem; margin: 1.25rem 0 .35rem; }
 .kb .key text { pointer-events: none; font-family: system-ui, sans-serif; }
 .kb, .kb * { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; outline: none; }
 .kb .key polygon { fill: var(--f); transform-box: fill-box; transform-origin: center; transition: fill .06s, transform .06s; }
-.kb .key.down polygon { fill: var(--fd); stroke: rgba(255,255,255,.85); stroke-width: 2; transform: scale(.94); }
-.kb:not(.kb-piano) .key.down text { fill: #fff; }
-.kb-piano .key.down polygon { transform: none; stroke: none; }
+.kb .key.down polygon, .kb .key.sounding polygon { fill: var(--fd); stroke: rgba(255,255,255,.85); stroke-width: 2; transform: scale(.94); }
+.kb:not(.kb-piano) .key.down text, .kb:not(.kb-piano) .key.sounding text { fill: #fff; }
+.kb-piano .key.down polygon, .kb-piano .key.sounding polygon { transform: none; stroke: none; }
 .kb .key.ring polygon { stroke: #fff; stroke-width: 3; }
 .kb .key.root.lit polygon { stroke: #f2d675; stroke-width: 1.5; }
 .kb-large svg { max-height: 78vh; }

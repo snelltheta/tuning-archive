@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import HubIntro from './HubIntro.astro';
 import Player from './Player.astro';
+import Keyboard from './Keyboard.astro';
 import type { DTuning, Family } from '../lib/types';
 import { tunings, FAMILY_NAMES, tuning } from '../lib/data';
 import { HOME, familyCrumb, withSuffix } from '../lib/pages';
@@ -17,6 +18,7 @@ const err = (t: DTuning, h: number) => t.harmonics.find((x) => x.h === h)!.error
   <HubIntro id={family} />
   <p>Hear one: {d.name}.</p>
   <Player notes={[...d.steps.map((s) => s.freq), round2(d.rootHz * 2)]} mode="scale" />
+  <Keyboard tuning={d} />
   <h2>All {list.length} {FAMILY_NAMES[family].toLowerCase()}</h2>
   <p>Press a column name to sort. Errors are in cents; minus means flat.</p>
   <div class="table-scroll">

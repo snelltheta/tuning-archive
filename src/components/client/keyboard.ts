@@ -2,8 +2,9 @@
 // Each key carries data-step and data-freq. Fingers use touch events, which stay with the
 // finger for the whole drag (iOS Safari can cancel a touch's pointer events mid-glide);
 // mouse and pen use pointer events. Sliding onto a new key retriggers; lifting releases.
-// Computer keys play too.
-import { synth } from './audio';
+// Computer keys play too. Notes played by buttons (Play, chord rows, the pitch circle) light
+// their key as they sound, so a scale played up and down can be watched.
+import { synth, type NoteEventDetail } from './audio';
 import { track, pageContext } from './analytics';
 
 const KEY_ROWS = ['1234567890-=', 'qwertyuiop[]', 'asdfghjkl;\'', 'zxcvbnm,./'];
@@ -25,10 +26,50 @@ class TuningKeyboard extends HTMLElement {
     for (const t of ['pointerup', 'pointercancel', 'lostpointercapture'] as const)
       this.addEventListener(t, (e) => (e as PointerEvent).pointerType !== 'touch' && this.up(e as PointerEvent));
     this.addEventListener('contextmenu', (e) => e.preventDefault());
+    window.addEventListener('ta-note', (e) => this.showNote((e as CustomEvent<NoteEventDetail>).detail));
     if (this.hasAttribute('data-computer-keys')) {
       window.addEventListener('keydown', (e) => this.keyDown(e));
       window.addEventListener('keyup', (e) => this.keyUp(e));
     }
+  }
+
+  /** Keys lit by playback, by note key. */
+  private shown = new Map<string, Element>();
+  private lastShown: Element | null = null;
+
+  /** Light the key for a note this keyboard didn't play itself. A hex keyboard shows a pitch
+   *  more than once: prefer a key of the page's scale, then the one nearest the last lit key,
+   *  so a scale moves across the keyboard in one line. */
+  private showNote(d: NoteEventDetail) {
+    if (d.key.startsWith('kb-')) return;
+    if (!d.on) {
+      const k = this.shown.get(d.key);
+      if (k) {
+        this.shown.delete(d.key);
+        if (![...this.shown.values()].includes(k)) k.classList.remove('sounding');
+      }
+      return;
+    }
+    let cands = [...this.querySelectorAll('[data-freq]')].filter((k) => Math.abs(1200 * Math.log2(Number(k.getAttribute('data-freq')) / d.freq)) < 0.5);
+    if (!cands.length) return;
+    const lit = cands.filter((k) => k.classList.contains('lit'));
+    if (lit.length) cands = lit;
+    let key = cands[0];
+    if (cands.length > 1 && this.lastShown?.isConnected) {
+      const c = (el: Element) => {
+        const r = el.getBoundingClientRect();
+        return [r.left + r.width / 2, r.top + r.height / 2];
+      };
+      const [x0, y0] = c(this.lastShown);
+      const dist = (el: Element) => {
+        const [x, y] = c(el);
+        return (x - x0) ** 2 + (y - y0) ** 2;
+      };
+      key = cands.reduce((a, b) => (dist(b) < dist(a) ? b : a));
+    }
+    this.shown.set(d.key, key);
+    this.lastShown = key;
+    key.classList.add('sounding');
   }
 
   private keyAt(x: number, y: number): Element | null {
