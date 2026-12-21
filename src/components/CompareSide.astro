@@ -1,0 +1,16 @@
+---
+import Keyboard from './Keyboard.astro';
+import type { DTuning } from '../lib/types';
+import { harmonicChart } from '../lib/chart-svg';
+import { round2 } from '../lib/format';
+interface Props { t: DTuning; side: 'a' | 'b' }
+const { t, side } = Astro.props;
+const notes = [...t.steps.map((s) => s.freq), round2(t.rootHz * 2)];
+---
+<section data-side={side}>
+  <h2><a href={t.url} data-link-type="sideways" data-name>{t.name}</a></h2>
+  <p data-facts>{t.size} notes. Fifth {t.fifth.cents.toFixed(1)} cents, major third {t.third.cents.toFixed(1)} cents.</p>
+  <p><button type="button" class="btn btn-small" data-play-notes={JSON.stringify(notes)} data-play-mode="scale" data-play-label="play" data-play>▶ Play {t.name}</button></p>
+  <div data-kb><Keyboard tuning={t} /></div>
+  <div data-chart set:html={harmonicChart(t.harmonics, `Harmonic errors in ${t.name}`, 50)} />
+</section>

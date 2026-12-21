@@ -1,0 +1,24 @@
+---
+// Take it with you: .scl, .tun and the MIDI switch.
+import Midi from './Midi.astro';
+interface Props {
+  file: string;
+  name: string;
+}
+const { file, name } = Astro.props;
+---
+<section aria-labelledby="take-h">
+  <h2 id="take-h">Take it with you</h2>
+  <ul class="inline-links">
+    <li><a href={`/files/${file}.scl`} download data-download="scl">Scala file (.scl)</a></li>
+    <li><a href={`/files/${file}.tun`} download data-download="tun">AnaMark tuning file (.tun)</a></li>
+  </ul>
+  <p>Load the .scl file in Scale Workshop, Scala or any synth that reads Scala files. The .tun file maps {name} to MIDI notes, with note 60 on the root.</p>
+  <Midi />
+</section>
+<script>
+  import { track, pageContext } from './client/analytics';
+  document.querySelectorAll<HTMLAnchorElement>('a[data-download]').forEach((a) =>
+    a.addEventListener('click', () => track('download', { page: pageContext().page, file_type: a.dataset.download! })),
+  );
+</script>

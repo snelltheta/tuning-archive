@@ -1,0 +1,7 @@
+---
+import { content } from '../lib/data';
+import { linkConcepts } from '../lib/concepts';
+interface Props { id: string }
+const entry = content[`hubs/${Astro.props.id}`];
+---
+{entry ? <div class="prose"><Fragment set:html={linkConcepts(entry.html, '')} /></div> : <p class="note" data-missing-intro>Introduction not written yet.</p>}

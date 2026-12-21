@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import SearchBox from '../../components/SearchBox.astro';
+import HubIntro from '../../components/HubIntro.astro';
+import { HOME, withSuffix } from '../../lib/pages';
+---
+<Base title={withSuffix('Search tunings, scales and chords')} description="Find any tuning, scale or chord on Tuning Archive by name or by one of its other names. Play it free in your browser." path="/search/" crumbs={[HOME, { name: 'Search', url: '/search/' }]} pageId="hubs/search" family="tools" pageType="hub" contentId="hubs/search">
+  <h1>Search</h1>
+  <SearchBox autofocus />
+  <div id="results" aria-live="polite"></div>
+  <HubIntro id="search" />
+  <p>You can also browse: <a href="/edo/">EDOs</a> · <a href="/just-intonation/">just intonation</a> · <a href="/historical/">historical</a> · <a href="/world/">world</a> · <a href="/chords/">chords</a> · <a href="/scales/">all scales</a>.</p>
+</Base>
+<script>
+  import { track } from '../../components/client/analytics';
+  const input = document.getElementById('q') as HTMLInputElement;
+  const out = document.getElementById('results')!;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  let pf: any = null;
+  let timer = 0;
+  let sentFor = '';
+  async function run(q: string) {
+    if (!q.trim()) { out.innerHTML = ''; return; }
+    try {
+      pf ??= await import(/* @vite-ignore */ '/pagefind/pagefind.js');
+    } catch {
+      out.textContent = 'Search is not available in this build.';
+      return;
+    }
+    const r = await pf.debouncedSearch(q, {}, 150);
+    if (!r) return;
+    const items = await Promise.all(r.results.slice(0, 20).map((x: { data: () => Promise<unknown> }) => x.data()));
+    if (sentFor !== q) {
+      sentFor = q;
+      track('search', { length: q.length, results: r.results.length });
+    }
+    out.innerHTML = items.length
+      ? `<p>${r.results.length} result${r.results.length === 1 ? '' : 's'}</p><ul class="links">${items
+          .map((d: any) => `<li><a href="${d.url}" data-link-type="sideways">${d.meta.title.replace(/ · Tuning Archive$/, '')}</a><br><span class="aka">${d.excerpt}</span></li>`)
+          .join('')}</ul>`
+      : '<p>Nothing found. Try a shorter name, like "19" or "rast".</p>';
+  }
+  input.addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = window.setTimeout(() => run(input.value), 120);
+  });
+  const q = new URLSearchParams(location.search).get('q');
+  if (q) { input.value = q; void run(q); }
+</script>

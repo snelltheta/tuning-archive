@@ -1,0 +1,16 @@
+---
+import type { Source } from '../music/tuning';
+interface Props {
+  sources: Source[];
+  extra?: string;
+}
+const { sources, extra } = Astro.props;
+---
+<section class="refs" aria-labelledby="refs-h">
+  <h2 id="refs-h">References</h2>
+  <p>Numbers on this page are computed by Tuning Archive from the data below. Sources are used for names and facts only; no text is copied.</p>
+  <ul>
+    {sources.map((s) => <li><a href={s.url} rel="nofollow noopener">{s.name}</a></li>)}
+  </ul>
+  {extra && <p>{extra}</p>}
+</section>

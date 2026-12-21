@@ -3,12 +3,13 @@ import Base from '../../layouts/Base.astro';
 import Keyboard from '../../components/Keyboard.astro';
 import Player from '../../components/Player.astro';
 import AppCard from '../../components/AppCard.astro';
+import HubIntro from '../../components/HubIntro.astro';
 import { tunings, tuning, FAMILY_NAMES } from '../../lib/data';
 const t = tuning('31-edo');
 const groups = (['edo', 'just-intonation', 'historical', 'world'] as const).map((f) => ({ f, list: tunings.filter((x) => x.family === f) }));
 const crumbs = [{ name: 'Home', url: '/' }, { name: 'Keyboard', url: '/keyboard/' }];
 ---
-<Base title="Full-screen keyboard for any tuning · Tuning Archive" description="Play any tuning on a big keyboard: 68 EDOs, just intonation, historical and world tunings. Play it free in your browser." path="/keyboard/" crumbs={crumbs} pageId="keyboard" family="tools">
+<Base title="Full-screen keyboard for any tuning · Tuning Archive" description="Play any tuning on a big keyboard: 68 EDOs, just intonation, historical and world tunings. Play it free in your browser." path="/keyboard/" crumbs={crumbs} pageId="hubs/keyboard" family="tools" pageType="hub" contentId="hubs/keyboard">
   <h1>Keyboard</h1>
   <p class="lede">Pick a tuning and play it with your fingers, mouse or computer keys.</p>
   <form class="picker" action="/keyboard/" onsubmit="return false">
@@ -28,6 +29,7 @@ const crumbs = [{ name: 'Home', url: '/' }, { name: 'Keyboard', url: '/keyboard/
     On a computer, the four rows of letter and number keys play the top four rows of the keyboard.
     Several fingers play several notes at once. <a href="/learn/reading-the-keyboard/">How to read the keyboard</a>.
   </p>
+  <HubIntro id="keyboard" />
   <p>Every tuning on the site has its own page with a keyboard like this one. Browse the <a href="/edo/">EDOs</a>, <a href="/just-intonation/">just intonation</a>, <a href="/historical/">historical temperaments</a> and <a href="/world/">world tunings</a>.</p>
   <AppCard />
 </Base>

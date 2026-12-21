@@ -115,3 +115,8 @@ export interface Derived {
   scales: DScale[];
   chords: DChord[];
 }
+
+export interface Crumb {
+  name: string;
+  url: string;
+}

@@ -1,0 +1,166 @@
+---
+import Base from '../layouts/Base.astro';
+import PageTop from './PageTop.astro';
+import About from './About.astro';
+import LinkList from './LinkList.astro';
+import References from './References.astro';
+import Downloads from './Downloads.astro';
+import type { DTuning } from '../lib/types';
+import { tuning, scale, chord, tunings, scales as allScales } from '../lib/data';
+import { tuningTitle, tuningCrumbs, describe, fileName } from '../lib/pages';
+import { fmtCents, fmtErr, round2 } from '../lib/format';
+import { harmonicChart, harmonicReading } from '../lib/chart-svg';
+import notation from '../../data/derived/notation.json';
+
+interface Props {
+  t: DTuning;
+}
+const { t } = Astro.props;
+const notes = [...t.steps.map((s) => s.freq), round2(t.rootHz * 2 ** (t.periodCents / 1200))];
+// Compare: this tuning's major triad (nearest fifth and third), then 12-note equal tuning's.
+const triad = [t.rootHz, t.rootHz * 2 ** (t.third.cents / 1200), t.rootHz * 2 ** (t.fifth.cents / 1200)].map(round2);
+const triad12 = [t.rootHz, t.rootHz * 2 ** (400 / 1200), t.rootHz * 2 ** (700 / 1200)].map(round2);
+const compare = t.id !== '12-edo' && Math.abs(t.third.cents - 386) < 60 && Math.abs(t.fifth.cents - 702) < 30 ? triad12 : null;
+const hasRatios = t.steps.every((s) => s.ratio);
+const hasNames = t.steps.some((s) => s.name);
+
+// Scales in this tuning, grouped: MOS by note count, then named
+const own = t.scales.map(scale);
+const mosScales = own.filter((s) => s.isMosPage).sort((a, b) => a.degrees.length - b.degrees.length);
+const named = own.filter((s) => !s.isMosPage).sort((a, b) => a.degrees.length - b.degrees.length || a.name.localeCompare(b.name));
+const versions = allScales.filter((s) => s.approximates === t.id);
+
+const chordItems = t.chords.map((m) => ({ m, c: chord(m.id) }));
+const similar = t.similar.map((s) => tuning(s.id));
+const compareWith = [t.id === '12-edo' ? tuning('31-edo') : tuning('12-edo'), ...similar.slice(0, 2)];
+const sideways = [
+  ...(t.prev ? [{ name: `← ${tuning(t.prev).name}`, url: tuning(t.prev).url }] : []),
+  ...(t.next ? [{ name: `${tuning(t.next).name} →`, url: tuning(t.next).url }] : []),
+];
+const relatedTunings = t.related.map(tuning).filter(Boolean);
+const famLabel: Record<string, string> = { edo: 'EDO', 'just-intonation': 'just intonation', historical: 'historical temperament', world: 'world tuning' };
+---
+<Base
+  title={tuningTitle(t)}
+  description={describe(t.summary)}
+  path={t.url}
+  crumbs={tuningCrumbs(t)}
+  pageId={t.id}
+  family={t.family}
+  pageType="tuning"
+  contentId={t.id}
+  image={`/share/${fileName(t.id)}.png`}
+>
+  <PageTop name={t.name} sentence={t.summary} aka={t.aka} notes={notes} mode="scale" compare={compare} compareMode="chord" kbTuning={t} appTuning={t.id} />
+  {compare && <p class="aka">Compare plays this tuning's major triad, then the 12-note one.</p>}
+
+  <About id={t.id} heading="About this tuning" observations={t.observations} />
+
+  {t.unverified && (
+    <p class="note">
+      <span class="unverified">unverified</span> These notes come from one documented source and haven't been checked against a second.
+      {t.family === 'world' && ' Musicians and regions tune this differently; the table shows one documented version.'}
+    </p>
+  )}
+
+  <h2>Steps {t.unverified && <span class="unverified">unverified</span>}</h2>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th class="num">Step</th>
+          <th class="num">Cents</th>
+          {hasNames && <th>Note</th>}
+          {hasRatios && <th>Ratio</th>}
+          <th>Nearest simple ratio</th>
+          <th class="num">Error (cents)</th>
+          <th class="num">Hz</th>
+        </tr>
+      </thead>
+      <tbody>
+        {t.steps.map((s) => (
+          <tr>
+            <td class="num">{s.i}</td>
+            <td class="num">{fmtCents(s.cents, 2)}</td>
+            {hasNames && <td>{s.name ?? ''}</td>}
+            {hasRatios && <td>{s.ratio}</td>}
+            <td>{s.nearest?.ratio ?? '—'}</td>
+            <td class="num">{s.nearest ? fmtErr(s.nearest.error, 2) : ''}</td>
+            <td class="num">{s.freq.toFixed(2)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="aka">Nearest ratios come from all ratios up to the 15-odd-limit and are shown only within 15 cents. Frequencies use A4 = 440 Hz; step 0 is {t.rootName} at {t.rootHz.toFixed(2)} Hz.</p>
+  {notation[t.id as keyof typeof notation] && <div class="notation" set:html={notation[t.id as keyof typeof notation]} />}
+
+  <h2>How well it hits harmony</h2>
+  <p>{harmonicReading(t.harmonics, t.fifth.cents)}</p>
+  <Fragment set:html={harmonicChart(t.harmonics, `Errors of the 3rd, 5th, 7th, 11th and 13th harmonics in ${t.name}`)} />
+  <p class="aka">{t.kind === 'edo' ? 'Each bar is the error of the nearest step to that harmonic.' : 'Each bar is the error of the nearest note to that harmonic, measured from the root.'}</p>
+
+  <h2>Scales in this tuning</h2>
+  {own.length > 0 ? (
+    <>
+      {mosScales.length > 0 && <h3>MOS scales</h3>}
+      <LinkList cards type="down" items={mosScales.map((s) => ({ name: s.name, url: s.url, sub: `${s.degrees.length} notes · ${s.signature}` }))} seeAll={{ url: '/scales/', label: 'See all scales' }} />
+      {named.length > 0 && <h3>Named scales</h3>}
+      <LinkList cards type="down" items={named.map((s) => ({ name: s.name, url: s.url, sub: `${s.degrees.length} notes${s.signature ? ` · ${s.signature}` : ''}` }))} seeAll={{ url: '/scales/', label: 'See all scales' }} />
+    </>
+  ) : versions.length > 0 ? (
+    <>
+      <p>This scale also has pages in equal tunings, at the nearest steps:</p>
+      <LinkList cards type="sideways" items={versions.map((s) => ({ name: `${s.name} in ${tuning(s.tuning).name}`, url: s.url, sub: s.pattern.join(' ') }))} />
+    </>
+  ) : t.mos.length > 0 ? (
+    <>
+      <p>Scale pages for {t.name} come in a later update. These MOS scales come from its generators (a generator is the interval you stack to build the scale):</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th class="num">Generator (steps)</th><th class="num">Cents</th><th>MOS scales of 5 to 12 notes</th></tr></thead>
+          <tbody>
+            {t.mos.map((m) => (
+              <tr><td class="num">{m.generator}</td><td class="num">{m.cents.toFixed(1)}</td><td>{m.scales.map((s) => `${s.size} notes (${s.signature})`).join(', ')}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  ) : (
+    <p>{t.name} is used as a whole; it has no separate scale pages yet.</p>
+  )}
+
+  <h2>Chords in this tuning</h2>
+  {chordItems.length ? (
+    <>
+      <p>Chords from the site's list that fit {t.name}, every note within the chord's tolerance. Press a chord to hear it.</p>
+      <ul class="links">
+        {chordItems.slice(0, 12).map(({ m, c }) => (
+          <li>
+            <button type="button" class="btn btn-small" data-play-notes={JSON.stringify(m.freqs)} data-play-label="play_chord" aria-label={`Play ${c.name}`}>▶</button>{' '}
+            <a href={c.url} data-link-type="chord">{c.name}</a> · worst error {m.maxError.toFixed(1)} cents
+          </li>
+        ))}
+      </ul>
+      {chordItems.length > 12 && <p><a href="/chords/" data-link-type="family">See all chords</a></p>}
+    </>
+  ) : (
+    <p>None of the site's chords fit {t.name} within their tolerance. <a href="/chords/" data-link-type="family">See the chord list</a>.</p>
+  )}
+
+  <h2>Neighbours</h2>
+  {sideways.length > 0 && (
+    <nav class="neighbours" aria-label="Neighbouring EDOs">
+      {sideways.map((s) => <a href={s.url} data-link-type="sideways">{s.name}</a>)}
+    </nav>
+  )}
+  <h3>Most similar tunings</h3>
+  <LinkList type="sideways" items={similar.map((x) => ({ name: x.name, url: x.url, sub: `fifth ${fmtErr(x.fifth.error)} · third ${fmtErr(x.third.error)} cents` }))} />
+  {relatedTunings.length > 0 && <><h3>Related</h3><LinkList type="sideways" items={relatedTunings.map((x) => ({ name: x.name, url: x.url }))} /></>}
+  <h3>Compare with</h3>
+  <LinkList type="sideways" items={compareWith.map((x) => ({ name: `${t.name} and ${x.name}`, url: `/compare/?a=${t.id}&b=${x.id}` }))} />
+
+  <Downloads file={fileName(t.id)} name={t.name} />
+  <References sources={t.sources} />
+</Base>

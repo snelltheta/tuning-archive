@@ -1,0 +1,78 @@
+---
+import Base from '../../layouts/Base.astro';
+import HubIntro from '../../components/HubIntro.astro';
+import Player from '../../components/Player.astro';
+import CompareSide from '../../components/CompareSide.astro';
+import { tunings, tuning, FAMILY_NAMES } from '../../lib/data';
+import { HOME, withSuffix } from '../../lib/pages';
+const a = tuning('31-edo');
+const b = tuning('12-edo');
+const groups = (['edo', 'just-intonation', 'historical', 'world'] as const).map((f) => ({ f, list: tunings.filter((x) => x.family === f) }));
+---
+<Base title={withSuffix('Compare two tunings side by side')} description="Pick any two tunings and hear them side by side, with keyboards and harmonic error charts. Play it free in your browser." path="/compare/" crumbs={[HOME, { name: 'Compare', url: '/compare/' }]} pageId="hubs/compare" family="tools" pageType="hub" contentId="hubs/compare">
+  <h1>Compare two tunings</h1>
+  <HubIntro id="compare" />
+  <form class="picker" onsubmit="return false">
+    {(['a', 'b'] as const).map((side) => (
+      <label>{side === 'a' ? 'First' : 'Second'} tuning{' '}
+        <select data-pick={side}>
+          {groups.map((g) => <optgroup label={FAMILY_NAMES[g.f]}>{g.list.map((x) => <option value={x.id} selected={x.id === (side === 'a' ? a.id : b.id)}>{x.name}</option>)}</optgroup>)}
+        </select>
+      </label>
+    ))}
+  </form>
+  <Player notes={[a.rootHz]} mode="scale" playLabel="Play both, one after the other" />
+  <div class="compare-grid">
+    <CompareSide t={a} side="a" />
+    <CompareSide t={b} side="b" />
+  </div>
+</Base>
+<script>
+  import { keyboardSvg, freqOf, type KeyboardTuning } from '../../lib/keyboard-svg';
+  import { harmonicChart } from '../../lib/chart-svg';
+  import { synth, upAndDown } from '../../components/client/audio';
+  import { track, pageContext } from '../../components/client/analytics';
+  type T = KeyboardTuning & { url: string; harmonics: { h: number; error: number }[]; fifth: { cents: number }; third: { cents: number } };
+  let data: T[] | null = null;
+  const notesOf = (t: T) => [...Array(t.size + 1).keys()].map((s) => Math.round(freqOf(t, s) * 100) / 100);
+  async function show(side: string, id: string) {
+    data ??= await (await fetch('/keyboard/tunings.json')).json();
+    const t = data!.find((x) => x.id === id)!;
+    const sec = document.querySelector(`[data-side="${side}"]`)!;
+    const a = sec.querySelector<HTMLAnchorElement>('[data-name]')!;
+    a.href = t.url;
+    a.textContent = t.name;
+    sec.querySelector('[data-facts]')!.textContent = `${t.size} notes. Fifth ${t.fifth.cents.toFixed(1)} cents, major third ${t.third.cents.toFixed(1)} cents.`;
+    const play = sec.querySelector<HTMLElement>('[data-play]')!;
+    play.dataset.playNotes = JSON.stringify(notesOf(t));
+    play.textContent = `▶ Play ${t.name}`;
+    const { svg, shape } = keyboardSvg(t);
+    const host = sec.querySelector('[data-kb] tuning-keyboard')!;
+    host.className = `kb kb-${shape}`;
+    host.innerHTML = svg;
+    sec.querySelector('[data-chart]')!.innerHTML = harmonicChart(t.harmonics, `Harmonic errors in ${t.name}`, 50);
+  }
+  const picks = document.querySelectorAll<HTMLSelectElement>('[data-pick]');
+  picks.forEach((p) => p.addEventListener('change', () => {
+    void show(p.dataset.pick!, p.value);
+    history.replaceState(null, '', `?a=${picks[0].value}&b=${picks[1].value}`);
+  }));
+  const q = new URLSearchParams(location.search);
+  for (const side of ['a', 'b']) {
+    const id = q.get(side);
+    const p = document.querySelector<HTMLSelectElement>(`[data-pick="${side}"]`)!;
+    if (id && id !== p.value && [...p.options].some((o) => o.value === id)) {
+      p.value = id;
+      void show(side, id);
+    }
+  }
+  // "Play both": override the player's Play button
+  const playBoth = document.querySelector('tuning-player [data-play]')!;
+  playBoth.addEventListener('click', async (e) => {
+    e.stopImmediatePropagation();
+    data ??= await (await fetch('/keyboard/tunings.json')).json();
+    const [ta, tb] = [...picks].map((p) => data!.find((x) => x.id === p.value)!);
+    synth().sequence([{ freqs: upAndDown(notesOf(ta)), mode: 'scale' }, { freqs: upAndDown(notesOf(tb)), mode: 'scale' }]);
+    track('play', { ...pageContext(), button: 'compare' });
+  }, { capture: true });
+</script>

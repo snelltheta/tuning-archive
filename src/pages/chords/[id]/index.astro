@@ -1,0 +1,81 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageTop from '../../../components/PageTop.astro';
+import About from '../../../components/About.astro';
+import LinkList from '../../../components/LinkList.astro';
+import References from '../../../components/References.astro';
+import { chords, tuning, scale } from '../../../lib/data';
+import { chordTitle, describe, HOME, familyCrumb } from '../../../lib/pages';
+import { fmtCents, fmtErr } from '../../../lib/format';
+
+export function getStaticPaths() {
+  return chords.map((c) => ({ params: { id: c.id }, props: { c } }));
+}
+const { c } = Astro.props;
+// Show the keyboard of the most accurate featured EDO that plays it.
+const featured = [31, 22, 53, 41, 19, 24, 17, 12];
+const kbMatch = featured.map((n) => c.matches.find((m) => m.tuning === `${n}-edo`)).filter(Boolean).sort((a, b) => a!.maxError - b!.maxError)[0] ?? c.matches.find((m) => m.tuning.endsWith('-edo'));
+const kbT = tuning(kbMatch?.tuning ?? '31-edo');
+const crumbs = [HOME, familyCrumb('chords'), { name: c.name, url: c.url }];
+const scaleItems = c.scales.map((x) => scale(x.id)).sort((a, b) => tuning(a.tuning).size - tuning(b.tuning).size);
+---
+<Base title={chordTitle(c)} description={describe(c.summary)} path={c.url} crumbs={crumbs} pageId={c.id} family="chords" pageType="chord" contentId={c.id} image={`/share/${c.id}.png`}>
+  <PageTop
+    name={c.name}
+    sentence={c.summary}
+    aka={c.aka}
+    notes={c.justFreqs}
+    mode="chord"
+    compare={c.twelveFreqs}
+    compareMode="chord"
+    kbTuning={kbT}
+    lit={kbMatch ? kbMatch.steps.map((s) => s % kbT.size) : []}
+    ring={kbMatch?.steps}
+    kbNote={kbMatch ? `The keyboard shows the chord in <a href="${kbT.url}" data-link-type="sideways">${kbT.name}</a>, ringed.` : undefined}
+  />
+  <p class="aka">Play sounds the just version; Compare plays it, then the 12-note version.</p>
+
+  <h2>Just and 12-note versions side by side</h2>
+  {c.unverified && <p class="note"><span class="unverified">unverified</span> This chord's definition comes from one source.</p>}
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Note</th><th>Just ratio</th><th class="num">Just cents</th><th class="num">12-note cents</th><th class="num">Difference</th></tr></thead>
+      <tbody>
+        {c.ratios.map((r, i) => (
+          <tr><td>{i + 1}</td><td>{r}</td><td class="num">{fmtCents(c.cents[i])}</td><td class="num">{c.semitones[i] * 100}</td><td class="num">{fmtErr(c.semitones[i] * 100 - c.cents[i])}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>
+    <button type="button" class="btn btn-small" data-play-notes={JSON.stringify(c.justFreqs)} data-play-label="play_chord">▶ Just version</button>{' '}
+    <button type="button" class="btn btn-small" data-play-notes={JSON.stringify(c.twelveFreqs)} data-play-label="play_chord">▶ 12-note version</button>
+  </p>
+
+  <About id={c.id} heading="How it sounds and where it's used" observations={c.observations} />
+
+  <h2>Every tuning where it fits</h2>
+  <p>Sorted by the worst note's error, smallest first. Every note must be within {c.tolerance} cents. Press ▶ to hear it in that tuning.</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th></th><th>Tuning</th><th>Steps</th><th class="num">Worst error</th><th>Errors by note</th></tr></thead>
+      <tbody>
+        {c.matches.map((m) => (
+          <tr>
+            <td><button type="button" class="btn btn-small" data-play-notes={JSON.stringify(m.freqs)} data-play-label="play_chord" aria-label={`Play in ${tuning(m.tuning).name}`}>▶</button></td>
+            <td><a href={tuning(m.tuning).url} data-link-type="chord">{tuning(m.tuning).name}</a></td>
+            <td>{m.steps.join(' ')}</td>
+            <td class="num">{m.maxError.toFixed(1)}</td>
+            <td>{m.errors.map((e) => fmtErr(e)).join(', ')}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Scales that contain it</h2>
+  {scaleItems.length ? <LinkList type="chord" items={scaleItems.map((s) => ({ name: `${s.name} in ${tuning(s.tuning).name}`, url: s.url }))} seeAll={{ url: '/scales/', label: 'See all scales' }} /> : <p>No scale on the site contains it yet.</p>}
+  <p>More chords: <a href="/chords/" data-link-type="family">the chord list</a>.</p>
+
+  <References sources={c.sources} />
+</Base>

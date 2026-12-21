@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import HubIntro from '../../components/HubIntro.astro';
+import { scales, tuning } from '../../lib/data';
+import { HOME, withSuffix } from '../../lib/pages';
+const list = [...scales].sort((a, b) => tuning(a.tuning).size - tuning(b.tuning).size || a.degrees.length - b.degrees.length || a.name.localeCompare(b.name));
+---
+<Base title={withSuffix('All scales: every scale page in one table')} description="Every scale on Tuning Archive in one sortable table: tuning, notes, step pattern and MOS pattern. Play it free in your browser." path="/scales/" crumbs={[HOME, { name: 'All scales', url: '/scales/' }]} pageId="hubs/scales" family="scales" pageType="hub" contentId="hubs/scales">
+  <h1>All scales</h1>
+  <HubIntro id="scales" />
+  <div class="table-scroll">
+    <table data-sortable>
+      <thead><tr><th>Scale</th><th>Tuning</th><th class="num">Notes</th><th>Steps</th><th>Pattern</th><th>Other names</th></tr></thead>
+      <tbody>
+        {list.map((s) => (
+          <tr>
+            <td data-v={s.name}><a href={s.url} data-link-type="down">{s.name}</a></td>
+            <td data-v={String(tuning(s.tuning).size).padStart(3, '0')}><a href={tuning(s.tuning).url} data-link-type="up">{tuning(s.tuning).name}</a></td>
+            <td class="num">{s.degrees.length}</td>
+            <td>{s.pattern.join(' ')}</td>
+            <td>{s.signature ?? ''}</td>
+            <td>{s.aka.join(', ')}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>See how the scales nest in the <a href="/scales/tree/" data-link-type="family">scale family tree</a>.</p>
+</Base>
+<script>
+  import '../../components/client/sort';
+</script>

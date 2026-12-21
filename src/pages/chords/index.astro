@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import HubIntro from '../../components/HubIntro.astro';
+import Player from '../../components/Player.astro';
+import { chords, chord } from '../../lib/data';
+import { HOME, familyCrumb, withSuffix } from '../../lib/pages';
+const demo = chord('harmonic-seventh');
+---
+<Base title={withSuffix('Chords in every tuning: just, 12-note and beyond')} description="25 chords, from the major triad to the 4:5:6:7:9:11 otonal chord, matched in every tuning on the site. Play it free in your browser." path="/chords/" crumbs={[HOME, familyCrumb('chords')]} pageId="hubs/chords" family="chords" pageType="hub" contentId="hubs/chords">
+  <h1>Chords</h1>
+  <HubIntro id="chords" />
+  <p>Hear one: the harmonic seventh chord, then its 12-note version.</p>
+  <Player notes={demo.justFreqs} mode="chord" compare={demo.twelveFreqs} compareMode="chord" />
+  <h2>All {chords.length} chords</h2>
+  <div class="table-scroll">
+    <table data-sortable>
+      <thead><tr><th>Chord</th><th>Ratios</th><th class="num">Tunings it fits</th><th class="num">Worst 12-note error</th><th class="num">Scales</th></tr></thead>
+      <tbody>
+        {chords.map((c) => {
+          const w = Math.max(...c.cents.map((x, i) => Math.abs(c.semitones[i] * 100 - x)));
+          return (
+            <tr>
+              <td data-v={c.name}><a href={c.url} data-link-type="down">{c.name}</a></td>
+              <td>{c.ratios.join(' ')}</td>
+              <td class="num">{c.matches.length}</td>
+              <td class="num">{w.toFixed(1)}</td>
+              <td class="num">{c.scales.length}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+</Base>
+<script>
+  import '../../components/client/sort';
+</script>

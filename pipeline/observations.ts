@@ -1,2 +1,220 @@
-import type { Derived } from '../src/lib/types';
-export function addObservations(_d: Derived) {}
+// Computed observations: plain sentences generated from each page's facts.
+// A sentence is only added when its fact holds for this page; generic facts are left out.
+import type { Derived, DTuning, DScale, DChord } from '../src/lib/types';
+import { hexLayout, edoError } from '../src/music/edo';
+import { ratioCents, parseRatio } from '../src/music/ratio';
+import { FEATURED_EDOS } from './derive';
+
+const f1 = (x: number) => (Math.round(x * 10) / 10).toFixed(1);
+const off = (e: number, what = '') => {
+  const a = Math.abs(e);
+  if (a < 0.05) return `exactly pure${what}`;
+  return `${f1(a)} cents ${e > 0 ? 'sharp' : 'flat'}${what}`;
+};
+const list = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
+const primeLimit = (r: string) => {
+  const q = parseRatio(r);
+  let p = 1;
+  for (let x of [q.n, q.d]) {
+    for (let k = 2; k <= x; k++) {
+      while (x % k === 0) {
+        p = Math.max(p, k);
+        x /= k;
+      }
+    }
+  }
+  return p;
+};
+
+const NOTABLE = ['neutral-triad', 'harmonic-seventh', 'subminor-triad', 'supermajor-triad', 'otonal-hexad', 'major-triad', 'minor-triad'];
+
+function chordSentence(d: Derived, matched: string[], what: string): string | null {
+  if (!matched.length) return `${what} none of the site's ${d.chords.length} chords within their tolerance.`;
+  const names = NOTABLE.filter((c) => matched.includes(c)).map((c) => d.chords.find((x) => x.id === c)!.name.toLowerCase());
+  const extra = names.length ? `, including the ${list(names.slice(0, 3))}` : '';
+  return `${what} ${matched.length} of the site's ${d.chords.length} chords within their tolerance${extra}.`;
+}
+
+function fifthFamily(c: number): string | null {
+  if (c >= 683 && c < 699.5) return 'Its fifth falls in the meantone range (about 683 to 700 cents), so stacked fifths give sweet major thirds.';
+  if (c >= 699.5 && c <= 704.5) return 'Its fifth is within a few cents of pure, so it behaves like Pythagorean tuning: clean fifths, bright major thirds.';
+  if (c > 704.5 && c <= 720) return 'Its fifth is wider than pure (the "superpyth" range), which pushes its major thirds up toward 9:7.';
+  return null;
+}
+
+function edoObservations(d: Derived, t: DTuning): string[] {
+  const n = t.size;
+  const out: string[] = [];
+  const step = 1200 / n;
+  out.push(
+    step > 100
+      ? `Each step is ${f1(step)} cents wide, ${f1(step / 100)} times the size of a 12-note semitone.`
+      : step === 100
+        ? `Each step is exactly 100 cents, one 12-note semitone.`
+        : `Each step is ${f1(step)} cents wide, so about ${f1(100 / step)} steps make a 12-note semitone.`,
+  );
+  out.push(`The best fifth is ${t.fifth.step} steps (${f1(t.fifth.cents)} cents), ${off(t.fifth.error)} of a pure 3:2 fifth.`);
+  out.push(`The best major third is ${t.third.step} steps (${f1(t.third.cents)} cents), ${off(t.third.error)} of a pure 5:4 third.`);
+  const e7 = t.harmonics.find((h) => h.h === 7)!.error;
+  out.push(
+    Math.abs(e7) <= 5
+      ? `The 7th harmonic (7:4) is within ${f1(Math.abs(e7))} cents, so harmonic seventh chords sound smooth.`
+      : `The 7th harmonic (7:4) is missed by ${f1(Math.abs(e7))} cents.`,
+  );
+  const e11 = t.harmonics.find((h) => h.h === 11)!.error;
+  if (Math.abs(e11) <= 8) out.push(`The 11th harmonic (11:8) is within ${f1(Math.abs(e11))} cents, which few tunings manage.`);
+  const L = hexLayout(n);
+  if (!L.fallback)
+    out.push(
+      `Stacking its fifth gives a 7-note diatonic scale with whole tones of ${L.wholeTone} steps and semitones of ${L.semitone} ${L.semitone === 1 ? 'step' : 'steps'}, so a sharp raises a note by ${L.wholeTone - L.semitone} ${L.wholeTone - L.semitone === 1 ? 'step' : 'steps'}.`,
+    );
+  else
+    out.push(
+      L.semitone <= 0
+        ? `Its best fifth is so wide that seven stacked fifths give no real semitone, so the usual major scale doesn't form.`
+        : `Its whole tone and semitone come out the same size, so sharps and flats have nothing to add.`,
+    );
+  const ff = L.fallback ? null : fifthFamily(t.fifth.cents);
+  if (ff) out.push(ff);
+  const divisors = [];
+  for (let k = 5; k < n; k++) if (n % k === 0) divisors.push(k);
+  if (divisors.length) out.push(`It contains ${list(divisors.map((k) => `${k} EDO`))} exactly, since ${n} is a multiple of ${list(divisors.map(String))}.`);
+  // record setters
+  const absF = Math.abs(t.fifth.error);
+  const better5 = d.tunings.filter((o) => o.kind === 'edo' && o.size < n && Math.abs(o.fifth.error) <= absF);
+  if (n > 5 && better5.length === 0) out.push(`No smaller EDO has a fifth this close to pure.`);
+  const absT = Math.abs(t.third.error);
+  const better3 = d.tunings.filter((o) => o.kind === 'edo' && o.size < n && Math.abs(o.third.error) <= absT);
+  if (n > 5 && better3.length === 0) out.push(`No smaller EDO has a major third this close to pure.`);
+  // neighbours
+  const prev = t.prev ? d.tunings.find((x) => x.id === t.prev)! : null;
+  const next = t.next ? d.tunings.find((x) => x.id === t.next)! : null;
+  if (prev && next && absF < Math.abs(prev.fifth.error) && absF < Math.abs(next.fifth.error))
+    out.push(`Its fifth is closer to pure than the fifths of ${prev.name} and ${next.name}.`);
+  const cs = chordSentence(d, t.chords.map((c) => c.id), 'It plays');
+  if (cs) out.push(cs);
+  const sizes = [...new Set(t.mos.flatMap((m) => m.scales.map((s) => s.size)))].sort((a, b) => a - b);
+  if (t.mos.length) out.push(`${t.mos.length} different generators make MOS scales of 5 to 12 notes here, covering scale sizes ${list(sizes.map(String))}.`);
+  return out;
+}
+
+const NAMES12 = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'G#', 'A', 'Bb', 'B'];
+
+function otherTuningObservations(d: Derived, t: DTuning): string[] {
+  const out: string[] = [];
+  const N = t.size;
+  const steps = t.cents.map((c, i) => (i + 1 < N ? t.cents[i + 1] : t.periodCents) - c);
+  out.push(`It has ${N} notes per octave, with steps from ${f1(Math.min(...steps))} to ${f1(Math.max(...steps))} cents wide.`);
+  out.push(`From its root, the nearest fifth is ${f1(t.fifth.cents)} cents (${off(t.fifth.error)}) and the nearest major third is ${f1(t.third.cents)} cents (${off(t.third.error)}).`);
+  if (N === 12) {
+    const name = (i: number) => t.steps[i].name ?? NAMES12[i];
+    const fifths = t.cents.map((c, i) => {
+      const j = (i + 7) % 12;
+      const up = t.cents[j] + (j < i ? 1200 : 0) - c;
+      return { i, j, c: up, e: up - ratioCents('3/2') };
+    });
+    const pure = fifths.filter((f) => Math.abs(f.e) < 0.5).length;
+    const worst = [...fifths].sort((a, b) => Math.abs(b.e) - Math.abs(a.e))[0];
+    out.push(pure === 12 ? 'All twelve of its fifths are pure.' : pure === 0 ? 'None of its twelve fifths is pure: every one is tempered.' : `${pure} of its twelve fifths are pure; the other ${12 - pure} are tempered.`);
+    if (Math.abs(worst.e) > 15) out.push(`Its worst fifth, ${name(worst.i)} to ${name(worst.j)}, is ${f1(worst.c)} cents: a "wolf" ${f1(Math.abs(worst.e))} cents from pure.`);
+    else out.push(`Even its worst fifth, ${name(worst.i)} to ${name(worst.j)}, is only ${f1(Math.abs(worst.e))} cents from pure, so every key is usable.`);
+    const thirds = t.cents.map((c, i) => {
+      const j = (i + 4) % 12;
+      return { i, j, c: t.cents[j] + (j < i ? 1200 : 0) - c };
+    });
+    const best = [...thirds].sort((a, b) => Math.abs(a.c - 386.31) - Math.abs(b.c - 386.31))[0];
+    const widest = [...thirds].sort((a, b) => b.c - a.c)[0];
+    out.push(`Its major thirds range from ${f1(Math.min(...thirds.map((x) => x.c)))} to ${f1(widest.c)} cents; the sweetest is ${name(best.i)} to ${name(best.j)}.`);
+  }
+  if (t.steps.every((s) => s.ratio)) {
+    const p = Math.max(...t.steps.map((s) => primeLimit(s.ratio!)));
+    const big = Math.max(...t.steps.flatMap((s) => s.ratio!.split('/').map(Number)));
+    out.push(`All its notes are whole-number ratios using primes up to ${p}; the largest number in them is ${big}.`);
+  } else {
+    const near = t.steps.filter((s) => s.nearest && Math.abs(s.nearest.error) <= 5).length;
+    out.push(`${near} of its ${N} notes are within 5 cents of a simple ratio.`);
+  }
+  const edo = t.similar.map((s) => d.tunings.find((x) => x.id === s.id)!).find((x) => x.kind === 'edo');
+  if (edo) out.push(`The EDO nearest to it by fifth and major third is ${edo.name}.`);
+  const cs = chordSentence(d, t.chords.map((c) => c.id), 'It plays');
+  if (cs) out.push(cs);
+  const versions = d.scales.filter((s) => s.approximates === t.id);
+  if (versions.length) out.push(`Its nearest versions in equal tunings are on the ${list(versions.map((s) => d.tunings.find((x) => x.id === s.tuning)!.name))} scale pages.`);
+  return out;
+}
+
+function thirdQuality(c: number): string {
+  if (c < 250) return '';
+  if (c < 290) return 'a subminor third';
+  if (c < 330) return 'a minor third';
+  if (c < 370) return 'a neutral third, between minor and major';
+  if (c < 410) return 'a major third';
+  if (c < 450) return 'a supermajor third';
+  return '';
+}
+
+function scaleObservations(d: Derived, s: DScale): string[] {
+  const t = d.tunings.find((x) => x.id === s.tuning)!;
+  const out: string[] = [];
+  const N = s.degrees.length;
+  const sizes = [...new Set(s.pattern)].sort((a, b) => b - a);
+  out.push(`It has ${N} notes, with steps of ${s.pattern.join(' ')} in ${t.name}.`);
+  if (s.signature)
+    out.push(`Its steps come in two sizes, ${sizes[0]} and ${sizes[1]} (${f1((sizes[0] * 1200) / t.size)} and ${f1((sizes[1] * 1200) / t.size)} cents), arranged as a ${s.signature} MOS pattern.`);
+  else out.push(`Its steps come in ${sizes.length} sizes, from ${f1((sizes[sizes.length - 1] * 1200) / t.size)} to ${f1((sizes[0] * 1200) / t.size)} cents, so it is not a MOS scale.`);
+  const nearJ = s.intervals.filter((x) => x.nearest && Math.abs(x.nearest.error) <= 5).length;
+  out.push(`${nearJ} of its ${N} notes are within 5 cents of a simple ratio.`);
+  const worst = [...s.intervals].sort((a, b) => Math.abs(b.closest12.error) - Math.abs(a.closest12.error))[0];
+  if (Math.abs(worst.closest12.error) < 0.5) out.push(`Every note matches 12-note equal tuning exactly.`);
+  else out.push(`Its biggest difference from the closest 12-note notes is ${f1(Math.abs(worst.closest12.error))} cents, on degree ${worst.degree} (a ${worst.closest12.name} ${worst.closest12.error > 0 ? 'raised' : 'lowered'}).`);
+  const third = s.intervals.find((x) => x.cents >= 250 && x.cents < 450);
+  if (third && thirdQuality(third.cents)) out.push(`Its first third above the root is ${f1(third.cents)} cents: ${thirdQuality(third.cents)}.`);
+  const cs = chordSentence(d, s.chords.map((c) => c.id), 'It contains');
+  if (cs) out.push(cs);
+  if (s.generator) out.push(`It can be built by stacking ${s.generator.steps} steps (${f1((s.generator.steps * 1200) / t.size)} cents) ${N - 1} times and folding the notes into one octave.`);
+  const parentNames = s.parents.map((p) => d.scales.find((x) => x.id === p)!.name);
+  if (parentNames.length) out.push(`Every note of it is also in ${list(parentNames)}.`);
+  const childNames = s.children.map((p) => d.scales.find((x) => x.id === p)!.name);
+  if (childNames.length) out.push(`${list(childNames)} ${childNames.length === 1 ? 'sits' : 'sit'} inside it.`);
+  const elsewhere = s.sameElsewhere.filter((x) => x.type === 'scale').length;
+  if (elsewhere) out.push(`The same ${s.sameElsewhere[0].reason === 'name' ? 'name or step pattern' : 'step pattern'} appears in ${elsewhere} other tuning${elsewhere === 1 ? '' : 's'} on this site.`);
+  return out;
+}
+
+function chordObservations(d: Derived, c: DChord): string[] {
+  const out: string[] = [];
+  const total = d.tunings.length;
+  out.push(`It matches ${c.matches.length} of the site's ${total} tunings with every note within ${c.tolerance} cents.`);
+  const edoMatches = c.matches.filter((m) => m.tuning.endsWith('-edo')).map((m) => ({ m, n: Number(m.tuning.split('-')[0]) }));
+  const smallest = [...edoMatches].sort((a, b) => a.n - b.n)[0];
+  if (smallest) out.push(`The smallest EDO that plays it is ${smallest.n} EDO, with a worst error of ${f1(smallest.m.maxError)} cents.`);
+  const under32 = edoMatches.filter((x) => x.n <= 31).sort((a, b) => a.m.maxError - b.m.maxError)[0];
+  if (under32) out.push(`Among EDOs up to 31 notes, ${under32.n} EDO plays it most accurately (worst error ${f1(under32.m.maxError)} cents).`);
+  const e12 = c.cents.map((x, i) => c.semitones[i] * 100 - x);
+  const w12 = e12.reduce((a, b) => (Math.abs(b) > Math.abs(a) ? b : a), 0);
+  out.push(
+    Math.abs(w12) <= c.tolerance
+      ? `12-note equal tuning plays it with its worst note ${f1(Math.abs(w12))} cents off.`
+      : `In 12-note equal tuning its worst note is ${f1(Math.abs(w12))} cents off, too far to count as a match.`,
+  );
+  const feat = FEATURED_EDOS.filter((n) => edoMatches.some((x) => x.n === n));
+  out.push(feat.length ? `Of the featured EDOs, it fits in ${list(feat.map((n) => `${n}`))} EDO.` : `None of the featured EDOs plays it within ${c.tolerance} cents.`);
+  out.push(`It spans ${f1(c.cents[c.cents.length - 1])} cents from its lowest to its highest note.`);
+  const primes = Math.max(...c.ratios.map(primeLimit));
+  out.push(`Its notes are ${list(c.ratios)} above the root, using primes up to ${primes}.`);
+  if (c.scales.length) out.push(`It appears in ${c.scales.length} scale${c.scales.length === 1 ? '' : 's'} on this site.`);
+  return out;
+}
+
+export function addObservations(d: Derived) {
+  for (const t of d.tunings) t.observations = t.kind === 'edo' ? edoObservations(d, t) : otherTuningObservations(d, t);
+  for (const s of d.scales) s.observations = scaleObservations(d, s);
+  for (const c of d.chords) c.observations = chordObservations(d, c);
+}
+
+/** Observations that differ from every neighbour's (gate 2 counts these). */
+export function distinctObservations(own: string[], neighbours: string[][]): string[] {
+  return own.filter((o) => neighbours.every((n) => !n.includes(o)));
+}
+
+export { edoError };

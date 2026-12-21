@@ -1,0 +1,22 @@
+---
+import Base from '../../../layouts/Base.astro';
+import HubIntro from '../../../components/HubIntro.astro';
+import { scales, tuning } from '../../../lib/data';
+import { HOME, withSuffix } from '../../../lib/pages';
+import type { DScale } from '../../../lib/types';
+const byTuning = [...new Set(scales.map((s) => s.tuning))].sort((a, b) => tuning(a).size - tuning(b).size);
+const roots = (tid: string) => scales.filter((s) => s.tuning === tid && !s.primaryParent).sort((a, b) => b.degrees.length - a.degrees.length);
+const kids = (s: DScale) => scales.filter((x) => x.primaryParent === s.id).sort((a, b) => b.degrees.length - a.degrees.length);
+const render = (s: DScale): string =>
+  `<li><a href="${s.url}" data-link-type="down">${s.name}</a> <span class="aka">${s.degrees.length} notes</span>${kids(s).length ? `<ul>${kids(s).map(render).join('')}</ul>` : ''}</li>`;
+---
+<Base title={withSuffix('Scale family tree: which scales sit inside which')} description="Every scale on the site nested inside the larger scales that contain all its notes, tuning by tuning. Play it free in your browser." path="/scales/tree/" crumbs={[HOME, { name: 'All scales', url: '/scales/' }, { name: 'Family tree', url: '/scales/tree/' }]} pageId="hubs/tree" family="scales" pageType="hub" contentId="hubs/tree">
+  <h1>Scale family tree</h1>
+  <HubIntro id="tree" />
+  {byTuning.map((tid) => (
+    <section class="tree">
+      <h2><a href={tuning(tid).url} data-link-type="up">{tuning(tid).name}</a></h2>
+      <ul set:html={roots(tid).map(render).join('')} />
+    </section>
+  ))}
+</Base>

@@ -98,3 +98,11 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .search-box input { font: inherit; padding: .5rem .7rem; width: 100%; max-width: 30rem; border: 1px solid #9b968c; border-radius: 6px; }
 .picker select { font: inherit; padding: .4rem; }
 @media (max-width: 40rem) { h1 { font-size: 1.6rem; } }
+.sort-btn { font: inherit; font-weight: 600; background: none; border: 0; padding: 0; cursor: pointer; color: inherit; text-decoration: underline dotted; }
+.tree ul { list-style: none; padding-left: 1.2rem; border-left: 1px solid var(--line); }
+.tree > ul { padding-left: 0; border: 0; }
+.tree li { margin: .2rem 0; }
+.famous { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: .75rem; list-style: none; padding: 0; }
+.famous li { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: .75rem; }
+.famous p { margin: .3rem 0; font-size: .93rem; }
+.compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 1rem; }

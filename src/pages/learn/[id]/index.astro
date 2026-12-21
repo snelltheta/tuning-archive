@@ -1,0 +1,43 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageTop from '../../../components/PageTop.astro';
+import LinkList from '../../../components/LinkList.astro';
+import { content, tuning, scale, chord } from '../../../lib/data';
+import { CONCEPTS, linkConcepts } from '../../../lib/concepts';
+import { withSuffix, describe, HOME, familyCrumb } from '../../../lib/pages';
+import { round2 } from '../../../lib/format';
+
+export function getStaticPaths() {
+  return CONCEPTS.map((c) => ({ params: { id: c.id }, props: { c } }));
+}
+const { c } = Astro.props;
+const entry = content[`learn/${c.id}`];
+const summary = (entry?.data.summary as string) ?? `${c.title}, explained with sound.`;
+const examples = c.examples.map((id) => {
+  if (id.includes('/')) {
+    const s = scale(id);
+    return { name: `${s.name} in ${tuning(s.tuning).name}`, url: s.url };
+  }
+  const t = tuning(id);
+  if (t) return { name: t.name, url: t.url };
+  const ch = chord(id);
+  return { name: ch.name, url: ch.url };
+});
+const first = c.examples.find((id) => !id.includes('/') && tuning(id)) ?? '31-edo';
+const kbT = tuning(first);
+const notes = [...kbT.steps.map((s) => s.freq), round2(kbT.rootHz * 2)];
+const others = CONCEPTS.filter((x) => x.id !== c.id);
+---
+<Base title={withSuffix(`${c.title}, explained with sound`)} description={describe(summary)} path={`/learn/${c.id}/`} crumbs={[HOME, familyCrumb('learn'), { name: c.title, url: `/learn/${c.id}/` }]} pageId={`learn/${c.id}`} family="learn" pageType="concept" contentId={`learn/${c.id}`}>
+  <PageTop name={c.title} sentence={summary} aka={[]} notes={notes} mode="scale" kbTuning={kbT} kbNote={`The keyboard plays <a href="${kbT.url}" data-link-type="sideways">${kbT.name}</a>.`} />
+  <article class="prose">
+    {entry ? <Fragment set:html={linkConcepts(entry.html, `learn/${c.id}`)} /> : <p class="note" data-missing-intro>This explanation hasn't been written yet.</p>}
+  </article>
+  <h2>Tunings that show it best</h2>
+  <LinkList type="sideways" items={examples} />
+  <h2>Other concepts</h2>
+  <LinkList type="concept" items={others.map((o) => ({ name: o.title, url: `/learn/${o.id}/` }))} />
+</Base>
+<script>
+  import '../../../components/client/demos';
+</script>

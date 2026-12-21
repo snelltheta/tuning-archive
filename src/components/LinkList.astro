@@ -1,0 +1,23 @@
+---
+// A list of at most 12 links, sorted by the caller, with a "see all" link to the full list.
+interface Props {
+  items: { name: string; url: string; sub?: string }[];
+  type: 'down' | 'sideways' | 'chord' | 'up' | 'family' | 'concept';
+  seeAll?: { url: string; label: string };
+  cards?: boolean;
+  max?: number;
+}
+const { items, type, seeAll, cards = false, max = 12 } = Astro.props;
+const shown = items.slice(0, max);
+---
+{shown.length > 0 && (
+  <ul class={cards ? 'cards' : 'links'}>
+    {shown.map((i) => (
+      <li>
+        <a href={i.url} data-link-type={type}>{i.name}</a>
+        {i.sub && (cards ? <span class="sub">{i.sub}</span> : <span> · {i.sub}</span>)}
+      </li>
+    ))}
+  </ul>
+)}
+{seeAll && items.length > max && <p><a href={seeAll.url} data-link-type="family">{seeAll.label}</a></p>}

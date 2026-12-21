@@ -2,10 +2,7 @@
 import '../styles/site.css';
 import site from '../site.config';
 
-export interface Crumb {
-  name: string;
-  url: string;
-}
+import type { Crumb } from '../lib/types';
 interface Props {
   title: string;
   description: string;
@@ -15,10 +12,14 @@ interface Props {
   /** why the page is noindex (written into a comment for the quality report) */
   pageId?: string;
   family?: string;
+  /** tuning | scale | chord | concept | hub: which quality gates apply */
+  pageType?: string;
+  /** content/<id>.md that holds this page's written intro */
+  contentId?: string;
   image?: string;
   ogType?: string;
 }
-const { title, description, path, crumbs = [], noindex = false, pageId, family = '', image, ogType = 'website' } = Astro.props;
+const { title, description, path, crumbs = [], noindex = false, pageId, family = '', image, ogType = 'website', pageType = 'hub', contentId } = Astro.props;
 const canonical = new URL(path, site.url).href;
 const imageUrl = image ? new URL(image, site.url).href : new URL('/share/default.png', site.url).href;
 const breadcrumbLd =
@@ -68,7 +69,7 @@ const a = site.analytics;
     {a.provider === 'plausible' && <script defer data-domain={a.plausibleDomain} src="https://plausible.io/js/script.tagged-events.js"></script>}
     <slot name="head" />
   </head>
-  <body data-page={pageId ?? path} data-family={family}>
+  <body data-page={pageId ?? path} data-family={family} data-page-type={pageType} data-content-id={contentId}>
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-head">
       <div class="wrap">
@@ -78,7 +79,7 @@ const a = site.analytics;
         </nav>
       </div>
     </header>
-    <main id="main" class="wrap" data-pagefind-body={noindex ? undefined : ''}>
+    <main id="main" class="wrap" data-pagefind-body>
       {crumbs.length > 0 && (
         <nav class="crumbs" aria-label="Breadcrumb">
           <ol>

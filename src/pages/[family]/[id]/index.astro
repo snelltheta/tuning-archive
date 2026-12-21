@@ -1,0 +1,9 @@
+---
+import TuningPage from '../../../components/TuningPage.astro';
+import { tunings } from '../../../lib/data';
+export function getStaticPaths() {
+  return tunings.filter((t) => t.kind !== 'edo').map((t) => ({ params: { family: t.family, id: t.id }, props: { t } }));
+}
+const { t } = Astro.props;
+---
+<TuningPage t={t} />

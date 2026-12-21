@@ -42,3 +42,13 @@ Choices made where the build spec was silent or left an option open. One line ea
 - **Compare with 12-note.** It plays the page's notes, then the same notes rounded to 12-note equal tuning. Scale pages, chord pages and tuning pages (comparing their major triad) have it; 12 EDO pages don't.
 - **Voice stealing.** With ten notes held, a new note takes the oldest held note's voice (5 ms fade).
 - **iPhone ring switch.** `navigator.audioSession.type = "playback"` is set when the first AudioContext is made. A test checks this with a stand-in for the API; a real iPhone check is in the README's launch checklist.
+
+## Pages, links and text
+
+- **Intros are drafts.** All 218 intros in `content/` were drafted by the build agent and carry `reviewed: false`. Under gate 3 these pages stay noindex until Steve reads each one and sets `reviewed: true`. Facts in the drafts come from the computed data or from well-known history; anything shaky is worded with care ("often linked with", "one documented example").
+- **Concept pages** have 330–450 words, plus two or three `<interval-demo>`/`<chord-demo>` elements each. With scripts off, each demo shows a sentence saying what it plays.
+- **The 12-link limit** covers lists of links (`ul.links`). Data tables, such as the family indexes and the chord match tables, are exempt, because a table row is data rather than a link list. Mode lists hold buttons, not links, so they don't count.
+- **Click depth.** Home links to every family hub, and the hubs list every page in their family, so every page is 2 clicks from home. `tests/built.test.ts` checks for 4 clicks or fewer, and postbuild fails the build if any page is further.
+- **Thai 7 EDO** stays at `/edo/7/` and is listed in the World hub, rather than having a second page.
+- **Compare links** use query strings (`/compare/?a=31-edo&b=12-edo`). The compare page is one indexed page, and the query only preselects the two tunings.
+- **Keyboard page** counts as a hub, with intro `content/hubs/keyboard.md`.

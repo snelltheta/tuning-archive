@@ -1,0 +1,8 @@
+---
+interface Props { autofocus?: boolean }
+---
+<form class="search-box" action="/search/" method="get" role="search">
+  <label for="q">Search tunings, scales and chords</label><br />
+  <input id="q" name="q" type="search" placeholder="for example 19-TET, maqam rast, harmonic seventh" autocomplete="off" autofocus={Astro.props.autofocus} />
+  <button class="btn btn-small" type="submit">Search</button>
+</form>

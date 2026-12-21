@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import HubIntro from '../../components/HubIntro.astro';
+import sources from '../../../data/sources.json';
+import { HOME, withSuffix } from '../../lib/pages';
+---
+<Base title={withSuffix('How this site is made')} description="How Tuning Archive computes its numbers, which sources it uses for names and facts, and who writes the text." path="/about/" crumbs={[HOME, { name: 'How this site is made', url: '/about/' }]} pageId="hubs/about" family="about" pageType="hub" contentId="hubs/about">
+  <h1>How this site is made</h1>
+  <HubIntro id="about" />
+  <h2>Sources and licences</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Source</th><th>Licence</th><th>How the site uses it</th></tr></thead>
+      <tbody>{sources.map((s) => <tr><td><a href={s.url} rel="nofollow noopener">{s.name}</a></td><td>{s.licence}</td><td>{s.use}</td></tr>)}</tbody>
+    </table>
+  </div>
+</Base>

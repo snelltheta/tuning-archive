@@ -1,0 +1,7 @@
+---
+reviewed: false
+---
+
+Dastgah Chahargah is a Persian mode system with a bold, majestic sound. This version uses a 24-tone grid with a koron second and a wide gap of about 250 cents.
+
+That pairing of a small neutral step and a wide step appears twice in the scale, giving it a strong, symmetrical shape. It is sometimes compared to Arabic maqam Hijaz, though its tuning differs. Persian players tune its notes by ear. This 24-tone version is one simplified example for comparison.

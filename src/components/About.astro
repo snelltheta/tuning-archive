@@ -1,0 +1,21 @@
+---
+// "About this ..." section: the written intro plus computed observations, with concept terms linked on first use.
+import { content } from '../lib/data';
+import { linkConcepts } from '../lib/concepts';
+interface Props {
+  id: string;
+  heading: string;
+  observations: string[];
+  conceptSelf?: string;
+}
+const { id, heading, observations, conceptSelf = '' } = Astro.props;
+const intro = content[id];
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const obsHtml = `<ul class="obs">${observations.map((o) => `<li>${esc(o)}</li>`).join('')}</ul>`;
+const html = linkConcepts((intro?.html ?? '') + '<h3>What the numbers say</h3>' + obsHtml, conceptSelf);
+---
+<section class="prose" aria-labelledby="about-h">
+  <h2 id="about-h">{heading}</h2>
+  {!intro && <p class="note" data-missing-intro>The written introduction for this page hasn't been written yet. The facts below are computed from the data.</p>}
+  <Fragment set:html={html} />
+</section>

@@ -1,0 +1,7 @@
+---
+reviewed: false
+---
+
+Before 12 equal steps became standard, keyboard players used many other tunings. This family holds seven of them, from medieval Pythagorean tuning to Thomas Young's temperament of 1799.
+
+Meantone tunings made a few keys very sweet and others unusable. Well temperaments, such as Werckmeister III and Vallotti, made every key usable while keeping each key's own colour. Each page shows a piano keyboard tuned that way, with a table of how far each key sits from the modern piano. Play the same chord in several of them to hear how much tuning changes the mood.

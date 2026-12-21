@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import HubIntro from './HubIntro.astro';
+import Player from './Player.astro';
+import type { DTuning, Family } from '../lib/types';
+import { tunings, FAMILY_NAMES, tuning } from '../lib/data';
+import { HOME, familyCrumb, withSuffix } from '../lib/pages';
+import { fmtErr, round2 } from '../lib/format';
+interface Props { family: Family; title: string; description: string; demo: string }
+const { family, title, description, demo } = Astro.props;
+const list: DTuning[] = tunings.filter((t) => t.family === family || t.alsoIn.includes(family));
+const d = tuning(demo);
+const err = (t: DTuning, h: number) => t.harmonics.find((x) => x.h === h)!.error;
+---
+<Base title={withSuffix(title)} description={description} path={`/${family}/`} crumbs={[HOME, familyCrumb(family)]} pageId={`hubs/${family}`} family={family} pageType="hub" contentId={`hubs/${family}`}>
+  <h1>{FAMILY_NAMES[family]}</h1>
+  <HubIntro id={family} />
+  <p>Hear one: {d.name}.</p>
+  <Player notes={[...d.steps.map((s) => s.freq), round2(d.rootHz * 2)]} mode="scale" />
+  <h2>All {list.length} {FAMILY_NAMES[family].toLowerCase()}</h2>
+  <p>Press a column name to sort. Errors are in cents; minus means flat.</p>
+  <div class="table-scroll">
+    <table data-sortable>
+      <thead><tr><th>Name</th><th class="num">Notes</th><th class="num">Fifth error</th><th class="num">Major third error</th><th class="num">7th harmonic error</th><th class="num">Chords</th><th class="num">Scale pages</th></tr></thead>
+      <tbody>
+        {list.map((t) => (
+          <tr>
+            <td data-v={t.name}><a href={t.url} data-link-type="down">{t.name}</a>{t.unverified && <> <span class="unverified">unverified</span></>}</td>
+            <td class="num">{t.size}</td>
+            <td class="num" data-v={Math.abs(t.fifth.error)}>{fmtErr(t.fifth.error)}</td>
+            <td class="num" data-v={Math.abs(t.third.error)}>{fmtErr(t.third.error)}</td>
+            <td class="num" data-v={Math.abs(err(t, 7))}>{fmtErr(err(t, 7))}</td>
+            <td class="num">{t.chords.length}</td>
+            <td class="num">{t.scales.length || ''}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</Base>
+<script>
+  import './client/sort';
+</script>

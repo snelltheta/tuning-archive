@@ -1,4 +1,61 @@
 ---
 import Base from '../layouts/Base.astro';
+import HubIntro from '../components/HubIntro.astro';
+import Player from '../components/Player.astro';
+import Keyboard from '../components/Keyboard.astro';
+import AppCard from '../components/AppCard.astro';
+import { tuning, chord, scale, tunings, scales, chords } from '../lib/data';
+import { round2 } from '../lib/format';
+const t31 = tuning('31-edo');
+const famous = [
+  { item: tuning('19-edo'), text: '19 notes to the octave: a smoother meantone with very sweet minor thirds.' },
+  { item: tuning('31-edo'), text: 'Near-pure major thirds and the 7th harmonic within about a cent.' },
+  { item: tuning('quarter-comma-meantone'), text: 'The Renaissance keyboard tuning with pure major thirds.' },
+  { item: tuning('maqam-rast'), text: 'The central Arabic maqam, with thirds between major and minor.' },
+  { item: tuning('werckmeister-3'), text: 'A Baroque well temperament where every key has its own colour.' },
+  { item: tuning('53-edo'), text: 'Fifths within a tenth of a cent of pure.' },
+];
+const families = [
+  { name: 'EDOs', url: '/edo/', text: `${tunings.filter((t) => t.kind === 'edo').length} equal divisions of the octave, from 5 to 72 notes.` },
+  { name: 'Just intonation', url: '/just-intonation/', text: 'Scales tuned with whole-number frequency ratios.' },
+  { name: 'Historical', url: '/historical/', text: 'Pythagorean, meantone and well temperaments from European keyboards.' },
+  { name: 'World', url: '/world/', text: 'Maqam, dastgah, gamelan and shruti, each as one documented version.' },
+  { name: 'Chords', url: '/chords/', text: `${chords.length} chords matched in every tuning.` },
+  { name: 'Learn', url: '/learn/', text: 'Ten ideas behind tunings, with examples you can play.' },
+];
+const hs = chord('harmonic-seventh');
 ---
-<Base title="Tuning Archive" description="A free, playable encyclopedia of tunings." path="/"><h1>Tuning Archive</h1><p><a href="/keyboard/">Keyboard</a></p></Base>
+<Base title="Tuning Archive: hear and play every tuning, scale and chord" description="A free, playable encyclopedia of tunings: EDOs, just intonation, historical temperaments and world tunings. Play it free in your browser." path="/" pageId="hubs/home" family="home" pageType="hub" contentId="hubs/home">
+  <h1>Tuning Archive</h1>
+  <p class="lede">Every tuning, scale and chord gets a page where you can hear it, play it and step to related ones.</p>
+  <Player notes={[...t31.steps.map((s) => s.freq), round2(t31.rootHz * 2)]} mode="scale" playLabel="Play 31 EDO" />
+  <Keyboard tuning={t31} />
+  <HubIntro id="home" />
+  <h2>Famous tunings to try</h2>
+  <ul class="famous">
+    {famous.map(({ item, text }) => (
+      <li>
+        <a href={item.url} data-link-type="down"><strong>{item.name}</strong></a>
+        <p>{text}</p>
+        <button type="button" class="btn btn-small" data-play-notes={JSON.stringify([...item.steps.map((s) => s.freq), round2(item.rootHz * 2)])} data-play-mode="scale" data-play-label="play">▶ Hear it</button>
+      </li>
+    ))}
+  </ul>
+  <p>
+    Or hear a chord 12-note music can't play:
+    <button type="button" class="btn btn-small" data-play-notes={JSON.stringify(hs.justFreqs)} data-play-label="play_chord">▶ Harmonic seventh</button>
+    <a href={hs.url} data-link-type="chord">about this chord</a>.
+  </p>
+  <h2>The families</h2>
+  <ul class="cards">
+    {families.map((f) => <li><a href={f.url} data-link-type="family">{f.name}</a><span class="sub">{f.text}</span></li>)}
+  </ul>
+  <h2>Tools</h2>
+  <ul class="links">
+    <li><a href="/keyboard/" data-link-type="family">Full-screen keyboard</a> for any tuning</li>
+    <li><a href="/compare/" data-link-type="family">Compare two tunings</a> side by side</li>
+    <li><a href="/scales/" data-link-type="family">All {scales.length} scales</a> and the <a href="/scales/tree/" data-link-type="family">scale family tree</a></li>
+    <li><a href="/search/" data-link-type="family">Search</a> by name or alias</li>
+  </ul>
+  <AppCard />
+</Base>
