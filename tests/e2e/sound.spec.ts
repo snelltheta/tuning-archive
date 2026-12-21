@@ -89,3 +89,19 @@ test('the last note does not ring on under the next one', async ({ page }) => {
   const voices = await page.evaluate(() => (window as any).__taSynth.voices.map((v: any) => Math.round(v.freq)));
   expect(voices).toEqual([269]); // only the new note (one step of 31 EDO above C4) is still sounding
 });
+
+test('compare plays the triad note by note, then together, then the 12-note one the same way', async ({ page }) => {
+  await page.goto('/edo/31/');
+  await page.locator('tuning-player button[data-compare-btn]').click();
+  const status = page.locator('tuning-player [data-status]');
+  await expect(status).toHaveText('1 of 2: 31 EDO');
+  // First the three notes one at a time: one held at once, never two.
+  await expect.poll(() => page.evaluate(() => (window as any).__notes.filter((n: any) => n.on).length)).toBe(2);
+  expect(await page.evaluate(() => (window as any).__taSynth.activeVoices)).toBe(1);
+  // Then all three together.
+  await expect.poll(() => page.evaluate(() => (window as any).__taSynth.activeVoices), { timeout: 3000 }).toBe(3);
+  await expect(status).toHaveText('2 of 2: 12-note equal tuning', { timeout: 4000 });
+  await expect(status).toHaveText('', { timeout: 6000 });
+  const ons = await page.evaluate(() => (window as any).__notes.filter((n: any) => n.on).map((n: any) => Math.round(n.freq)));
+  expect(ons).toEqual([263, 329, 393, 263, 329, 393, 263, 331, 394, 263, 331, 394]);
+});

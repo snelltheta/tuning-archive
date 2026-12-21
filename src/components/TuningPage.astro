@@ -51,8 +51,8 @@ const famLabel: Record<string, string> = { edo: 'EDO', 'just-intonation': 'just 
   contentId={t.id}
 
 >
-  <PageTop name={t.name} sentence={t.summary} aka={t.aka} notes={notes} mode="scale" compare={compare} compareMode="chord" kbTuning={t} appTuning={t.id} />
-  {compare && <p class="aka">Compare plays this tuning's major triad, then the 12-note one.</p>}
+  <PageTop name={t.name} sentence={t.summary} aka={t.aka} notes={notes} mode="scale" compare={compare} compareOwn={triad} compareMode="chord" kbTuning={t} appTuning={t.id} />
+  {compare && <p class="aka">Compare plays this tuning's major triad one note at a time and then together, then does the same for the 12-note one.</p>}
 
   <About id={t.id} heading="About this tuning" observations={t.observations} />
 

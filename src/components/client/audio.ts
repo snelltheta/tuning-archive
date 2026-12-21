@@ -134,55 +134,57 @@ class Synth {
     };
   }
 
-  /** Play notes one after another (a scale) or together (a chord). */
-  play(freqs: number[], mode: 'scale' | 'chord', prefix = 'play') {
+  /** Play notes one after another (a scale), together (a chord), or one at a time and
+   *  then together (a broken chord). Returns how long it takes in ms. */
+  play(freqs: number[], mode: PlayMode, prefix = 'play') {
     this.ensure();
     this.allOff();
-    if (mode === 'chord') {
-      freqs.forEach((f, i) => this.noteOn(`${prefix}-${i}`, f));
-      this.timers.push(window.setTimeout(() => freqs.forEach((_, i) => this.noteOff(`${prefix}-${i}`)), 1500));
-      return 1500;
-    }
-    const dur = Math.max(80, Math.min(300, 6000 / freqs.length));
-    freqs.forEach((f, i) => {
-      this.timers.push(
-        window.setTimeout(() => {
-          this.noteOn(`${prefix}-${i}`, f);
-          this.timers.push(window.setTimeout(() => this.noteOff(`${prefix}-${i}`), dur * 0.9));
-        }, i * dur),
-      );
-    });
-    return freqs.length * dur;
+    return this.schedule(freqs, mode, prefix, 0);
   }
 
-  /** Play one group, then another after it (for "compare with 12-note"). */
-  sequence(groups: { freqs: number[]; mode: 'scale' | 'chord' }[]) {
+  /** Play groups one after another with a pause between (for "compare with 12-note").
+   *  onGroup(i) runs as each group starts, and onGroup(-1) when the last one ends. */
+  sequence(groups: { freqs: number[]; mode: PlayMode }[], onGroup?: (i: number) => void) {
     this.ensure();
     this.allOff();
     let t = 0;
     groups.forEach((g, gi) => {
-      this.timers.push(
-        window.setTimeout(() => {
-          if (g.mode === 'chord') {
-            g.freqs.forEach((f, i) => this.noteOn(`seq${gi}-${i}`, f));
-            this.timers.push(window.setTimeout(() => g.freqs.forEach((_, i) => this.noteOff(`seq${gi}-${i}`)), 1500));
-          } else {
-            const dur = Math.max(80, Math.min(300, 6000 / g.freqs.length));
-            g.freqs.forEach((f, i) =>
-              this.timers.push(
-                window.setTimeout(() => {
-                  this.noteOn(`seq${gi}-${i}`, f);
-                  this.timers.push(window.setTimeout(() => this.noteOff(`seq${gi}-${i}`), dur * 0.9));
-                }, i * dur),
-              ),
-            );
-          }
-        }, t),
-      );
-      t += (g.mode === 'chord' ? 1500 : g.freqs.length * Math.max(80, Math.min(300, 6000 / g.freqs.length))) + 300;
+      if (onGroup) this.timers.push(window.setTimeout(() => onGroup(gi), t));
+      t += this.schedule(g.freqs, g.mode, `seq${gi}`, t) + GROUP_GAP;
     });
+    if (onGroup) this.timers.push(window.setTimeout(() => onGroup(-1), t - GROUP_GAP));
+    return t - GROUP_GAP;
+  }
+
+  private schedule(freqs: number[], mode: PlayMode, prefix: string, at: number): number {
+    const later = (ms: number, f: () => void) => {
+      if (at + ms === 0) f(); // start right away, inside the tap, as before
+      else this.timers.push(window.setTimeout(f, at + ms));
+    };
+    const chordAt = (ms: number) => {
+      later(ms, () => freqs.forEach((f, i) => this.noteOn(`${prefix}-c${i}`, f)));
+      later(ms + CHORD_MS, () => freqs.forEach((_, i) => this.noteOff(`${prefix}-c${i}`)));
+      return ms + CHORD_MS;
+    };
+    const notesAt = (dur: number) => {
+      freqs.forEach((f, i) => {
+        later(i * dur, () => this.noteOn(`${prefix}-${i}`, f));
+        later(i * dur + dur * 0.9, () => this.noteOff(`${prefix}-${i}`));
+      });
+      return freqs.length * dur;
+    };
+    if (mode === 'chord') return chordAt(0);
+    if (mode === 'broken') return chordAt(notesAt(BROKEN_NOTE_MS) + 150);
+    return notesAt(scaleNoteMs(freqs.length));
   }
 }
+
+export type PlayMode = 'scale' | 'chord' | 'broken';
+const CHORD_MS = 1500;
+const BROKEN_NOTE_MS = 380;
+const GROUP_GAP = 700;
+/** Each scale note lasts 6 s ÷ number of notes, kept between 80 and 300 ms. */
+export const scaleNoteMs = (n: number) => Math.max(80, Math.min(300, 6000 / n));
 
 declare global {
   interface Window {

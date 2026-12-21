@@ -1,7 +1,7 @@
 // <tuning-player>: the Play bar. Play (scale up and down, or chord), Compare with
 // 12-note where it makes sense, and volume. Notes come from data attributes written
 // at build time, so the page's own notes are what plays.
-import { synth, upAndDown } from './audio';
+import { synth, upAndDown, type PlayMode } from './audio';
 import { track, pageContext } from './analytics';
 
 class TuningPlayer extends HTMLElement {
@@ -9,6 +9,8 @@ class TuningPlayer extends HTMLElement {
     const notes: number[] = JSON.parse(this.dataset.notes ?? '[]');
     const mode = (this.dataset.mode ?? 'scale') as 'scale' | 'chord';
     const compare: number[] | null = this.dataset.compare ? JSON.parse(this.dataset.compare) : null;
+    // The page's side of Compare: a tuning page compares its major triad, not its whole scale.
+    const own: number[] = this.dataset.compareOwn ? JSON.parse(this.dataset.compareOwn) : notes;
     const compareMode = (this.dataset.compareMode ?? mode) as 'scale' | 'chord';
     const play = this.querySelector<HTMLButtonElement>('[data-play]');
     const cmp = this.querySelector<HTMLButtonElement>('[data-compare-btn]');
@@ -27,11 +29,16 @@ class TuningPlayer extends HTMLElement {
     });
     cmp?.addEventListener('click', () => {
       if (!compare) return;
-      synth().sequence([
-        { freqs: notes, mode: compareMode },
-        { freqs: compare, mode: compareMode },
-      ]);
-      say('This tuning, then 12-note equal tuning');
+      // A chord is heard one note at a time and then together, so the difference is easy to follow.
+      const m: PlayMode = compareMode === 'chord' ? 'broken' : compareMode;
+      const label = this.dataset.compareName ?? 'This tuning';
+      synth().sequence(
+        [
+          { freqs: own, mode: m },
+          { freqs: compare, mode: m },
+        ],
+        (i) => say(i === 0 ? `1 of 2: ${label}` : i === 1 ? '2 of 2: 12-note equal tuning' : ''),
+      );
       track('play', { ...pageContext(), button: 'compare' });
     });
     vol?.addEventListener('input', () => synth().setVolume(Number(vol.value)));

@@ -28,12 +28,13 @@ const scaleItems = c.scales.map((x) => scale(x.id)).sort((a, b) => tuning(a.tuni
     mode="chord"
     compare={c.twelveFreqs}
     compareMode="chord"
+    compareName="Just version"
     kbTuning={kbT}
     lit={kbMatch ? kbMatch.steps.map((s) => s % kbT.size) : []}
     ring={kbMatch?.steps}
     kbNote={kbMatch ? `The keyboard shows the chord in <a href="${kbT.url}" data-link-type="sideways">${kbT.name}</a>, ringed.` : undefined}
   />
-  <p class="aka">Play sounds the just version; Compare plays it, then the 12-note version.</p>
+  <p class="aka">Play sounds the just version; Compare plays it one note at a time and then together, then does the same for the 12-note version.</p>
 
   <h2>Just and 12-note versions side by side</h2>
   {c.unverified && <p class="note"><span class="unverified">unverified</span> This chord's definition comes from one source.</p>}
