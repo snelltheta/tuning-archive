@@ -47,7 +47,12 @@ export function shareSvg(name: string, sentence: string, keyboard: string | null
     const top = tagY + tag.length * 40 + 10;
     const boxH = H - top - 40;
     const boxW = W - 120;
-    const inner = keyboard.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+    // Keys carry their colours as CSS variables (--f, --fd) for the page's pressed-key styling;
+    // the renderer has no stylesheet, so turn each into a plain fill or every key draws black.
+    const inner = keyboard
+      .replace(/^<svg[^>]*>/, '')
+      .replace(/<\/svg>\s*$/, '')
+      .replace(/style="--f:([^;"]+);--fd:[^"]*"/g, 'fill="$1"');
     kb = `<rect x="60" y="${top}" width="${boxW}" height="${boxH}" rx="16" fill="#161616"/>
 <svg x="72" y="${top + 12}" width="${boxW - 24}" height="${boxH - 24}" viewBox="${vb.join(' ')}" preserveAspectRatio="xMidYMid meet">${inner}</svg>`;
   }
