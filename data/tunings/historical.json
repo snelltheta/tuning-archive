@@ -1,9 +1,1129 @@
 [
- {"id":"pythagorean","kind":"temperament","name":"Pythagorean tuning","aka":["Pythagorean intonation","3-limit tuning"],"summary":"Twelve notes made by stacking pure 3:2 fifths, with one badly out-of-tune 'wolf' fifth.","period":{"ratio":"2/1"},"fifths":{"from":"D#","tempering":[]},"sources":[{"name":"Wikipedia: Pythagorean tuning","url":"https://en.wikipedia.org/wiki/Pythagorean_tuning"},{"name":"Xenharmonic Wiki: Pythagorean tuning","url":"https://en.xen.wiki/w/Pythagorean_tuning"}],"cents":[0,113.685,203.91,294.135,407.82,498.045,611.73,701.955,815.64,905.865,996.09,1109.775],"noteNames":["C","C#","D","Eb","E","F","F#","G","G#","A","Bb","B"]},
- {"id":"quarter-comma-meantone","kind":"temperament","name":"Quarter-comma meantone","aka":["1/4-comma meantone","Aron's meantone"],"summary":"A Renaissance tuning that narrows each fifth so major thirds come out pure.","period":{"ratio":"2/1"},"fifths":{"from":"D#","tempering":[{"fifth":"D#","comma":"81/80","fraction":"1/4"},{"fifth":"A#","comma":"81/80","fraction":"1/4"},{"fifth":"F","comma":"81/80","fraction":"1/4"},{"fifth":"C","comma":"81/80","fraction":"1/4"},{"fifth":"G","comma":"81/80","fraction":"1/4"},{"fifth":"D","comma":"81/80","fraction":"1/4"},{"fifth":"A","comma":"81/80","fraction":"1/4"},{"fifth":"E","comma":"81/80","fraction":"1/4"},{"fifth":"B","comma":"81/80","fraction":"1/4"},{"fifth":"F#","comma":"81/80","fraction":"1/4"},{"fifth":"C#","comma":"81/80","fraction":"1/4"}]},"sources":[{"name":"Wikipedia: Quarter-comma meantone","url":"https://en.wikipedia.org/wiki/Quarter-comma_meantone"},{"name":"Xenharmonic Wiki: Meantone","url":"https://en.xen.wiki/w/Meantone"}],"cents":[0,76.049,193.157,310.265,386.314,503.422,579.471,696.578,772.627,889.735,1006.843,1082.892],"noteNames":["C","C#","D","Eb","E","F","F#","G","G#","A","Bb","B"]},
- {"id":"sixth-comma-meantone","kind":"temperament","name":"Sixth-comma meantone","aka":["1/6-comma meantone","Silbermann's temperament"],"summary":"A meantone that narrows each fifth by a sixth of a comma, a milder version of quarter-comma.","period":{"ratio":"2/1"},"fifths":{"from":"D#","tempering":[{"fifth":"D#","comma":"81/80","fraction":"1/6"},{"fifth":"A#","comma":"81/80","fraction":"1/6"},{"fifth":"F","comma":"81/80","fraction":"1/6"},{"fifth":"C","comma":"81/80","fraction":"1/6"},{"fifth":"G","comma":"81/80","fraction":"1/6"},{"fifth":"D","comma":"81/80","fraction":"1/6"},{"fifth":"A","comma":"81/80","fraction":"1/6"},{"fifth":"E","comma":"81/80","fraction":"1/6"},{"fifth":"B","comma":"81/80","fraction":"1/6"},{"fifth":"F#","comma":"81/80","fraction":"1/6"},{"fifth":"C#","comma":"81/80","fraction":"1/6"}]},"sources":[{"name":"Wikipedia: Meantone temperament","url":"https://en.wikipedia.org/wiki/Meantone_temperament"},{"name":"Xenharmonic Wiki: 1/6-comma meantone","url":"https://en.xen.wiki/w/1/6-comma_meantone"}],"cents":[0,88.594,196.741,304.888,393.482,501.629,590.224,698.371,786.965,895.112,1003.259,1091.853],"noteNames":["C","C#","D","Eb","E","F","F#","G","G#","A","Bb","B"]},
- {"id":"werckmeister-3","kind":"temperament","name":"Werckmeister III","aka":["Werckmeister I (correct)","Werckmeister's well temperament"],"summary":"Andreas Werckmeister's 1691 well temperament, playable in every key with each key sounding different.","period":{"ratio":"2/1"},"fifths":{"from":"C","tempering":[{"fifth":"C","comma":"531441/524288","fraction":"1/4"},{"fifth":"G","comma":"531441/524288","fraction":"1/4"},{"fifth":"D","comma":"531441/524288","fraction":"1/4"},{"fifth":"B","comma":"531441/524288","fraction":"1/4"}]},"sources":[{"name":"Wikipedia: Werckmeister temperament","url":"https://en.wikipedia.org/wiki/Werckmeister_temperament"},{"name":"Xenharmonic Wiki: Werckmeister temperament","url":"https://en.xen.wiki/w/Werckmeister_temperament"}],"cents":[0,90.225,192.18,294.135,390.225,498.045,588.27,696.09,792.18,888.27,996.09,1092.18],"noteNames":["C","C#","D","Eb","E","F","F#","G","G#","A","Bb","B"]},
- {"id":"kirnberger-3","kind":"temperament","name":"Kirnberger III","aka":["Kirnberger's third temperament"],"summary":"Johann Kirnberger's well temperament, with a pure major third from C to E.","period":{"ratio":"2/1"},"fifths":{"from":"C","tempering":[{"fifth":"C","comma":"81/80","fraction":"1/4"},{"fifth":"G","comma":"81/80","fraction":"1/4"},{"fifth":"D","comma":"81/80","fraction":"1/4"},{"fifth":"A","comma":"81/80","fraction":"1/4"},{"fifth":"F#","comma":"32805/32768","fraction":"1/1"}]},"sources":[{"name":"Wikipedia: Kirnberger temperament","url":"https://en.wikipedia.org/wiki/Kirnberger_temperament"}],"cents":[0,90.225,193.157,294.135,386.314,498.045,590.224,696.578,792.18,889.735,996.09,1088.269],"noteNames":["C","C#","D","Eb","E","F","F#","G","G#","A","Bb","B"]},
- {"id":"vallotti","kind":"temperament","name":"Vallotti","aka":["Vallotti temperament","Vallotti-Tartini"],"summary":"Francesco Vallotti's well temperament: six narrowed fifths in a row and six pure ones.","period":{"ratio":"2/1"},"fifths":{"from":"C","tempering":[{"fifth":"F","comma":"531441/524288","fraction":"1/6"},{"fifth":"C","comma":"531441/524288","fraction":"1/6"},{"fifth":"G","comma":"531441/524288","fraction":"1/6"},{"fifth":"D","comma":"531441/524288","fraction":"1/6"},{"fifth":"A","comma":"531441/524288","fraction":"1/6"},{"fifth":"E","comma":"531441/524288","fraction":"1/6"}]},"sources":[{"name":"Wikipedia: Vallotti temperament","url":"https://en.wikipedia.org/wiki/Vallotti_temperament"}],"cents":[0,94.135,196.09,298.045,392.18,501.955,592.18,698.045,796.09,894.135,1000,1090.225],"noteNames":["C","C#","D","Eb","E","F","F#","G","G#","A","Bb","B"]},
- {"id":"young","kind":"temperament","name":"Young's temperament","aka":["Young II","Thomas Young's 1799 temperament"],"summary":"Thomas Young's 1799 well temperament, Vallotti's pattern moved up one fifth.","period":{"ratio":"2/1"},"fifths":{"from":"C","tempering":[{"fifth":"C","comma":"531441/524288","fraction":"1/6"},{"fifth":"G","comma":"531441/524288","fraction":"1/6"},{"fifth":"D","comma":"531441/524288","fraction":"1/6"},{"fifth":"A","comma":"531441/524288","fraction":"1/6"},{"fifth":"E","comma":"531441/524288","fraction":"1/6"},{"fifth":"B","comma":"531441/524288","fraction":"1/6"}]},"sources":[{"name":"Wikipedia: Young temperament","url":"https://en.wikipedia.org/wiki/Young_temperament"}],"cents":[0,90.225,196.09,294.135,392.18,498.045,588.27,698.045,792.18,894.135,996.09,1090.225],"noteNames":["C","C#","D","Eb","E","F","F#","G","G#","A","Bb","B"]}
+ {
+  "id": "pythagorean",
+  "kind": "temperament",
+  "name": "Pythagorean tuning",
+  "aka": [
+   "Pythagorean intonation",
+   "3-limit tuning"
+  ],
+  "summary": "Twelve notes made by stacking pure 3:2 fifths, with one badly out-of-tune 'wolf' fifth.",
+  "period": {
+   "ratio": "2/1"
+  },
+  "fifths": {
+   "from": "D#",
+   "tempering": []
+  },
+  "sources": [
+   {
+    "name": "Wikipedia: Pythagorean tuning",
+    "url": "https://en.wikipedia.org/wiki/Pythagorean_tuning"
+   },
+   {
+    "name": "Xenharmonic Wiki: Pythagorean tuning",
+    "url": "https://en.xen.wiki/w/Pythagorean_tuning"
+   }
+  ],
+  "cents": [
+   0,
+   113.685,
+   203.91,
+   294.135,
+   407.82,
+   498.045,
+   611.73,
+   701.955,
+   815.64,
+   905.865,
+   996.09,
+   1109.775
+  ],
+  "noteNames": [
+   "C",
+   "C#",
+   "D",
+   "Eb",
+   "E",
+   "F",
+   "F#",
+   "G",
+   "G#",
+   "A",
+   "Bb",
+   "B"
+  ]
+ },
+ {
+  "id": "quarter-comma-meantone",
+  "kind": "temperament",
+  "name": "Quarter-comma meantone",
+  "aka": [
+   "1/4-comma meantone",
+   "Aron's meantone"
+  ],
+  "summary": "A Renaissance tuning that narrows each fifth so major thirds come out pure.",
+  "period": {
+   "ratio": "2/1"
+  },
+  "fifths": {
+   "from": "D#",
+   "tempering": [
+    {
+     "fifth": "D#",
+     "comma": "81/80",
+     "fraction": "1/4"
+    },
+    {
+     "fifth": "A#",
+     "comma": "81/80",
+     "fraction": "1/4"
+    },
+    {
+     "fifth": "F",
+     "comma": "81/80",
+     "fraction": "1/4"
+    },
+    {
+     "fifth": "C",
+     "comma": "81/80",
+     "fraction": "1/4"
+    },
+    {
+     "fifth": "G",
+     "comma": "81/80",
+     "fraction": "1/4"
+    },
+    {
+     "fifth": "D",
+     "comma": "81/80",
+     "fraction": "1/4"
+    },
+    {
+     "fifth": "A",
+     "comma": "81/80",
+     "fraction": "1/4"
+    },
+    {
+     "fifth": "E",
+     "comma": "81/80",
+     "fraction": "1/4"
+    },
+    {
+     "fifth": "B",
+     "comma": "81/80",
+     "fraction": "1/4"
+    },
+    {
+     "fifth": "F#",
+     "comma": "81/80",
+     "fraction": "1/4"
+    },
+    {
+     "fifth": "C#",
+     "comma": "81/80",
+     "fraction": "1/4"
+    }
+   ]
+  },
+  "sources": [
+   {
+    "name": "Wikipedia: Quarter-comma meantone",
+    "url": "https://en.wikipedia.org/wiki/Quarter-comma_meantone"
+   },
+   {
+    "name": "Xenharmonic Wiki: Meantone",
+    "url": "https://en.xen.wiki/w/Meantone"
+   }
+  ],
+  "cents": [
+   0,
+   76.049,
+   193.157,
+   310.265,
+   386.314,
+   503.422,
+   579.471,
+   696.578,
+   772.627,
+   889.735,
+   1006.843,
+   1082.892
+  ],
+  "noteNames": [
+   "C",
+   "C#",
+   "D",
+   "Eb",
+   "E",
+   "F",
+   "F#",
+   "G",
+   "G#",
+   "A",
+   "Bb",
+   "B"
+  ]
+ },
+ {
+  "id": "sixth-comma-meantone",
+  "kind": "temperament",
+  "name": "Sixth-comma meantone",
+  "aka": [
+   "1/6-comma meantone",
+   "Silbermann's temperament"
+  ],
+  "summary": "A meantone that narrows each fifth by a sixth of a comma, a milder version of quarter-comma.",
+  "period": {
+   "ratio": "2/1"
+  },
+  "fifths": {
+   "from": "D#",
+   "tempering": [
+    {
+     "fifth": "D#",
+     "comma": "81/80",
+     "fraction": "1/6"
+    },
+    {
+     "fifth": "A#",
+     "comma": "81/80",
+     "fraction": "1/6"
+    },
+    {
+     "fifth": "F",
+     "comma": "81/80",
+     "fraction": "1/6"
+    },
+    {
+     "fifth": "C",
+     "comma": "81/80",
+     "fraction": "1/6"
+    },
+    {
+     "fifth": "G",
+     "comma": "81/80",
+     "fraction": "1/6"
+    },
+    {
+     "fifth": "D",
+     "comma": "81/80",
+     "fraction": "1/6"
+    },
+    {
+     "fifth": "A",
+     "comma": "81/80",
+     "fraction": "1/6"
+    },
+    {
+     "fifth": "E",
+     "comma": "81/80",
+     "fraction": "1/6"
+    },
+    {
+     "fifth": "B",
+     "comma": "81/80",
+     "fraction": "1/6"
+    },
+    {
+     "fifth": "F#",
+     "comma": "81/80",
+     "fraction": "1/6"
+    },
+    {
+     "fifth": "C#",
+     "comma": "81/80",
+     "fraction": "1/6"
+    }
+   ]
+  },
+  "sources": [
+   {
+    "name": "Wikipedia: Meantone temperament",
+    "url": "https://en.wikipedia.org/wiki/Meantone_temperament"
+   },
+   {
+    "name": "Xenharmonic Wiki: 1/6-comma meantone",
+    "url": "https://en.xen.wiki/w/1/6-comma_meantone"
+   }
+  ],
+  "cents": [
+   0,
+   88.594,
+   196.741,
+   304.888,
+   393.482,
+   501.629,
+   590.224,
+   698.371,
+   786.965,
+   895.112,
+   1003.259,
+   1091.853
+  ],
+  "noteNames": [
+   "C",
+   "C#",
+   "D",
+   "Eb",
+   "E",
+   "F",
+   "F#",
+   "G",
+   "G#",
+   "A",
+   "Bb",
+   "B"
+  ]
+ },
+ {
+  "id": "werckmeister-3",
+  "kind": "temperament",
+  "name": "Werckmeister III",
+  "aka": [
+   "Werckmeister I (correct)",
+   "Werckmeister's well temperament"
+  ],
+  "summary": "Andreas Werckmeister's 1691 well temperament, playable in every key with each key sounding different.",
+  "period": {
+   "ratio": "2/1"
+  },
+  "fifths": {
+   "from": "C",
+   "tempering": [
+    {
+     "fifth": "C",
+     "comma": "531441/524288",
+     "fraction": "1/4"
+    },
+    {
+     "fifth": "G",
+     "comma": "531441/524288",
+     "fraction": "1/4"
+    },
+    {
+     "fifth": "D",
+     "comma": "531441/524288",
+     "fraction": "1/4"
+    },
+    {
+     "fifth": "B",
+     "comma": "531441/524288",
+     "fraction": "1/4"
+    }
+   ]
+  },
+  "sources": [
+   {
+    "name": "Wikipedia: Werckmeister temperament",
+    "url": "https://en.wikipedia.org/wiki/Werckmeister_temperament"
+   },
+   {
+    "name": "Xenharmonic Wiki: Werckmeister temperament",
+    "url": "https://en.xen.wiki/w/Werckmeister_temperament"
+   }
+  ],
+  "cents": [
+   0,
+   90.225,
+   192.18,
+   294.135,
+   390.225,
+   498.045,
+   588.27,
+   696.09,
+   792.18,
+   888.27,
+   996.09,
+   1092.18
+  ],
+  "noteNames": [
+   "C",
+   "C#",
+   "D",
+   "Eb",
+   "E",
+   "F",
+   "F#",
+   "G",
+   "G#",
+   "A",
+   "Bb",
+   "B"
+  ]
+ },
+ {
+  "id": "kirnberger-3",
+  "kind": "temperament",
+  "name": "Kirnberger III",
+  "aka": [
+   "Kirnberger's third temperament"
+  ],
+  "summary": "Johann Kirnberger's well temperament, with a pure major third from C to E.",
+  "period": {
+   "ratio": "2/1"
+  },
+  "fifths": {
+   "from": "C",
+   "tempering": [
+    {
+     "fifth": "C",
+     "comma": "81/80",
+     "fraction": "1/4"
+    },
+    {
+     "fifth": "G",
+     "comma": "81/80",
+     "fraction": "1/4"
+    },
+    {
+     "fifth": "D",
+     "comma": "81/80",
+     "fraction": "1/4"
+    },
+    {
+     "fifth": "A",
+     "comma": "81/80",
+     "fraction": "1/4"
+    },
+    {
+     "fifth": "F#",
+     "comma": "32805/32768",
+     "fraction": "1/1"
+    }
+   ]
+  },
+  "sources": [
+   {
+    "name": "Wikipedia: Kirnberger temperament",
+    "url": "https://en.wikipedia.org/wiki/Kirnberger_temperament"
+   }
+  ],
+  "cents": [
+   0,
+   90.225,
+   193.157,
+   294.135,
+   386.314,
+   498.045,
+   590.224,
+   696.578,
+   792.18,
+   889.735,
+   996.09,
+   1088.269
+  ],
+  "noteNames": [
+   "C",
+   "C#",
+   "D",
+   "Eb",
+   "E",
+   "F",
+   "F#",
+   "G",
+   "G#",
+   "A",
+   "Bb",
+   "B"
+  ]
+ },
+ {
+  "id": "vallotti",
+  "kind": "temperament",
+  "name": "Vallotti",
+  "aka": [
+   "Vallotti temperament",
+   "Vallotti-Tartini"
+  ],
+  "summary": "Francesco Vallotti's well temperament: six narrowed fifths in a row and six pure ones.",
+  "period": {
+   "ratio": "2/1"
+  },
+  "fifths": {
+   "from": "C",
+   "tempering": [
+    {
+     "fifth": "F",
+     "comma": "531441/524288",
+     "fraction": "1/6"
+    },
+    {
+     "fifth": "C",
+     "comma": "531441/524288",
+     "fraction": "1/6"
+    },
+    {
+     "fifth": "G",
+     "comma": "531441/524288",
+     "fraction": "1/6"
+    },
+    {
+     "fifth": "D",
+     "comma": "531441/524288",
+     "fraction": "1/6"
+    },
+    {
+     "fifth": "A",
+     "comma": "531441/524288",
+     "fraction": "1/6"
+    },
+    {
+     "fifth": "E",
+     "comma": "531441/524288",
+     "fraction": "1/6"
+    }
+   ]
+  },
+  "sources": [
+   {
+    "name": "Wikipedia: Vallotti temperament",
+    "url": "https://en.wikipedia.org/wiki/Vallotti_temperament"
+   }
+  ],
+  "cents": [
+   0,
+   94.135,
+   196.09,
+   298.045,
+   392.18,
+   501.955,
+   592.18,
+   698.045,
+   796.09,
+   894.135,
+   1000,
+   1090.225
+  ],
+  "noteNames": [
+   "C",
+   "C#",
+   "D",
+   "Eb",
+   "E",
+   "F",
+   "F#",
+   "G",
+   "G#",
+   "A",
+   "Bb",
+   "B"
+  ]
+ },
+ {
+  "id": "young",
+  "kind": "temperament",
+  "name": "Young's temperament",
+  "aka": [
+   "Young II",
+   "Thomas Young's 1799 temperament"
+  ],
+  "summary": "Thomas Young's 1799 well temperament, Vallotti's pattern moved up one fifth.",
+  "period": {
+   "ratio": "2/1"
+  },
+  "fifths": {
+   "from": "C",
+   "tempering": [
+    {
+     "fifth": "C",
+     "comma": "531441/524288",
+     "fraction": "1/6"
+    },
+    {
+     "fifth": "G",
+     "comma": "531441/524288",
+     "fraction": "1/6"
+    },
+    {
+     "fifth": "D",
+     "comma": "531441/524288",
+     "fraction": "1/6"
+    },
+    {
+     "fifth": "A",
+     "comma": "531441/524288",
+     "fraction": "1/6"
+    },
+    {
+     "fifth": "E",
+     "comma": "531441/524288",
+     "fraction": "1/6"
+    },
+    {
+     "fifth": "B",
+     "comma": "531441/524288",
+     "fraction": "1/6"
+    }
+   ]
+  },
+  "sources": [
+   {
+    "name": "Wikipedia: Young temperament",
+    "url": "https://en.wikipedia.org/wiki/Young_temperament"
+   }
+  ],
+  "cents": [
+   0,
+   90.225,
+   196.09,
+   294.135,
+   392.18,
+   498.045,
+   588.27,
+   698.045,
+   792.18,
+   894.135,
+   996.09,
+   1090.225
+  ],
+  "noteNames": [
+   "C",
+   "C#",
+   "D",
+   "Eb",
+   "E",
+   "F",
+   "F#",
+   "G",
+   "G#",
+   "A",
+   "Bb",
+   "B"
+  ]
+ },
+ {
+  "id": "third-comma-meantone",
+  "kind": "temperament",
+  "name": "Third-comma meantone",
+  "aka": [
+   "1/3-comma meantone",
+   "Salinas's meantone"
+  ],
+  "summary": "A meantone that narrows each fifth by a third of a syntonic comma, making minor thirds and major sixths pure.",
+  "period": {
+   "ratio": "2/1"
+  },
+  "fifths": {
+   "from": "D#",
+   "tempering": [
+    {
+     "fifth": "D#",
+     "comma": "81/80",
+     "fraction": "1/3"
+    },
+    {
+     "fifth": "A#",
+     "comma": "81/80",
+     "fraction": "1/3"
+    },
+    {
+     "fifth": "F",
+     "comma": "81/80",
+     "fraction": "1/3"
+    },
+    {
+     "fifth": "C",
+     "comma": "81/80",
+     "fraction": "1/3"
+    },
+    {
+     "fifth": "G",
+     "comma": "81/80",
+     "fraction": "1/3"
+    },
+    {
+     "fifth": "D",
+     "comma": "81/80",
+     "fraction": "1/3"
+    },
+    {
+     "fifth": "A",
+     "comma": "81/80",
+     "fraction": "1/3"
+    },
+    {
+     "fifth": "E",
+     "comma": "81/80",
+     "fraction": "1/3"
+    },
+    {
+     "fifth": "B",
+     "comma": "81/80",
+     "fraction": "1/3"
+    },
+    {
+     "fifth": "F#",
+     "comma": "81/80",
+     "fraction": "1/3"
+    },
+    {
+     "fifth": "C#",
+     "comma": "81/80",
+     "fraction": "1/3"
+    }
+   ]
+  },
+  "cents": [
+   0,
+   63.504,
+   189.572,
+   315.641,
+   379.145,
+   505.214,
+   568.717,
+   694.786,
+   758.29,
+   884.359,
+   1010.428,
+   1073.931
+  ],
+  "noteNames": [
+   "C",
+   "C#",
+   "D",
+   "Eb",
+   "E",
+   "F",
+   "F#",
+   "G",
+   "G#",
+   "A",
+   "Bb",
+   "B"
+  ],
+  "sources": [
+   {
+    "name": "Wikipedia: Meantone temperament",
+    "url": "https://en.wikipedia.org/wiki/Meantone_temperament"
+   },
+   {
+    "name": "Xenharmonic Wiki: Meantone",
+    "url": "https://en.xen.wiki/w/Meantone"
+   }
+  ]
+ },
+ {
+  "id": "two-sevenths-comma-meantone",
+  "kind": "temperament",
+  "name": "2/7-comma meantone",
+  "aka": [
+   "two-sevenths-comma meantone",
+   "Zarlino's temperament"
+  ],
+  "summary": "Gioseffo Zarlino's meantone: each fifth narrowed by two sevenths of a syntonic comma, splitting the error between thirds and semitones.",
+  "period": {
+   "ratio": "2/1"
+  },
+  "fifths": {
+   "from": "D#",
+   "tempering": [
+    {
+     "fifth": "D#",
+     "comma": "81/80",
+     "fraction": "2/7"
+    },
+    {
+     "fifth": "A#",
+     "comma": "81/80",
+     "fraction": "2/7"
+    },
+    {
+     "fifth": "F",
+     "comma": "81/80",
+     "fraction": "2/7"
+    },
+    {
+     "fifth": "C",
+     "comma": "81/80",
+     "fraction": "2/7"
+    },
+    {
+     "fifth": "G",
+     "comma": "81/80",
+     "fraction": "2/7"
+    },
+    {
+     "fifth": "D",
+     "comma": "81/80",
+     "fraction": "2/7"
+    },
+    {
+     "fifth": "A",
+     "comma": "81/80",
+     "fraction": "2/7"
+    },
+    {
+     "fifth": "E",
+     "comma": "81/80",
+     "fraction": "2/7"
+    },
+    {
+     "fifth": "B",
+     "comma": "81/80",
+     "fraction": "2/7"
+    },
+    {
+     "fifth": "F#",
+     "comma": "81/80",
+     "fraction": "2/7"
+    },
+    {
+     "fifth": "C#",
+     "comma": "81/80",
+     "fraction": "2/7"
+    }
+   ]
+  },
+  "cents": [
+   0,
+   70.672,
+   191.621,
+   312.569,
+   383.241,
+   504.19,
+   574.862,
+   695.81,
+   766.483,
+   887.431,
+   1008.379,
+   1079.052
+  ],
+  "noteNames": [
+   "C",
+   "C#",
+   "D",
+   "Eb",
+   "E",
+   "F",
+   "F#",
+   "G",
+   "G#",
+   "A",
+   "Bb",
+   "B"
+  ],
+  "sources": [
+   {
+    "name": "Wikipedia: Meantone temperament",
+    "url": "https://en.wikipedia.org/wiki/Meantone_temperament"
+   },
+   {
+    "name": "Wikipedia: Gioseffo Zarlino",
+    "url": "https://en.wikipedia.org/wiki/Gioseffo_Zarlino"
+   }
+  ]
+ },
+ {
+  "id": "fifth-comma-meantone",
+  "kind": "temperament",
+  "name": "Fifth-comma meantone",
+  "aka": [
+   "1/5-comma meantone"
+  ],
+  "summary": "A milder meantone with each fifth narrowed by a fifth of a syntonic comma, giving pure 15:8 major sevenths.",
+  "period": {
+   "ratio": "2/1"
+  },
+  "fifths": {
+   "from": "D#",
+   "tempering": [
+    {
+     "fifth": "D#",
+     "comma": "81/80",
+     "fraction": "1/5"
+    },
+    {
+     "fifth": "A#",
+     "comma": "81/80",
+     "fraction": "1/5"
+    },
+    {
+     "fifth": "F",
+     "comma": "81/80",
+     "fraction": "1/5"
+    },
+    {
+     "fifth": "C",
+     "comma": "81/80",
+     "fraction": "1/5"
+    },
+    {
+     "fifth": "G",
+     "comma": "81/80",
+     "fraction": "1/5"
+    },
+    {
+     "fifth": "D",
+     "comma": "81/80",
+     "fraction": "1/5"
+    },
+    {
+     "fifth": "A",
+     "comma": "81/80",
+     "fraction": "1/5"
+    },
+    {
+     "fifth": "E",
+     "comma": "81/80",
+     "fraction": "1/5"
+    },
+    {
+     "fifth": "B",
+     "comma": "81/80",
+     "fraction": "1/5"
+    },
+    {
+     "fifth": "F#",
+     "comma": "81/80",
+     "fraction": "1/5"
+    },
+    {
+     "fifth": "C#",
+     "comma": "81/80",
+     "fraction": "1/5"
+    }
+   ]
+  },
+  "cents": [
+   0,
+   83.576,
+   195.307,
+   307.039,
+   390.615,
+   502.346,
+   585.922,
+   697.654,
+   781.23,
+   892.961,
+   1004.693,
+   1088.269
+  ],
+  "noteNames": [
+   "C",
+   "C#",
+   "D",
+   "Eb",
+   "E",
+   "F",
+   "F#",
+   "G",
+   "G#",
+   "A",
+   "Bb",
+   "B"
+  ],
+  "sources": [
+   {
+    "name": "Wikipedia: Meantone temperament",
+    "url": "https://en.wikipedia.org/wiki/Meantone_temperament"
+   },
+   {
+    "name": "Xenharmonic Wiki: Meantone",
+    "url": "https://en.xen.wiki/w/Meantone"
+   }
+  ]
+ },
+ {
+  "id": "werckmeister-4",
+  "kind": "temperament",
+  "name": "Werckmeister IV",
+  "aka": [
+   "Werckmeister's correct temperament No. 2",
+   "Werckmeister IV (1/3 comma)"
+  ],
+  "summary": "Andreas Werckmeister's second well temperament of 1691, which narrows five fifths and widens two by a third of a Pythagorean comma.",
+  "period": {
+   "ratio": "2/1"
+  },
+  "fifths": {
+   "from": "C",
+   "tempering": [
+    {
+     "fifth": "C",
+     "comma": "531441/524288",
+     "fraction": "1/3"
+    },
+    {
+     "fifth": "D",
+     "comma": "531441/524288",
+     "fraction": "1/3"
+    },
+    {
+     "fifth": "E",
+     "comma": "531441/524288",
+     "fraction": "1/3"
+    },
+    {
+     "fifth": "F#",
+     "comma": "531441/524288",
+     "fraction": "1/3"
+    },
+    {
+     "fifth": "A#",
+     "comma": "531441/524288",
+     "fraction": "1/3"
+    },
+    {
+     "fifth": "G#",
+     "comma": "531441/524288",
+     "fraction": "-1/3"
+    },
+    {
+     "fifth": "D#",
+     "comma": "531441/524288",
+     "fraction": "-1/3"
+    }
+   ]
+  },
+  "cents": [
+   0,
+   82.405,
+   196.09,
+   294.135,
+   392.18,
+   498.045,
+   588.27,
+   694.135,
+   784.36,
+   890.225,
+   1003.91,
+   1086.315
+  ],
+  "noteNames": [
+   "C",
+   "C#",
+   "D",
+   "Eb",
+   "E",
+   "F",
+   "F#",
+   "G",
+   "G#",
+   "A",
+   "Bb",
+   "B"
+  ],
+  "sources": [
+   {
+    "name": "Wikipedia: Werckmeister temperament",
+    "url": "https://en.wikipedia.org/wiki/Werckmeister_temperament"
+   }
+  ]
+ },
+ {
+  "id": "kirnberger-2",
+  "kind": "temperament",
+  "name": "Kirnberger II",
+  "aka": [
+   "Kirnberger's second temperament"
+  ],
+  "summary": "Johann Philipp Kirnberger's well temperament: two fifths narrowed by half a syntonic comma, one by a schisma, the rest pure.",
+  "period": {
+   "ratio": "2/1"
+  },
+  "fifths": {
+   "from": "C",
+   "tempering": [
+    {
+     "fifth": "D",
+     "comma": "81/80",
+     "fraction": "1/2"
+    },
+    {
+     "fifth": "A",
+     "comma": "81/80",
+     "fraction": "1/2"
+    },
+    {
+     "fifth": "F#",
+     "comma": "32805/32768",
+     "fraction": "1/1"
+    }
+   ]
+  },
+  "cents": [
+   0,
+   90.225,
+   203.91,
+   294.135,
+   386.314,
+   498.045,
+   590.224,
+   701.955,
+   792.18,
+   895.112,
+   996.09,
+   1088.269
+  ],
+  "noteNames": [
+   "C",
+   "C#",
+   "D",
+   "Eb",
+   "E",
+   "F",
+   "F#",
+   "G",
+   "G#",
+   "A",
+   "Bb",
+   "B"
+  ],
+  "sources": [
+   {
+    "name": "Wikipedia: Kirnberger temperament",
+    "url": "https://en.wikipedia.org/wiki/Kirnberger_temperament"
+   }
+  ],
+  "status": "unverified"
+ },
+ {
+  "id": "ramos",
+  "kind": "temperament",
+  "name": "Ramos's monochord",
+  "aka": [
+   "Ramos de Pareja's tuning",
+   "Ramis's monochord"
+  ],
+  "summary": "Bartolomé Ramos de Pareja's 1482 division of the monochord, an early twelve-note tuning with just 5:4 major thirds.",
+  "period": {
+   "ratio": "2/1"
+  },
+  "ratios": [
+   "1/1",
+   "135/128",
+   "10/9",
+   "32/27",
+   "5/4",
+   "4/3",
+   "45/32",
+   "3/2",
+   "128/81",
+   "5/3",
+   "16/9",
+   "15/8"
+  ],
+  "noteNames": [
+   "C",
+   "C#",
+   "D",
+   "Eb",
+   "E",
+   "F",
+   "F#",
+   "G",
+   "G#",
+   "A",
+   "Bb",
+   "B"
+  ],
+  "sources": [
+   {
+    "name": "Wikipedia: Bartolomé Ramos de Pareja",
+    "url": "https://en.wikipedia.org/wiki/Bartolomé_Ramos_de_Pareja"
+   }
+  ],
+  "status": "unverified"
+ }
 ]
