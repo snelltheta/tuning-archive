@@ -1,0 +1,51 @@
+---
+// The app slot: "A fuller app is coming" with an email sign-up, or the store badge once site.appLink is set.
+import site from '../site.config';
+interface Props {
+  tuningId?: string;
+}
+const { tuningId } = Astro.props;
+const app = site.appLink;
+const supported = app && tuningId ? app.supportedTunings.includes(tuningId) : false;
+---
+<aside class="app-card" aria-label="Tuning Archive app">
+  {app ? (
+    <div>
+      <a href={app.url} data-app-link>{supported ? 'Open in the app' : app.label}</a>
+      {app.badge && <img src={app.badge} alt={app.label} width="135" height="40" loading="lazy" />}
+    </div>
+  ) : (
+    <details data-app-card>
+      <summary>A fuller app is coming</summary>
+      <p>We're building an app for playing and practising in these tunings, with more sounds and ear training. Leave your email and we'll write once when it's ready.</p>
+      <form method="post" action={site.signupFormAction || undefined} data-signup data-configured={site.signupFormAction ? '1' : '0'}>
+        <label for={`signup-${tuningId ?? 'page'}`} class="visually-hidden">Email address</label>
+        <input id={`signup-${tuningId ?? 'page'}`} type="email" name="email" required placeholder="you@example.com" autocomplete="email" />
+        <button class="btn btn-small" type="submit">Tell me</button>
+        <span data-signup-status aria-live="polite"></span>
+      </form>
+    </details>
+  )}
+</aside>
+<script>
+  import { track, pageContext } from './client/analytics';
+  document.querySelectorAll<HTMLDetailsElement>('[data-app-card]').forEach((d) => {
+    d.addEventListener('toggle', () => {
+      if (d.open) track('app_click', { page: pageContext().page });
+    });
+  });
+  document.querySelectorAll<HTMLAnchorElement>('[data-app-link]').forEach((a) => a.addEventListener('click', () => track('app_click', { page: pageContext().page })));
+  document.querySelectorAll<HTMLFormElement>('[data-signup]').forEach((f) => {
+    f.addEventListener('submit', (e) => {
+      track('app_signup', { page: pageContext().page });
+      if (f.dataset.configured !== '1') {
+        e.preventDefault();
+        const s = f.querySelector('[data-signup-status]');
+        if (s) s.textContent = "Thanks! Sign-up isn't open yet, so nothing was sent. Please check back soon.";
+      }
+    });
+  });
+</script>
+<style>
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>

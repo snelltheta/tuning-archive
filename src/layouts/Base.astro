@@ -1,0 +1,103 @@
+---
+import '../styles/site.css';
+import site from '../site.config';
+
+export interface Crumb {
+  name: string;
+  url: string;
+}
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  crumbs?: Crumb[];
+  noindex?: boolean;
+  /** why the page is noindex (written into a comment for the quality report) */
+  pageId?: string;
+  family?: string;
+  image?: string;
+  ogType?: string;
+}
+const { title, description, path, crumbs = [], noindex = false, pageId, family = '', image, ogType = 'website' } = Astro.props;
+const canonical = new URL(path, site.url).href;
+const imageUrl = image ? new URL(image, site.url).href : new URL('/share/default.png', site.url).href;
+const breadcrumbLd =
+  crumbs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.url, site.url).href })),
+      }
+    : null;
+const nav = [
+  ['EDOs', '/edo/'],
+  ['Just intonation', '/just-intonation/'],
+  ['Historical', '/historical/'],
+  ['World', '/world/'],
+  ['Chords', '/chords/'],
+  ['Learn', '/learn/'],
+  ['Keyboard', '/keyboard/'],
+  ['Search', '/search/'],
+];
+const a = site.analytics;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#6b3fa0" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {breadcrumbLd && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />}
+    {a.provider === 'goatcounter' && a.goatcounterCode && (
+      <script data-goatcounter={`https://${a.goatcounterCode}.goatcounter.com/count`} async src="//gc.zgo.at/count.js"></script>
+    )}
+    {a.provider === 'plausible' && <script defer data-domain={a.plausibleDomain} src="https://plausible.io/js/script.tagged-events.js"></script>}
+    <slot name="head" />
+  </head>
+  <body data-page={pageId ?? path} data-family={family}>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-head">
+      <div class="wrap">
+        <a class="brand" href="/">Tuning Archive</a>
+        <nav class="site-nav" aria-label="Main">
+          {nav.map(([name, url]) => <a href={url} data-link-type="family">{name}</a>)}
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="wrap" data-pagefind-body={noindex ? undefined : ''}>
+      {crumbs.length > 0 && (
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <ol>
+            {crumbs.map((c, i) => (i < crumbs.length - 1 ? <li><a href={c.url} data-link-type="up">{c.name}</a></li> : <li aria-current="page">{c.name}</li>))}
+          </ol>
+        </nav>
+      )}
+      <slot />
+    </main>
+    <footer class="site-foot">
+      <div class="wrap">
+        <p>
+          Tuning Archive is a free, playable encyclopedia of tunings. Numbers on every page are computed by the site.
+          <a href="/about/">How this site is made</a> · <a href="/scales/">All scales</a> · <a href="/scales/tree/">Scale family tree</a> · <a href="/compare/">Compare two tunings</a>
+        </p>
+      </div>
+    </footer>
+    <script>
+      import '../components/client/links';
+    </script>
+  </body>
+</html>

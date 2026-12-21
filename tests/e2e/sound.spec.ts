@@ -1,0 +1,80 @@
+import { test, expect } from '@playwright/test';
+import { instrument, pointer } from './helpers';
+
+test.beforeEach(async ({ page }) => {
+  await instrument(page);
+});
+
+test('no sound before the first tap', async ({ page }) => {
+  await page.goto('/keyboard/');
+  await page.waitForTimeout(500);
+  expect(await page.evaluate(() => (window as any).__audioContexts)).toBe(0);
+  await pointer(page, 'pointerdown', 1, 0);
+  expect(await page.evaluate(() => (window as any).__audioContexts)).toBe(1);
+  await pointer(page, 'pointerdown', 2, 10);
+  expect(await page.evaluate(() => (window as any).__audioContexts)).toBe(1); // one AudioContext only
+});
+
+test('iPhone: audio session is set to playback so sound plays with the ring switch off', async ({ page }) => {
+  await page.goto('/keyboard/');
+  expect(await page.evaluate(() => (navigator as any).audioSession.type)).toBe('auto');
+  await pointer(page, 'pointerdown', 1, 0);
+  expect(await page.evaluate(() => (navigator as any).audioSession.type)).toBe('playback');
+});
+
+test('several fingers sound several notes; lifting releases', async ({ page }) => {
+  await page.goto('/keyboard/');
+  for (const [id, step] of [[1, 0], [2, 10], [3, 18]] as const) await pointer(page, 'pointerdown', id, step);
+  expect(await page.evaluate(() => (window as any).__taSynth.activeVoices)).toBe(3);
+  const freqs = await page.evaluate(() => (window as any).__notes.filter((n: any) => n.on).map((n: any) => Math.round(n.freq * 100) / 100));
+  expect(freqs).toEqual([263.09, 329.01, 393.46]); // C4, E4, G4 in 31 EDO, from the app spec
+  await pointer(page, 'pointerup', 2, 10);
+  expect(await page.evaluate(() => (window as any).__taSynth.activeVoices)).toBe(2);
+  await pointer(page, 'pointerup', 1, 0);
+  await pointer(page, 'pointerup', 3, 18);
+  expect(await page.evaluate(() => (window as any).__taSynth.activeVoices)).toBe(0);
+});
+
+test('sliding onto another key retriggers', async ({ page }) => {
+  await page.goto('/keyboard/');
+  await pointer(page, 'pointerdown', 1, 0);
+  const box = await page.evaluate(() => {
+    const r = document.querySelector('tuning-keyboard [data-step="3"] polygon')!.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  });
+  await pointer(page, 'pointermove', 1, null, box);
+  const notes = await page.evaluate(() => (window as any).__notes.map((n: any) => `${n.on ? 'on' : 'off'} ${Math.round(n.freq)}`));
+  expect(notes).toEqual(['on 263', 'off 263', 'on 281']);
+  expect(await page.evaluate(() => (window as any).__taSynth.activeVoices)).toBe(1);
+});
+
+test('ten voices at most: an eleventh finger steals the oldest', async ({ page }) => {
+  await page.goto('/keyboard/');
+  for (let i = 0; i < 11; i++) await pointer(page, 'pointerdown', i + 1, i * 2);
+  expect(await page.evaluate(() => (window as any).__taSynth.activeVoices)).toBe(10);
+});
+
+test('the Play button plays the page\'s own notes, up and down', async ({ page }) => {
+  await page.goto('/keyboard/');
+  const want: number[] = await page.evaluate(() => JSON.parse((document.querySelector('tuning-player') as HTMLElement).dataset.notes!));
+  await page.getByRole('button', { name: 'Play' }).click();
+  await page.waitForFunction((n) => (window as any).__notes.filter((x: any) => x.on).length >= n, want.length * 2 - 1, { timeout: 15000 });
+  const got = await page.evaluate(() => (window as any).__notes.filter((n: any) => n.on).map((n: any) => n.freq));
+  expect(got).toEqual([...want, ...want.slice(0, -1).reverse()]);
+});
+
+test('computer keys play the keyboard', async ({ page }) => {
+  await page.goto('/keyboard/');
+  await page.keyboard.down('z');
+  expect(await page.evaluate(() => (window as any).__taSynth.activeVoices)).toBe(1);
+  await page.keyboard.up('z');
+  expect(await page.evaluate(() => (window as any).__taSynth.activeVoices)).toBe(0);
+});
+
+test('keyboard tool switches tuning', async ({ page }) => {
+  await page.goto('/keyboard/?t=werckmeister-3');
+  await expect(page.locator('tuning-keyboard.kb-piano')).toBeVisible();
+  await pointer(page, 'pointerdown', 1, 9);
+  const f = await page.evaluate(() => (window as any).__notes[0].freq);
+  expect(f).toBeCloseTo(440, 1);
+});

@@ -29,3 +29,16 @@ Choices made where the build spec was silent or left an option open. One line ea
 - **Slendro and pelog** are single example sets of cents, labelled "one documented example". Real gamelan sets differ.
 - **Thai 7 EDO** is the 7 EDO page, which lists "Thai 7-tone equal tuning" as another name and also appears in the World index. A separate page would be a near copy.
 - **.tun format.** AnaMark v1 with an `[Exact Tuning]` section; MIDI note 60 = step 0. Scale Workshop imports the .scl files (checked by a test with SonicWeave, the library Scale Workshop uses for parsing). Its .tun importer only reads the newer "functional" format, so use the .scl there.
+
+## Sound and keyboards
+
+- **Keyboards are drawn at build time** as SVG, so they show with scripts off; a small web component wakes them up for sound. One function (`src/lib/keyboard-svg.ts`) draws them both at build time and in the keyboard tool's picker.
+- **Hex keyboard size.** 12 columns and 5 rows on tuning pages (step 0 in the second row from the bottom); 16 columns and 7 rows on the full-screen keyboard tool.
+- **No scale lock.** Unlike the app, notes outside a scale are dimmed but still play, because the site is for exploring.
+- **Key colours** follow the app's hue rule (hue = 360 × step class / n), but darker (lightness 32%), so white labels pass contrast checks.
+- **Piano keyboard** covers two octaves plus the top C. **Step keyboard** alternates steps between a lower and an upper row like a staggered piano; it shows two periods for tunings of 12 notes or fewer, and one period for larger ones.
+- **Computer keys.** On the keyboard tool, the four rows of letter and number keys play the top four keyboard rows.
+- **Play speed.** A scale plays up and down with each note lasting 6 s ÷ number of notes, kept between 80 and 300 ms. A chord sounds for 1.5 s.
+- **Compare with 12-note.** It plays the page's notes, then the same notes rounded to 12-note equal tuning. Scale pages, chord pages and tuning pages (comparing their major triad) have it; 12 EDO pages don't.
+- **Voice stealing.** With ten notes held, a new note takes the oldest held note's voice (5 ms fade).
+- **iPhone ring switch.** `navigator.audioSession.type = "playback"` is set when the first AudioContext is made. A test checks this with a stand-in for the API; a real iPhone check is in the README's launch checklist.

@@ -1,0 +1,22 @@
+---
+// Keyboard drawn at build time: hex for EDOs, piano for 12-note tunings, two-row steps for others.
+import type { DTuning } from '../lib/types';
+import { keyboardSvg } from '../lib/keyboard-svg';
+import { kbTuning } from '../lib/data';
+
+interface Props {
+  tuning: DTuning;
+  /** step classes to light; default all */
+  lit?: number[];
+  /** exact steps to ring (a chord) */
+  ring?: number[];
+  large?: boolean;
+  label?: string;
+}
+const { tuning, lit, ring, large = false, label } = Astro.props;
+const { svg, shape } = keyboardSvg(kbTuning(tuning), { lit, ring, large, label });
+---
+<tuning-keyboard class:list={['kb', `kb-${shape}`, { 'kb-large': large }]} data-computer-keys={large ? '' : undefined} set:html={svg} />
+<script>
+  import './client/keyboard';
+</script>

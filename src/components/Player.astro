@@ -1,0 +1,35 @@
+---
+// The Play bar: Play (scale up and down, or chord), Compare with 12-note, volume.
+interface Props {
+  notes: number[];
+  mode: 'scale' | 'chord';
+  compare?: number[] | null;
+  compareMode?: 'scale' | 'chord';
+  compareLabel?: string;
+  playLabel?: string;
+}
+const { notes, mode, compare = null, compareMode, compareLabel = 'Compare with 12-note', playLabel } = Astro.props;
+const label = playLabel ?? (mode === 'chord' ? 'Play chord' : 'Play');
+---
+<tuning-player
+  class="player"
+  data-notes={JSON.stringify(notes)}
+  data-mode={mode}
+  data-compare={compare ? JSON.stringify(compare) : undefined}
+  data-compare-mode={compareMode}
+>
+  <button type="button" class="btn btn-play" data-play disabled>
+    <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path d="M4 2.5v11l9-5.5z" fill="currentColor"></path></svg>
+    {label}
+  </button>
+  {compare && <button type="button" class="btn" data-compare-btn disabled>{compareLabel}</button>}
+  <label class="vol">
+    <span>Volume</span>
+    <input type="range" min="0" max="1" step="0.05" value="0.8" data-volume disabled />
+  </label>
+  <span class="player-status" data-status aria-live="polite"></span>
+  <noscript><span class="player-status">Turn on JavaScript to hear it and play the keyboard.</span></noscript>
+</tuning-player>
+<script>
+  import './client/player';
+</script>

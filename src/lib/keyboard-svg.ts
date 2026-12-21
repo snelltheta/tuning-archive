@@ -1,0 +1,76 @@
+// One function draws every keyboard, at build time and in the keyboard tool's picker.
+import { hexKeyboard, pianoKeyboard, stepKeyboard } from '../music/keyboard';
+
+export interface KeyboardTuning {
+  id: string;
+  name: string;
+  size: number;
+  rootHz: number;
+  periodCents: number;
+  cents: number[];
+  names: (string | null)[];
+  keyboard: { type: 'hex'; right: number; upRight: number; upLeft: number; fallback: boolean } | { type: 'piano' } | { type: 'steps' };
+}
+
+const mod = (a: number, n: number) => ((a % n) + n) % n;
+
+export function freqOf(t: KeyboardTuning, step: number): number {
+  const N = t.size;
+  const oct = Math.floor(step / N);
+  return t.rootHz * Math.pow(2, (oct * t.periodCents + t.cents[mod(step, N)]) / 1200);
+}
+
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+
+export function keyboardSvg(t: KeyboardTuning, opts: { lit?: number[]; ring?: number[]; large?: boolean; label?: string } = {}): { svg: string; shape: string } {
+  const N = t.size;
+  const large = !!opts.large;
+  const geo =
+    t.keyboard.type === 'hex'
+      ? hexKeyboard(t.keyboard, large ? 16 : 12, large ? 4 : 3, large ? 2 : 1)
+      : t.keyboard.type === 'piano'
+        ? pianoKeyboard(2)
+        : stepKeyboard(N);
+  const litSet = new Set(opts.lit ?? [...Array(N).keys()]);
+  const ringSet = new Set(opts.ring ?? []);
+  const keys = [...geo.keys].sort((a, b) => Number(!!a.black) - Number(!!b.black));
+  const nameOf = (s: number) => t.names[mod(s, N)] ?? String(mod(s, N));
+  const hue = (s: number) => Math.round((360 * mod(s, N)) / N);
+  const maxRow = Math.max(...geo.keys.map((x) => x.row));
+  const kbRow = (k: (typeof keys)[number]) => {
+    if (geo.shape === 'hex') return maxRow - k.row <= 3 ? 3 - (maxRow - k.row) : -1;
+    return k.row === 1 ? 3 : 2;
+  };
+  const fontSize = geo.shape === 'hex' ? (N > 41 ? 7.5 : 9.5) : 10;
+  const label = opts.label ?? `Keyboard for ${t.name}${opts.lit ? `, with ${litSet.size} notes lit` : ''}`;
+  const parts: string[] = [];
+  parts.push(`<svg viewBox="0 0 ${geo.width} ${geo.height}" role="img" aria-label="${esc(label)}" preserveAspectRatio="xMidYMid meet">`);
+  for (const k of keys) {
+    const isLit = litSet.has(mod(k.step, N));
+    const row = kbRow(k);
+    const fill =
+      geo.shape === 'piano'
+        ? k.black
+          ? isLit
+            ? `hsl(${hue(k.step)} 45% 28%)`
+            : '#333'
+          : isLit
+            ? `hsl(${hue(k.step)} 55% 88%)`
+            : '#d8d8d8'
+        : isLit
+          ? `hsl(${hue(k.step)} 45% 32%)`
+          : '#2b2b2b';
+    const textFill = geo.shape === 'piano' && !k.black ? '#111' : isLit ? '#fff' : '#a3a3a3';
+    const cls = ['key', isLit ? 'lit' : '', ringSet.has(k.step) ? 'ring' : '', mod(k.step, N) === 0 ? 'root' : ''].filter(Boolean).join(' ');
+    const rowAttrs = row >= 0 ? ` data-kbrow="${row}" data-kbcol="${k.col}"` : '';
+    parts.push(`<g class="${cls}" data-step="${k.step}" data-freq="${freqOf(t, k.step).toFixed(3)}"${rowAttrs}>`);
+    parts.push(`<polygon points="${k.points}" fill="${fill}"/>`);
+    if (!(geo.shape === 'piano' && k.black && !isLit)) {
+      const y = geo.shape === 'piano' ? (k.black ? k.y + 22 : k.y + 42) : k.y + fontSize / 3;
+      parts.push(`<text x="${k.x}" y="${Math.round(y * 10) / 10}" font-size="${fontSize}" fill="${textFill}" text-anchor="middle">${esc(nameOf(k.step))}</text>`);
+    }
+    parts.push('</g>');
+  }
+  parts.push('</svg>');
+  return { svg: parts.join(''), shape: geo.shape };
+}
