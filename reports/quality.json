@@ -36,6 +36,18 @@
   "indexed": false
  },
  {
+  "path": "/chords/add-nine/",
+  "pageId": "add-nine",
+  "type": "chord",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
   "path": "/chords/added-sixth/",
   "pageId": "added-sixth",
   "type": "chord",
@@ -60,8 +72,32 @@
   "indexed": false
  },
  {
+  "path": "/chords/diminished-triad/",
+  "pageId": "diminished-triad",
+  "type": "chord",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
   "path": "/chords/dominant-ninth/",
   "pageId": "dominant-ninth",
+  "type": "chord",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/chords/dominant-seventh-5-limit/",
+  "pageId": "dominant-seventh-5-limit",
   "type": "chord",
   "failed": [
    {
@@ -96,8 +132,32 @@
   "indexed": false
  },
  {
+  "path": "/chords/half-diminished-5-limit/",
+  "pageId": "half-diminished-5-limit",
+  "type": "chord",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
   "path": "/chords/harmonic-seventh/",
   "pageId": "harmonic-seventh",
+  "type": "chord",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/chords/italian-sixth/",
+  "pageId": "italian-sixth",
   "type": "chord",
   "failed": [
    {
@@ -144,8 +204,44 @@
   "indexed": false
  },
  {
+  "path": "/chords/minor-major-seventh/",
+  "pageId": "minor-major-seventh",
+  "type": "chord",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/chords/minor-ninth/",
+  "pageId": "minor-ninth",
+  "type": "chord",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
   "path": "/chords/minor-seventh/",
   "pageId": "minor-seventh",
+  "type": "chord",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/chords/minor-sixth/",
+  "pageId": "minor-sixth",
   "type": "chord",
   "failed": [
    {
@@ -314,6 +410,18 @@
  {
   "path": "/chords/sus4/",
   "pageId": "sus4",
+  "type": "chord",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/chords/utonal-hexad/",
+  "pageId": "utonal-hexad",
   "type": "chord",
   "failed": [
    {
@@ -1380,8 +1488,80 @@
   "indexed": false
  },
  {
+  "path": "/edo/31/bayati/",
+  "pageId": "31-edo/bayati",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/31/double-harmonic/",
+  "pageId": "31-edo/double-harmonic",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
   "path": "/edo/31/harmonic-8-16/",
   "pageId": "31-edo/harmonic-8-16",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/31/harmonic-major/",
+  "pageId": "31-edo/harmonic-major",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/31/harmonic-minor/",
+  "pageId": "31-edo/harmonic-minor",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/31/hijaz/",
+  "pageId": "31-edo/hijaz",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/31/hungarian-minor/",
+  "pageId": "31-edo/hungarian-minor",
   "type": "scale",
   "failed": [
    {
@@ -1418,6 +1598,18 @@
  {
   "path": "/edo/31/meantone-19/",
   "pageId": "31-edo/meantone-19",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/31/melodic-minor/",
+  "pageId": "31-edo/melodic-minor",
   "type": "scale",
   "failed": [
    {
@@ -1526,6 +1718,42 @@
  {
   "path": "/edo/31/rast-like-neutral/",
   "pageId": "31-edo/rast-like-neutral",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/31/saba/",
+  "pageId": "31-edo/saba",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/31/sikah/",
+  "pageId": "31-edo/sikah",
+  "type": "scale",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/edo/31/subharmonic-16-8/",
+  "pageId": "31-edo/subharmonic-16-8",
   "type": "scale",
   "failed": [
    {

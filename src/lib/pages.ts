@@ -24,6 +24,9 @@ export const TITLE_NAMES: Record<string, string> = {
   'half-diminished-5-6-7-9': 'Half-diminished 5:6:7:9',
   'septimal-diminished-seventh': 'Septimal diminished seventh',
   '31-edo/harmonic-8-16': 'Harmonic 8 to 16',
+  '31-edo/subharmonic-16-8': 'Undertone scale',
+  'dominant-seventh-5-limit': '5-limit dominant 7th',
+  'half-diminished-5-limit': '5-limit half-diminished 7th',
 };
 
 export function tuningTitle(t: DTuning): string {

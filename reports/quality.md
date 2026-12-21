@@ -1,6 +1,6 @@
 # Quality report
 
-Built 2026-12-21. 258 pages checked: 0 indexed, 258 marked noindex and left out of the sitemap.
+Built 2026-12-21. 277 pages checked: 0 indexed, 277 marked noindex and left out of the sitemap.
 
 ## Failures by gate
 
@@ -8,7 +8,7 @@ Built 2026-12-21. 258 pages checked: 0 indexed, 258 marked noindex and left out 
 | --- | ---: |
 | 1 plays | 0 |
 | 2 observes | 0 |
-| 3 written | 258 |
+| 3 written | 277 |
 | 4 original | 0 |
 | 5 connects | 0 |
 | 6 labelled | 0 |
@@ -22,16 +22,24 @@ Gate 3 fails until a person reads the intro in `content/<id>.md` and sets `revie
 | / | hub | 3 written: intro not reviewed (set reviewed: true) |
 | /about/ | hub | 3 written: intro not reviewed (set reviewed: true) |
 | /chords/ | hub | 3 written: intro not reviewed (set reviewed: true) |
+| /chords/add-nine/ | chord | 3 written: intro not reviewed (set reviewed: true) |
 | /chords/added-sixth/ | chord | 3 written: intro not reviewed (set reviewed: true) |
 | /chords/augmented-triad/ | chord | 3 written: intro not reviewed (set reviewed: true) |
+| /chords/diminished-triad/ | chord | 3 written: intro not reviewed (set reviewed: true) |
 | /chords/dominant-ninth/ | chord | 3 written: intro not reviewed (set reviewed: true) |
+| /chords/dominant-seventh-5-limit/ | chord | 3 written: intro not reviewed (set reviewed: true) |
 | /chords/dominant-seventh/ | chord | 3 written: intro not reviewed (set reviewed: true) |
 | /chords/half-diminished-5-6-7-9/ | chord | 3 written: intro not reviewed (set reviewed: true) |
+| /chords/half-diminished-5-limit/ | chord | 3 written: intro not reviewed (set reviewed: true) |
 | /chords/harmonic-seventh/ | chord | 3 written: intro not reviewed (set reviewed: true) |
+| /chords/italian-sixth/ | chord | 3 written: intro not reviewed (set reviewed: true) |
 | /chords/major-ninth/ | chord | 3 written: intro not reviewed (set reviewed: true) |
 | /chords/major-seventh/ | chord | 3 written: intro not reviewed (set reviewed: true) |
 | /chords/major-triad/ | chord | 3 written: intro not reviewed (set reviewed: true) |
+| /chords/minor-major-seventh/ | chord | 3 written: intro not reviewed (set reviewed: true) |
+| /chords/minor-ninth/ | chord | 3 written: intro not reviewed (set reviewed: true) |
 | /chords/minor-seventh/ | chord | 3 written: intro not reviewed (set reviewed: true) |
+| /chords/minor-sixth/ | chord | 3 written: intro not reviewed (set reviewed: true) |
 | /chords/minor-triad/ | chord | 3 written: intro not reviewed (set reviewed: true) |
 | /chords/neutral-seventh/ | chord | 3 written: intro not reviewed (set reviewed: true) |
 | /chords/neutral-triad/ | chord | 3 written: intro not reviewed (set reviewed: true) |
@@ -46,6 +54,7 @@ Gate 3 fails until a person reads the intro in `content/<id>.md` and sets `revie
 | /chords/supermajor-triad/ | chord | 3 written: intro not reviewed (set reviewed: true) |
 | /chords/sus2/ | chord | 3 written: intro not reviewed (set reviewed: true) |
 | /chords/sus4/ | chord | 3 written: intro not reviewed (set reviewed: true) |
+| /chords/utonal-hexad/ | chord | 3 written: intro not reviewed (set reviewed: true) |
 | /chords/utonal-tetrad/ | chord | 3 written: intro not reviewed (set reviewed: true) |
 | /compare/ | hub | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/ | hub | 3 written: intro not reviewed (set reviewed: true) |
@@ -134,10 +143,17 @@ Gate 3 fails until a person reads the intro in `content/<id>.md` and sets `revie
 | /edo/29/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/30/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/31/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
+| /edo/31/bayati/ | scale | 3 written: intro not reviewed (set reviewed: true) |
+| /edo/31/double-harmonic/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/31/harmonic-8-16/ | scale | 3 written: intro not reviewed (set reviewed: true) |
+| /edo/31/harmonic-major/ | scale | 3 written: intro not reviewed (set reviewed: true) |
+| /edo/31/harmonic-minor/ | scale | 3 written: intro not reviewed (set reviewed: true) |
+| /edo/31/hijaz/ | scale | 3 written: intro not reviewed (set reviewed: true) |
+| /edo/31/hungarian-minor/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/31/major/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/31/meantone-12/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/31/meantone-19/ | scale | 3 written: intro not reviewed (set reviewed: true) |
+| /edo/31/melodic-minor/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/31/miracle-10/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/31/miracle-11/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/31/mohajira-10/ | scale | 3 written: intro not reviewed (set reviewed: true) |
@@ -147,6 +163,9 @@ Gate 3 fails until a person reads the intro in `content/<id>.md` and sets `revie
 | /edo/31/orwell-9/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/31/pentatonic/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/31/rast-like-neutral/ | scale | 3 written: intro not reviewed (set reviewed: true) |
+| /edo/31/saba/ | scale | 3 written: intro not reviewed (set reviewed: true) |
+| /edo/31/sikah/ | scale | 3 written: intro not reviewed (set reviewed: true) |
+| /edo/31/subharmonic-16-8/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/32/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/33/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/34/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
