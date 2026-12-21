@@ -2400,6 +2400,30 @@
   "indexed": false
  },
  {
+  "path": "/historical/fifth-comma-meantone/",
+  "pageId": "fifth-comma-meantone",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/historical/kirnberger-2/",
+  "pageId": "kirnberger-2",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
   "path": "/historical/kirnberger-3/",
   "pageId": "kirnberger-3",
   "type": "tuning",
@@ -2436,8 +2460,44 @@
   "indexed": false
  },
  {
+  "path": "/historical/ramos/",
+  "pageId": "ramos",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
   "path": "/historical/sixth-comma-meantone/",
   "pageId": "sixth-comma-meantone",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/historical/third-comma-meantone/",
+  "pageId": "third-comma-meantone",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/historical/two-sevenths-comma-meantone/",
+  "pageId": "two-sevenths-comma-meantone",
   "type": "tuning",
   "failed": [
    {
@@ -2462,6 +2522,18 @@
  {
   "path": "/historical/werckmeister-3/",
   "pageId": "werckmeister-3",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/historical/werckmeister-4/",
+  "pageId": "werckmeister-4",
   "type": "tuning",
   "failed": [
    {
@@ -2748,8 +2820,32 @@
   "indexed": false
  },
  {
+  "path": "/world/chinese-pentatonic/",
+  "pageId": "chinese-pentatonic",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
   "path": "/world/dastgah-chahargah/",
   "pageId": "dastgah-chahargah",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/world/dastgah-homayun/",
+  "pageId": "dastgah-homayun",
   "type": "tuning",
   "failed": [
    {
@@ -2796,6 +2892,18 @@
   "indexed": false
  },
  {
+  "path": "/world/maqam-athar-kurd/",
+  "pageId": "maqam-athar-kurd",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
   "path": "/world/maqam-bayati/",
   "pageId": "maqam-bayati",
   "type": "tuning",
@@ -2810,6 +2918,18 @@
  {
   "path": "/world/maqam-hijaz/",
   "pageId": "maqam-hijaz",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/world/maqam-hijazkar/",
+  "pageId": "maqam-hijazkar",
   "type": "tuning",
   "failed": [
    {
@@ -2868,6 +2988,30 @@
   "indexed": false
  },
  {
+  "path": "/world/maqam-nawa-athar/",
+  "pageId": "maqam-nawa-athar",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/world/maqam-nikriz/",
+  "pageId": "maqam-nikriz",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
   "path": "/world/maqam-rast/",
   "pageId": "maqam-rast",
   "type": "tuning",
@@ -2894,6 +3038,18 @@
  {
   "path": "/world/maqam-sikah/",
   "pageId": "maqam-sikah",
+  "type": "tuning",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not reviewed (set reviewed: true)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/world/maqam-suznak/",
+  "pageId": "maqam-suznak",
   "type": "tuning",
   "failed": [
    {

@@ -1,6 +1,6 @@
 # Quality report
 
-Built 2026-12-21. 245 pages checked: 0 indexed, 245 marked noindex and left out of the sitemap.
+Built 2026-12-21. 258 pages checked: 0 indexed, 258 marked noindex and left out of the sitemap.
 
 ## Failures by gate
 
@@ -8,7 +8,7 @@ Built 2026-12-21. 245 pages checked: 0 indexed, 245 marked noindex and left out 
 | --- | ---: |
 | 1 plays | 0 |
 | 2 observes | 0 |
-| 3 written | 245 |
+| 3 written | 258 |
 | 4 original | 0 |
 | 5 connects | 0 |
 | 6 labelled | 0 |
@@ -219,12 +219,18 @@ Gate 3 fails until a person reads the intro in `content/<id>.md` and sets `revie
 | /edo/8/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/9/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /historical/ | hub | 3 written: intro not reviewed (set reviewed: true) |
+| /historical/fifth-comma-meantone/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
+| /historical/kirnberger-2/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /historical/kirnberger-3/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /historical/pythagorean/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /historical/quarter-comma-meantone/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
+| /historical/ramos/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /historical/sixth-comma-meantone/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
+| /historical/third-comma-meantone/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
+| /historical/two-sevenths-comma-meantone/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /historical/vallotti/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /historical/werckmeister-3/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
+| /historical/werckmeister-4/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /historical/young/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /just-intonation/ | hub | 3 written: intro not reviewed (set reviewed: true) |
 | /just-intonation/harmonic-series-8-16/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
@@ -248,19 +254,26 @@ Gate 3 fails until a person reads the intro in `content/<id>.md` and sets `revie
 | /scales/tree/ | hub | 3 written: intro not reviewed (set reviewed: true) |
 | /search/ | hub | 3 written: intro not reviewed (set reviewed: true) |
 | /world/ | hub | 3 written: intro not reviewed (set reviewed: true) |
+| /world/chinese-pentatonic/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /world/dastgah-chahargah/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
+| /world/dastgah-homayun/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /world/dastgah-segah/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /world/dastgah-shur/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /world/maqam-ajam/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
+| /world/maqam-athar-kurd/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /world/maqam-bayati/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /world/maqam-hijaz/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
+| /world/maqam-hijazkar/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /world/maqam-huzam/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /world/maqam-jiharkah/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /world/maqam-kurd/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /world/maqam-nahawand/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
+| /world/maqam-nawa-athar/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
+| /world/maqam-nikriz/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /world/maqam-rast/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /world/maqam-saba/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /world/maqam-sikah/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
+| /world/maqam-suznak/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /world/pelog/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /world/shruti-22/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /world/slendro/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
