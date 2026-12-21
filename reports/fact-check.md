@@ -126,3 +126,27 @@ All other scale numbers checked out.
 - **31-edo/miracle-10:** George Secor's 1970s discovery of the secor.
 - **72-edo/miracle-10:** the names Blackjack and Canasta. Both are documented on the Xenharmonic Wiki, which can't be reached from here.
 - **17-edo/mohajira-10:** "close to some descriptions of medieval Arabic 17-note theory" is loose: Urmawi's system was Pythagorean, not equal.
+
+## Chords, learn pages, hubs and the Mothra note
+
+| Page | Corrected |
+| --- | --- |
+| dominant-seventh | **Wrong number.** The harmonic seventh is 27 cents lower than 16/9, not 31 (31 is its distance from the piano's 1000 cents). |
+| harmonic-seventh, otonal-hexad, utonal-tetrad, utonal-hexad, quartal-triad, italian-sixth | Cited: barbershop seventh, Partch's coining of otonal and utonal, McCoy Tyner and Hindemith, and the augmented sixth in meantone. |
+| learn/neutral-third | **Wrong number.** 16/13 is about 359 cents, not 355; the slider mark moved too. "Which is why Arabic theory adopted quarter tones" was an unsupported causal claim. "Every third is neutral" corrected to six of seven. |
+| learn/reading-the-keyboard | **Out of date.** The "Compare with 12-note" button moved next to each chord. |
+| learn/temperament | **Out of date.** "Seven temperaments": there are thirteen now. The count was removed. |
+| hubs/edo, hubs/scales | **Out of date.** Scale pages now cover 12 EDOs, not 8. |
+| hubs/home | "Temperaments from Bach's time" widened to "from the Middle Ages to 1800"; Chinese added. |
+| names/mothra | The 1961 film and Rodan (1956) cited. Rodan is "pteranodon-like", not a "pterosaur" as such. |
+
+Every other chord ratio, harmonic-series form (such as 4:5:6:7 and 30:36:45:50), piano error and EDO match in the chord intros checked out.
+
+**Unverified:**
+- **names/mothra:** that the temperament names date from the early 2000s, and the gamelisma's name. The arithmetic (8/7 cubed against 3/2 leaves 1029/1024) is checked.
+- **learn/mos-scale:** Erv Wilson coining "moment of symmetry". Wikipedia's Erv Wilson article doesn't say so.
+- **learn/edo:** "12 EDO took over Western music in the 19th century". This is a widely held summary, not checked against a specific source.
+
+## Pages without citations
+
+84 pages now carry numbered citations. The rest are MOS and generated scale pages whose claims are all computed by the site, and EDO pages with no historical claims. For those, the existing source links stay under References as further reading, and nothing needed citing.

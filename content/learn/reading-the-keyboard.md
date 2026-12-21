@@ -1,6 +1,7 @@
 ---
 reviewed: false
-summary: "How the hexagon, piano and step keyboards on this site are laid out, and how to play them."
+summary: How the hexagon, piano and step keyboards on this site are laid out, and how to play them.
+cite: {}
 ---
 
 Every tuning page on this site has a keyboard you can play with a mouse, a finger or your computer keys. This page explains how the three kinds of keyboard are laid out.
@@ -45,4 +46,4 @@ Tap or click to play. Hold several fingers to play chords: up to ten notes sound
 <p>With scripts on, a slider here plays one keyboard step in several EDOs.</p>
 </interval-demo>
 
-The Play button above each keyboard plays the lit notes up and down. Compare with 12-note plays the nearest 12 EDO notes for contrast.
+The Play button above each keyboard plays the lit notes up and down. Next to each chord, the "vs 12-note" button plays the chord in this tuning and then on a piano, for contrast.

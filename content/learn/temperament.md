@@ -1,6 +1,7 @@
 ---
 reviewed: false
-summary: "A temperament nudges pure intervals slightly out of tune so that a fixed set of notes works in more keys."
+summary: A temperament nudges pure intervals slightly out of tune so that a fixed set of notes works in more keys.
+cite: {}
 ---
 
 A **temperament** is a tuning that bends some pure intervals a little, so that a fixed set of notes works better overall. The word comes from the idea of tempering, or moderating, the intervals.
@@ -39,4 +40,4 @@ The meantone chord is the calmest. The 12 EDO chord is the busiest.
 
 The same thinking applies to other EDOs. 31 EDO acts like an extended meantone. 22 EDO tempers out different commas, giving it chords from the 7th harmonic. In modern tuning theory, a temperament is named by which commas it treats as zero.
 
-The historical family on this site has seven temperaments, from Pythagorean tuning to Thomas Young's. Each has a playable keyboard and a table of how its keys differ.
+The historical family on this site runs from Pythagorean tuning to Thomas Young's temperament. Each has a playable keyboard and a table of how its keys differ.

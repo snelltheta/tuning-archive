@@ -98,3 +98,13 @@ Choices made where the build spec was silent or left an option open. One line ea
 - **`npm run preview`** uses `tests/serve.mjs` instead of `astro preview`, which runs as a background daemon in Astro 7. The script serves `dist/` the way Cloudflare does: trailing-slash redirects and `404.html`.
 - **The iPhone ring switch** is tested with a stubbed `navigator.audioSession`. The real-device check is step 10 of the launch steps in the README.
 - **Not done, needs Steve:** everything in the README's launch steps (Cloudflare, nameservers, Search Console, Bing), reviewing the 218 intros, choosing an analytics provider, and a sign-up form address.
+
+## Citations and fact-check
+
+- **Citations live in each intro's front matter.** `cite: { key: { name, url, for } }`, with `[^key]` written after the claim it supports. The build numbers them by first use, links each superscript to a numbered list under References, and fails if a marker names an undefined key or a non-https URL. On a scale page, the intro and the name note share one numbering, merged by URL. Sources a page lists in its data but doesn't cite in the text still appear, under "Further reading".
+- **The Scala archive is used to check numbers, not as a source of data.** sources.json says not to import from it until Steve has asked the maintainer. Comparing our computed cents with its files, and citing the archive when they match, imports nothing. The one exception is pelog: its old numbers matched no source, so they were replaced with Kunst's published average. That average is a measurement from a 1949 book, cited through the archive's file.
+- **Sources reached:** Wikipedia (fetched slowly, with an honest client name), Maqam World and the Scala archive (both added to the environment's allowed hosts with Steve's approval). The Xenharmonic Wiki's server refuses automated requests, so it was not used. Claims only it would support are listed as unverified in `reports/fact-check.md`.
+- **Unsourced colour was cut, not cited.** Lines like "popular in film music" or "harpsichord players use it today" were removed where no source supported them, instead of being kept unmarked.
+- **Counts that go stale were removed from prose.** "Matches all 25 chords" and "seven temperaments" were out of date as soon as pages were added. The computed lists on each page carry those numbers instead.
+- **Intros stay `reviewed: false`.** The fact-check corrects and cites; it doesn't replace Steve's read.
+

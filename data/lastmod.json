@@ -1,10 +1,10 @@
 {
  "/": {
-  "hash": "62d177a22779e988",
+  "hash": "2d19fb720adc5ef9",
   "date": "2026-12-21"
  },
  "/about/": {
-  "hash": "da89a9e29f8ac6c7",
+  "hash": "2a5fb424f471f8f4",
   "date": "2026-12-21"
  },
  "/chords/": {
@@ -36,7 +36,7 @@
   "date": "2026-12-21"
  },
  "/chords/dominant-seventh/": {
-  "hash": "88803fee00a5df1d",
+  "hash": "664d2a186d60a4db",
   "date": "2026-12-21"
  },
  "/chords/half-diminished-5-6-7-9/": {
@@ -48,11 +48,11 @@
   "date": "2026-12-21"
  },
  "/chords/harmonic-seventh/": {
-  "hash": "4775662bfd3184dd",
+  "hash": "8ceb67f9cc3255bf",
   "date": "2026-12-21"
  },
  "/chords/italian-sixth/": {
-  "hash": "cff1357be117ada8",
+  "hash": "0f77931770399755",
   "date": "2026-12-21"
  },
  "/chords/major-ninth/": {
@@ -100,7 +100,7 @@
   "date": "2026-12-21"
  },
  "/chords/otonal-hexad/": {
-  "hash": "099aa9b94d2bb60b",
+  "hash": "6253036a6ee4a797",
   "date": "2026-12-21"
  },
  "/chords/power-chord/": {
@@ -108,7 +108,7 @@
   "date": "2026-12-21"
  },
  "/chords/quartal-triad/": {
-  "hash": "2d1c67393c46d868",
+  "hash": "302c3971182c4591",
   "date": "2026-12-21"
  },
  "/chords/septimal-diminished-seventh/": {
@@ -140,11 +140,11 @@
   "date": "2026-12-21"
  },
  "/chords/utonal-hexad/": {
-  "hash": "7ac7c9ee08b99bd9",
+  "hash": "0012dd7e9ce22817",
   "date": "2026-12-21"
  },
  "/chords/utonal-tetrad/": {
-  "hash": "b40f06fa613795ba",
+  "hash": "eb376da865628bf0",
   "date": "2026-12-21"
  },
  "/compare/": {
@@ -152,7 +152,7 @@
   "date": "2026-12-21"
  },
  "/edo/": {
-  "hash": "3859c8912bb2104a",
+  "hash": "1cb42cc9f54a390b",
   "date": "2026-12-21"
  },
  "/edo/10/": {
@@ -556,19 +556,19 @@
   "date": "2026-12-21"
  },
  "/edo/31/mothra-11/": {
-  "hash": "914ab2b4572bae04",
+  "hash": "3eebcf699d9b3938",
   "date": "2026-12-21"
  },
  "/edo/31/mothra-16/": {
-  "hash": "6d543fe0ddb89a4f",
+  "hash": "6bca32468729d249",
   "date": "2026-12-21"
  },
  "/edo/31/mothra-5/": {
-  "hash": "3753dccc022fbced",
+  "hash": "468e187fee3b880c",
   "date": "2026-12-21"
  },
  "/edo/31/mothra-6/": {
-  "hash": "4bd4c6ebeb0b9c15",
+  "hash": "65cb07c387f8c721",
   "date": "2026-12-21"
  },
  "/edo/31/orwell-13/": {
@@ -1000,11 +1000,11 @@
   "date": "2026-12-21"
  },
  "/learn/neutral-third/": {
-  "hash": "016c1a44e4467ab4",
+  "hash": "3a3786122432c356",
   "date": "2026-12-21"
  },
  "/learn/reading-the-keyboard/": {
-  "hash": "d5f8821e0b819e40",
+  "hash": "f49fd8e687123e6f",
   "date": "2026-12-21"
  },
  "/learn/seventh-harmonic/": {
@@ -1012,11 +1012,11 @@
   "date": "2026-12-21"
  },
  "/learn/temperament/": {
-  "hash": "e769ed9cd8095ac7",
+  "hash": "0a5fa1e35669b948",
   "date": "2026-12-21"
  },
  "/scales/": {
-  "hash": "2e4d66109d497faa",
+  "hash": "e9e6df2b7f358efd",
   "date": "2026-12-21"
  },
  "/scales/tree/": {
