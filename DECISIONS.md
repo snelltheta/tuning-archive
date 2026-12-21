@@ -168,3 +168,4 @@ Choices made where the build spec was silent or left an option open. One line ea
 - **A tap anywhere on the ring plays the nearest note,** not only a tap right on its dot. The dots are 5–14 pixels across on a phone, smaller than a fingertip.
 - **The tap area is a band around the ring,** from about a finger's width inside it to a finger's width outside. Taps in the middle of the circle do nothing, so scrolling past it is safe.
 - **"Nearest" means nearest by angle,** so it works the same in the pitch and chain views. Dots stay the size they were, so the drawing doesn't change.
+- **A scale's notes are joined by lines in pitch order in both views.** In the pitch view this is the polygon it had. In the fifths view it is a star: the path the scale takes through the circle of fifths. The full tuning gets no lines, since the ring itself is its path.

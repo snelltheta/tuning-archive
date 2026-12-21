@@ -80,10 +80,13 @@ export function circleSvg(t: DTuning, o: CircleOptions): string {
       parts.push(`<path class="pc-arc" d="M${a.x} ${a.y} A${R} ${R} 0 0 1 ${b.x} ${b.y}" />`);
     }
   }
-  // Pitch view: the scale's shape, lit notes joined in pitch order.
-  if (o.view === 'pitch' && !all) {
-    const pts = [...lit].map((s) => ({ s, a: angle(s) })).sort((p, q) => p.a - q.a);
-    if (pts.length >= 3 && lit.size < n) parts.push(`<polygon class="pc-shape" points="${pts.map((p) => { const q = at(p.a, R); return `${q.x},${q.y}`; }).join(' ')}" />`);
+  // A scale's notes joined by lines in pitch order, in both views: in the pitch view a polygon,
+  // in the chain view a star (the scale's path through the circle of fifths). The full tuning
+  // gets no lines: the ring itself is its path.
+  if (!all && lit.size >= 3 && lit.size < n) {
+    const order = [...lit].sort((p, q) => t.cents[p] - t.cents[q]);
+    const pts = order.map((s) => { const q = at(angle(s), R); return `${q.x},${q.y}`; }).join(' ');
+    parts.push(`<polygon class="pc-shape${o.view === 'chain' ? ' pc-star' : ''}" points="${pts}" />`);
   }
 
   // Fifth labels for 12-note tunings: distance of each fifth from pure, between neighbours on the circle.

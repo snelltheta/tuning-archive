@@ -43,6 +43,16 @@ describe('pitch circle', () => {
     }
   });
 
+  it('joins a scale\'s notes with lines in both views, but not the full tuning', () => {
+    const lit = s('31-edo/major').degrees;
+    for (const view of ['pitch', 'chain'] as const) {
+      const svg = circleSvg(t('31-edo'), { lit, view, generator: 18, label: 'x' });
+      const pts = svg.match(/<polygon class="pc-shape[^"]*" points="([^"]+)"/)![1].split(' ');
+      expect(pts.length, view).toBe(7);
+      expect(circleSvg(t('31-edo'), { view, generator: 18, label: 'x' })).not.toContain('pc-shape');
+    }
+  });
+
   it('labels tempered fifths of 12-note tunings and marks the wolf', () => {
     const w3 = circleSvg(t('werckmeister-3'), { view: 'chain', generator: 7, fifthLabels: true, label: 'x' });
     expect(w3.match(/class="pc-fifth/g)!.length).toBe(4); // four fifths narrowed by 1/4 comma, the rest pure
