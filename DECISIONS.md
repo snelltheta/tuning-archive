@@ -76,3 +76,12 @@ Choices made where the build spec was silent or left an option open. One line ea
 - **Search** uses Pagefind on every page, including drafts that are noindexed for search engines. The `search` event sends only the query length. An earlier draft also sent the number of results, and that was removed.
 - **MIDI out** uses Web MIDI. Each note gets its own channel (channel 10, for drums, is skipped), tuned with pitch bend. The bend range is set to ±2 semitones with RPN 0 on every channel when an output is chosen. With 15 notes held, the oldest is stolen. The switch stays hidden in browsers without Web MIDI (Safari, iPhone).
 - **Analytics** goes through one `track()` function. It sends to GoatCounter or Plausible when `site.analytics` names one, and does nothing otherwise. Tests use a stub `window.goatcounter`. Event fields follow the spec. The sign-up email address is never sent to the counter, and a test checks this.
+
+## Polish and hand-off
+
+- **Measured results.** Lighthouse (mobile, 30 pages): performance 100, accessibility 100 and best practices 100 on every page. SEO is 66, only because every page is still noindex until its intro is reviewed. Details are in `reports/lighthouse.md`. JavaScript is 8.9 KB gzipped for the whole site; the heaviest page loads 5.7 KB. A clean build takes 12 seconds.
+- **Incremental builds** weren't needed: a full build is fast, so only the share images are cached.
+- **No CI workflow** was added. Cloudflare builds on push and runs the gates. The Vitest and Playwright suites run locally (see the README). A GitHub Actions workflow can be added later if wanted.
+- **`npm run preview`** uses `tests/serve.mjs` instead of `astro preview`, which runs as a background daemon in Astro 7. The script serves `dist/` the way Cloudflare does: trailing-slash redirects and `404.html`.
+- **The iPhone ring switch** is tested with a stubbed `navigator.audioSession`. The real-device check is step 10 of the launch steps in the README.
+- **Not done, needs Steve:** everything in the README's launch steps (Cloudflare, nameservers, Search Console, Bing), reviewing the 218 intros, choosing an analytics provider, and a sign-up form address.

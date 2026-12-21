@@ -106,3 +106,4 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .famous li { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: .75rem; }
 .famous p { margin: .3rem 0; font-size: .93rem; }
 .compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 1rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

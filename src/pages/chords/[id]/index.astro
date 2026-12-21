@@ -58,7 +58,7 @@ const scaleItems = c.scales.map((x) => scale(x.id)).sort((a, b) => tuning(a.tuni
   <p>Sorted by the worst note's error, smallest first. Every note must be within {c.tolerance} cents. Press ▶ to hear it in that tuning.</p>
   <div class="table-scroll">
     <table>
-      <thead><tr><th></th><th>Tuning</th><th>Steps</th><th class="num">Worst error</th><th>Errors by note</th></tr></thead>
+      <thead><tr><th><span class="visually-hidden">Play</span></th><th>Tuning</th><th>Steps</th><th class="num">Worst error</th><th>Errors by note</th></tr></thead>
       <tbody>
         {c.matches.map((m) => (
           <tr>
