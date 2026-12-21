@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { instrument, pointer } from './helpers';
+import { instrument, pointer, touchDrag } from './helpers';
 
 test.beforeEach(async ({ page }) => {
   await instrument(page);
@@ -127,4 +127,27 @@ test('scale pages compare the scale under the intervals table', async ({ page })
   // Playing something else puts the label back.
   await page.locator('tuning-player button[data-play]').click();
   await expect(btn).toHaveText('▶ Scale, then its nearest 12-note version');
+});
+
+test.describe('touch screens', () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 412, height: 915 } });
+
+  test('dragging a finger across the keys plays every key it reaches, not just the first two', async ({ page }) => {
+    await page.goto('/keyboard/');
+    const steps = [0, 1, 2, 3, 4, 5, 6, 7];
+    await touchDrag(page, steps);
+    const want = await page.evaluate((steps) => steps.map((s) => Math.round(Number(document.querySelector(`tuning-keyboard [data-step="${s}"]`)!.getAttribute('data-freq')))), steps);
+    const ons: number[] = await page.evaluate(() => (window as any).__notes.filter((n: any) => n.on).map((n: any) => Math.round(n.freq)));
+    // Every key the finger lands on sounds, in order (keys crossed on the way may sound too).
+    let i = 0;
+    for (const f of ons) if (f === want[i]) i++;
+    expect(i).toBe(want.length);
+    expect(await page.evaluate(() => (window as any).__taSynth.activeVoices)).toBe(0); // lifting releases
+  });
+
+  test('the first key sends input=touch', async ({ page }) => {
+    await page.goto('/keyboard/');
+    await touchDrag(page, [0]);
+    expect(await page.evaluate(() => (window as any).__notes.filter((n: any) => n.on).length)).toBe(1);
+  });
 });

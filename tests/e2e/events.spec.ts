@@ -33,7 +33,7 @@ test('play, key, download, midi_on and app events', async ({ page }) => {
   await pointer(page, 'pointerdown', 1, 5);
   await pointer(page, 'pointerup', 1, 5);
   const keys = (await counted(page)).filter((x) => x.title === 'key');
-  expect(keys.map((k) => k.path)).toEqual(['key?page=31-edo&family=edo&input=touch']); // first key per view only
+  expect(keys.map((k) => k.path)).toEqual(['key?page=31-edo&family=edo&input=pen']); // first key per view only
 
   await page.locator('[data-midi-switch]').check();
   await expect.poll(async () => (await last(page, 'midi_on'))?.path).toBe('midi_on?page=31-edo');

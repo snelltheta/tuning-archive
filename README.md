@@ -143,7 +143,7 @@ These need your accounts, so the build agent didn't do them.
 7. **Search Console.** At search.google.com/search-console, add a *Domain* property for `tuningarchive.com`. Google gives you a TXT record. Add it in Cloudflare under *DNS → Records → Add record → TXT* (name `@`). Then press *Verify*.
 8. **Submit the sitemap.** In Search Console, go to *Sitemaps* and submit `https://tuningarchive.com/sitemap-index.xml`. It only lists pages whose intros are reviewed, so it starts empty. Submit it anyway; Google re-reads it as pages are added.
 9. **Bing.** At bing.com/webmasters, choose *Import from Google Search Console*. This brings the site and sitemap across in one step.
-10. **Check on a real iPhone.** Turn the ring switch to silent and tap a key on any page. It should still play (the site asks for "playback" audio). The automated tests can only fake this.
+10. **Check on a real iPhone.** Turn the ring switch to silent and tap a key on any page. It should still play (the site asks for "playback" audio). Then drag one finger slowly along a row of keys: every key it passes should sound, all the way to the end. The automated tests run in Chrome only and can only fake both checks.
 
 ## Analytics
 

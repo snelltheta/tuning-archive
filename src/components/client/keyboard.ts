@@ -1,6 +1,8 @@
 // <tuning-keyboard>: wakes up a keyboard SVG that was rendered at build time.
-// Each key carries data-step and data-freq. Pointer events give multi-touch;
-// sliding onto a new key retriggers; lifting releases. Computer keys play too.
+// Each key carries data-step and data-freq. Fingers use touch events, which stay with the
+// finger for the whole drag (iOS Safari can cancel a touch's pointer events mid-glide);
+// mouse and pen use pointer events. Sliding onto a new key retriggers; lifting releases.
+// Computer keys play too.
 import { synth } from './audio';
 import { track, pageContext } from './analytics';
 
@@ -13,9 +15,15 @@ class TuningKeyboard extends HTMLElement {
 
   connectedCallback() {
     // Listeners sit on the element itself, so the keyboard tool can swap the SVG.
-    this.addEventListener('pointerdown', (e) => this.down(e));
-    this.addEventListener('pointermove', (e) => this.move(e));
-    for (const t of ['pointerup', 'pointercancel', 'lostpointercapture'] as const) this.addEventListener(t, (e) => this.up(e as PointerEvent));
+    // Touch: non-passive so preventDefault stops scrolling, zooming and callouts taking the gesture.
+    this.addEventListener('touchstart', (e) => this.touch(e, 'start'), { passive: false });
+    this.addEventListener('touchmove', (e) => this.touch(e, 'move'), { passive: false });
+    this.addEventListener('touchend', (e) => this.touch(e, 'end'), { passive: false });
+    this.addEventListener('touchcancel', (e) => this.touch(e, 'end'), { passive: false });
+    this.addEventListener('pointerdown', (e) => e.pointerType !== 'touch' && this.down(e));
+    this.addEventListener('pointermove', (e) => e.pointerType !== 'touch' && this.move(e));
+    for (const t of ['pointerup', 'pointercancel', 'lostpointercapture'] as const)
+      this.addEventListener(t, (e) => (e as PointerEvent).pointerType !== 'touch' && this.up(e as PointerEvent));
     this.addEventListener('contextmenu', (e) => e.preventDefault());
     if (this.hasAttribute('data-computer-keys')) {
       window.addEventListener('keydown', (e) => this.keyDown(e));
@@ -41,6 +49,36 @@ class TuningKeyboard extends HTMLElement {
   private off(id: string, key: Element) {
     synth().noteOff(`kb-${id}`);
     key.classList.remove('down');
+  }
+
+  /** Each finger (touch identifier) holds one key; moving onto another key retriggers. */
+  private touches = new Map<number, Element>();
+
+  private touch(e: TouchEvent, phase: 'start' | 'move' | 'end') {
+    let handled = false;
+    for (const t of Array.from(e.changedTouches)) {
+      const id = `t${t.identifier}`;
+      const prev = this.touches.get(t.identifier);
+      if (phase === 'end') {
+        if (prev) {
+          this.touches.delete(t.identifier);
+          this.off(id, prev);
+          handled = true;
+        }
+        continue;
+      }
+      const key = this.keyAt(t.clientX, t.clientY);
+      if (phase === 'start' && !key) continue;
+      handled = true;
+      if (key === prev) continue;
+      if (prev) this.off(id, prev);
+      if (key) {
+        this.touches.set(t.identifier, key);
+        this.on(id, key, 'touch');
+      } else this.touches.delete(t.identifier);
+    }
+    // Keep the browser from scrolling or zooming once a finger is on the keys.
+    if (handled && e.cancelable) e.preventDefault();
   }
 
   private down(e: PointerEvent) {
