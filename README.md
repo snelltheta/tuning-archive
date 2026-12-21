@@ -125,7 +125,8 @@ Cloudflare Pages builds the site from this GitHub repository on every push to th
 
 - Build command: `npm run build`
 - Output directory: `dist`
-- Node version: from `.nvmrc`. If Cloudflare picks an older Node, add an environment variable `NODE_VERSION` = `22.23.5`.
+- Node version: `.nvmrc` and `.node-version` pin 22.23.5. Astro 7 refuses anything older than 22.23.4, so if Cloudflare picks an older Node, add a build variable `NODE_VERSION` = `22.23.5`.
+- Set up as a **Worker** (Workers Builds): the deploy command is `npx wrangler deploy`, and `wrangler.jsonc` tells it to serve `dist/` with trailing-slash URLs and `404.html`. The Worker must be named `tuning-archive`, to match `wrangler.jsonc`.
 
 Cloudflare's build runs the gates and writes the sitemaps, but it doesn't run the tests. Run `npm test` and `npm run test:e2e` locally before pushing. After a local build, commit `data/lastmod.json` so sitemap dates stay stable.
 

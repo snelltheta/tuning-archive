@@ -1,0 +1,12 @@
+// Cloudflare Workers config: serves the built static site in dist/.
+// Build command: npm run build. Deploy command: npx wrangler deploy.
+{
+  "name": "tuning-archive",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // /edo/31 → /edo/31/ and dist/404.html for missing pages, as on Cloudflare Pages.
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
