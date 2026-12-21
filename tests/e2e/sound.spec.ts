@@ -78,3 +78,14 @@ test('keyboard tool switches tuning', async ({ page }) => {
   const f = await page.evaluate(() => (window as any).__notes[0].freq);
   expect(f).toBeCloseTo(440, 1);
 });
+
+test('the last note does not ring on under the next one', async ({ page }) => {
+  await page.goto('/keyboard/');
+  await pointer(page, 'pointerdown', 1, 0);
+  await page.waitForTimeout(100);
+  await pointer(page, 'pointerup', 1, 0);
+  await pointer(page, 'pointerdown', 1, 1); // next key straight away: the old tail is cut to 15 ms
+  await page.waitForTimeout(150);
+  const voices = await page.evaluate(() => (window as any).__taSynth.voices.map((v: any) => Math.round(v.freq)));
+  expect(voices).toEqual([269]); // only the new note (one step of 31 EDO above C4) is still sounding
+});

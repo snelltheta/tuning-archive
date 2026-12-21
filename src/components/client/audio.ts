@@ -1,10 +1,13 @@
 // The site's synth: a triangle wave plus a quieter sine an octave up, low-pass at 3 kHz,
-// 10 ms attack, 400 ms release, up to 10 voices. One AudioContext, made on the first tap.
+// 10 ms attack, 80 ms release, up to 10 voices. One AudioContext, made on the first tap.
+// The release is short and a new note cuts any fading tail to 15 ms: a tail left ringing
+// under the next note beats against it (two notes a few cents apart warble).
 
 const MAX_VOICES = 10;
 const ATTACK = 0.01;
-const RELEASE = 0.4;
-const PEAK = 0.16;
+const RELEASE = 0.08;
+const CUT = 0.015;
+const PEAK = 0.12;
 
 interface Voice {
   key: string;
@@ -13,6 +16,7 @@ interface Voice {
   env: GainNode;
   started: number;
   releasing: boolean;
+  endsAt: number;
 }
 
 export interface NoteEventDetail {
@@ -66,6 +70,8 @@ class Synth {
   noteOn(key: string, freq: number) {
     const ctx = this.ensure();
     this.noteOff(key);
+    // Cut tails still fading out, so the last note does not ring under this one.
+    for (const v of this.voices) if (v.releasing && v.endsAt > ctx.currentTime + CUT) this.kill(v, CUT);
     const held = this.voices.filter((v) => !v.releasing);
     // Voice stealing: the oldest held note goes when all ten are in use.
     if (held.length >= MAX_VOICES) {
@@ -94,7 +100,7 @@ class Synth {
     filter.connect(env).connect(this.master!);
     o1.start(t);
     o2.start(t);
-    this.voices.push({ key, freq, oscs: [o1, o2], env, started: t, releasing: false });
+    this.voices.push({ key, freq, oscs: [o1, o2], env, started: t, releasing: false, endsAt: Infinity });
     window.dispatchEvent(new CustomEvent<NoteEventDetail>('ta-note', { detail: { on: true, key, freq } }));
   }
 
@@ -115,8 +121,9 @@ class Synth {
   private kill(v: Voice, release: number) {
     const ctx = this.ctx!;
     const t = ctx.currentTime;
+    if (!v.releasing) v.key = `${v.key}#released${t}`;
     v.releasing = true;
-    v.key = `${v.key}#released${t}`;
+    v.endsAt = t + release;
     v.env.gain.cancelScheduledValues(t);
     v.env.gain.setValueAtTime(v.env.gain.value, t);
     v.env.gain.linearRampToValueAtTime(0, t + release);

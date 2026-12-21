@@ -41,6 +41,7 @@ Choices made where the build spec was silent or left an option open. One line ea
 - **Play speed.** A scale plays up and down with each note lasting 6 s ÷ number of notes, kept between 80 and 300 ms. A chord sounds for 1.5 s.
 - **Compare with 12-note.** It plays the page's notes, then the same notes rounded to 12-note equal tuning. Scale pages, chord pages and tuning pages (comparing their major triad) have it; 12 EDO pages don't.
 - **Voice stealing.** With ten notes held, a new note takes the oldest held note's voice (5 ms fade).
+- **Short release, no ringing tails.** A released note fades in 80 ms, and any tail still fading is cut to 15 ms as soon as a new note starts. A longer tail (it was 400 ms) rang under the next note, and two notes a few cents apart beat against each other, which sounded like reverb and warble. Peak level is 0.12 per voice so a six-note chord stays below clipping.
 - **iPhone ring switch.** `navigator.audioSession.type = "playback"` is set when the first AudioContext is made. A test checks this with a stand-in for the API; a real iPhone check is in the README's launch checklist.
 
 ## Pages, links and text
