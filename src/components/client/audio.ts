@@ -186,7 +186,10 @@ class Synth {
    *  on time even if the page is busy; timers only move the lights and MIDI. */
   private run(notes: Planned[], cues: { at: number; f: () => void }[] = []) {
     const ctx = this.ensure();
-    const base = ctx.currentTime + LOOKAHEAD;
+    // Read the clock once: it can move on while this runs, and timers for notes that start
+    // together must get equal delays so their events fire in order.
+    const now = ctx.currentTime;
+    const base = now + LOOKAHEAD;
     const ons = notes.map((n) => n.on).sort((a, b) => a - b);
     for (const n of notes) {
       const t0 = base + n.on / 1000;
@@ -199,7 +202,7 @@ class Synth {
       v.env.gain.setValueAtTime(PEAK, Math.max(t0 + ATTACK, t1));
       v.env.gain.linearRampToValueAtTime(0, Math.max(t0 + ATTACK, t1) + release);
       for (const o of v.oscs) o.stop(Math.max(t0 + ATTACK, t1) + release + 0.02);
-      const ms = (t: number) => Math.max(0, (t - ctx.currentTime) * 1000);
+      const ms = (t: number) => Math.max(0, (t - now) * 1000);
       this.timers.push(
         window.setTimeout(() => {
           if (!this.voices.includes(v) || v.releasing) return;
@@ -217,7 +220,7 @@ class Synth {
         }, ms(t1)),
       );
     }
-    for (const c of cues) this.timers.push(window.setTimeout(c.f, Math.max(0, (base + c.at / 1000 - ctx.currentTime) * 1000)));
+    for (const c of cues) this.timers.push(window.setTimeout(c.f, Math.max(0, (base + c.at / 1000 - now) * 1000)));
   }
 
   /** Play notes one after another (a scale), together (a chord), or one at a time and
