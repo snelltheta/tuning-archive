@@ -7,5 +7,15 @@
  {"id":"12-edo/octatonic","tuning":"12-edo","name":"Octatonic","degrees":[0,2,3,5,6,8,9,11],"aka":["diminished scale","whole-half scale"]},
  {"id":"12-edo/blues","tuning":"12-edo","name":"Blues","degrees":[0,3,5,6,7,10],"aka":["minor blues scale"]},
  {"id":"12-edo/hungarian-minor","tuning":"12-edo","name":"Hungarian minor","degrees":[0,2,3,6,7,8,11],"aka":["Gypsy minor"]},
- {"id":"12-edo/double-harmonic","tuning":"12-edo","name":"Double harmonic","degrees":[0,1,4,5,7,8,11],"aka":["Byzantine scale","Arabic scale"]}
+ {"id":"12-edo/double-harmonic","tuning":"12-edo","name":"Double harmonic","degrees":[0,1,4,5,7,8,11],"aka":["Byzantine scale","Arabic scale"]},
+ {"id":"12-edo/harmonic-major","tuning":"12-edo","name":"Harmonic major","degrees":[0,2,4,5,7,8,11],"sources":[{"name":"Wikipedia: Harmonic major scale","url":"https://en.wikipedia.org/wiki/Harmonic_major_scale"}]},
+ {"id":"12-edo/neapolitan-minor","tuning":"12-edo","name":"Neapolitan minor","degrees":[0,1,3,5,7,8,11],"sources":[{"name":"Wikipedia: Neapolitan scale","url":"https://en.wikipedia.org/wiki/Neapolitan_scale"}]},
+ {"id":"12-edo/neapolitan-major","tuning":"12-edo","name":"Neapolitan major","degrees":[0,1,3,5,7,9,11],"sources":[{"name":"Wikipedia: Neapolitan scale","url":"https://en.wikipedia.org/wiki/Neapolitan_scale"}]},
+ {"id":"12-edo/persian","tuning":"12-edo","name":"Persian scale","degrees":[0,1,4,5,6,8,11],"sources":[{"name":"Wikipedia: Persian scale","url":"https://en.wikipedia.org/wiki/Persian_scale"}]},
+ {"id":"12-edo/enigmatic","tuning":"12-edo","name":"Enigmatic scale","degrees":[0,1,4,6,8,10,11],"aka":["scala enigmatica"],"sources":[{"name":"Wikipedia: Enigmatic scale","url":"https://en.wikipedia.org/wiki/Enigmatic_scale"}]},
+ {"id":"12-edo/augmented","tuning":"12-edo","name":"Augmented scale","degrees":[0,3,4,7,8,11],"aka":["symmetrical augmented scale"],"sources":[{"name":"Wikipedia: Augmented scale","url":"https://en.wikipedia.org/wiki/Augmented_scale"}]},
+ {"id":"12-edo/prometheus","tuning":"12-edo","name":"Prometheus scale","degrees":[0,2,4,6,9,10],"aka":["mystic chord scale"],"sources":[{"name":"Wikipedia: Prometheus scale","url":"https://en.wikipedia.org/wiki/Prometheus_scale"}]},
+ {"id":"12-edo/hirajoshi","tuning":"12-edo","name":"Hirajoshi","degrees":[0,2,3,7,8],"sources":[{"name":"Wikipedia: Hirajōshi scale","url":"https://en.wikipedia.org/wiki/Hirajōshi_scale"}],"status":"unverified"},
+ {"id":"12-edo/in-scale","tuning":"12-edo","name":"In scale","degrees":[0,1,5,7,8],"aka":["Japanese in scale","Sakura pentatonic"],"sources":[{"name":"Wikipedia: In scale","url":"https://en.wikipedia.org/wiki/In_scale"}],"status":"unverified"},
+ {"id":"12-edo/bebop-dominant","tuning":"12-edo","name":"Bebop dominant","degrees":[0,2,4,5,7,9,10,11],"aka":["bebop scale"],"sources":[{"name":"Wikipedia: Bebop scale","url":"https://en.wikipedia.org/wiki/Bebop_scale"}]}
 ]

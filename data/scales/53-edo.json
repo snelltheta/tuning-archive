@@ -10,5 +10,8 @@
  {"id":"53-edo/ajam","tuning":"53-edo","name":"Ajam","aka":["Maqam Ajam"],"degrees":[0,9,17,22,31,39,48],"approximates":"maqam-ajam"},
  {"id":"53-edo/kurd","tuning":"53-edo","name":"Kurd","aka":["Maqam Kurd"],"degrees":[0,5,14,22,31,36,45],"approximates":"maqam-kurd"},
  {"id":"53-edo/huzam","tuning":"53-edo","name":"Huzam","aka":["Maqam Huzam"],"degrees":[0,6,15,20,32,37,46],"approximates":"maqam-huzam"},
- {"id":"53-edo/jiharkah","tuning":"53-edo","name":"Jiharkah","aka":["Maqam Jiharkah"],"degrees":[0,9,17,22,31,40,47],"approximates":"maqam-jiharkah"}
+ {"id":"53-edo/jiharkah","tuning":"53-edo","name":"Jiharkah","aka":["Maqam Jiharkah"],"degrees":[0,9,17,22,31,40,47],"approximates":"maqam-jiharkah"},
+ {"id":"53-edo/turkish-rast","tuning":"53-edo","name":"Turkish Rast","aka":["Rast makamı"],"degrees":[0,9,17,22,31,40,48],"sources":[{"name":"Wikipedia: Turkish makam","url":"https://en.wikipedia.org/wiki/Turkish_makam"}],"status":"unverified"},
+ {"id":"53-edo/ussak","tuning":"53-edo","name":"Uşşak","aka":["Ussak","Uşşak makamı"],"degrees":[0,8,13,22,31,35,44],"sources":[{"name":"Wikipedia: Turkish makam","url":"https://en.wikipedia.org/wiki/Turkish_makam"}],"status":"unverified"},
+ {"id":"53-edo/huseyni","tuning":"53-edo","name":"Hüseyni","aka":["Huseyni","Hüseyni makamı"],"degrees":[0,8,13,22,31,39,44],"sources":[{"name":"Wikipedia: Turkish makam","url":"https://en.wikipedia.org/wiki/Turkish_makam"}],"status":"unverified"}
 ]

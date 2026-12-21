@@ -15,5 +15,12 @@
  {"tuning":"41-edo","steps":24,"name":"Pythagorean"},
  {"tuning":"41-edo","steps":13,"name":"Magic"},
  {"tuning":"53-edo","steps":31,"name":"Pythagorean"},
- {"tuning":"53-edo","steps":12,"name":"Orwell"}
+ {"tuning":"53-edo","steps":12,"name":"Orwell"},
+ {"tuning":"16-edo","steps":9,"name":"Mavila","sizes":[7,9]},
+ {"tuning":"15-edo","steps":2,"name":"Porcupine","sizes":[7,8]},
+ {"tuning":"26-edo","steps":15,"name":"Flattone","sizes":[7,12]},
+ {"tuning":"31-edo","steps":3,"name":"Miracle","sizes":[10,11]},
+ {"tuning":"72-edo","steps":7,"name":"Miracle","sizes":[10,11]},
+ {"tuning":"22-edo","steps":7,"name":"Magic","sizes":[7,10]},
+ {"tuning":"19-edo","steps":2,"name":"Negri","sizes":[9,10]}
 ]

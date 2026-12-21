@@ -1,6 +1,6 @@
 # Quality report
 
-Built 2026-12-21. 218 pages checked: 0 indexed, 218 marked noindex and left out of the sitemap.
+Built 2026-12-21. 245 pages checked: 0 indexed, 245 marked noindex and left out of the sitemap.
 
 ## Failures by gate
 
@@ -8,7 +8,7 @@ Built 2026-12-21. 218 pages checked: 0 indexed, 218 marked noindex and left out 
 | --- | ---: |
 | 1 plays | 0 |
 | 2 observes | 0 |
-| 3 written | 218 |
+| 3 written | 245 |
 | 4 original | 0 |
 | 5 connects | 0 |
 | 6 labelled | 0 |
@@ -52,19 +52,33 @@ Gate 3 fails until a person reads the intro in `content/<id>.md` and sets `revie
 | /edo/10/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/11/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/12/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
+| /edo/12/augmented/ | scale | 3 written: intro not reviewed (set reviewed: true) |
+| /edo/12/bebop-dominant/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/12/blues/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/12/double-harmonic/ | scale | 3 written: intro not reviewed (set reviewed: true) |
+| /edo/12/enigmatic/ | scale | 3 written: intro not reviewed (set reviewed: true) |
+| /edo/12/harmonic-major/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/12/harmonic-minor/ | scale | 3 written: intro not reviewed (set reviewed: true) |
+| /edo/12/hirajoshi/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/12/hungarian-minor/ | scale | 3 written: intro not reviewed (set reviewed: true) |
+| /edo/12/in-scale/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/12/major/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/12/melodic-minor/ | scale | 3 written: intro not reviewed (set reviewed: true) |
+| /edo/12/neapolitan-major/ | scale | 3 written: intro not reviewed (set reviewed: true) |
+| /edo/12/neapolitan-minor/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/12/octatonic/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/12/pentatonic/ | scale | 3 written: intro not reviewed (set reviewed: true) |
+| /edo/12/persian/ | scale | 3 written: intro not reviewed (set reviewed: true) |
+| /edo/12/prometheus/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/12/whole-tone/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/13/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/14/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/15/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
+| /edo/15/porcupine-7/ | scale | 3 written: intro not reviewed (set reviewed: true) |
+| /edo/15/porcupine-8/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/16/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
+| /edo/16/mavila-7/ | scale | 3 written: intro not reviewed (set reviewed: true) |
+| /edo/16/mavila-9/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/17/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/17/major/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/17/mohajira-10/ | scale | 3 written: intro not reviewed (set reviewed: true) |
@@ -80,10 +94,14 @@ Gate 3 fails until a person reads the intro in `content/<id>.md` and sets `revie
 | /edo/19/magic-7/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/19/major/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/19/meantone-12/ | scale | 3 written: intro not reviewed (set reviewed: true) |
+| /edo/19/negri-10/ | scale | 3 written: intro not reviewed (set reviewed: true) |
+| /edo/19/negri-9/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/19/pentatonic/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/20/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/21/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/22/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
+| /edo/22/magic-10/ | scale | 3 written: intro not reviewed (set reviewed: true) |
+| /edo/22/magic-7/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/22/major/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/22/orwell-5/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/22/orwell-9/ | scale | 3 written: intro not reviewed (set reviewed: true) |
@@ -109,6 +127,8 @@ Gate 3 fails until a person reads the intro in `content/<id>.md` and sets `revie
 | /edo/24/sikah/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/25/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/26/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
+| /edo/26/flattone-12/ | scale | 3 written: intro not reviewed (set reviewed: true) |
+| /edo/26/flattone-7/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/27/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/28/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/29/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
@@ -118,6 +138,8 @@ Gate 3 fails until a person reads the intro in `content/<id>.md` and sets `revie
 | /edo/31/major/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/31/meantone-12/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/31/meantone-19/ | scale | 3 written: intro not reviewed (set reviewed: true) |
+| /edo/31/miracle-10/ | scale | 3 written: intro not reviewed (set reviewed: true) |
+| /edo/31/miracle-11/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/31/mohajira-10/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/31/mosh/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/31/orwell-13/ | scale | 3 written: intro not reviewed (set reviewed: true) |
@@ -156,6 +178,7 @@ Gate 3 fails until a person reads the intro in `content/<id>.md` and sets `revie
 | /edo/53/ajam/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/53/bayati/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/53/hijaz/ | scale | 3 written: intro not reviewed (set reviewed: true) |
+| /edo/53/huseyni/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/53/huzam/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/53/jiharkah/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/53/kurd/ | scale | 3 written: intro not reviewed (set reviewed: true) |
@@ -168,6 +191,8 @@ Gate 3 fails until a person reads the intro in `content/<id>.md` and sets `revie
 | /edo/53/rast/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/53/saba/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/53/sikah/ | scale | 3 written: intro not reviewed (set reviewed: true) |
+| /edo/53/turkish-rast/ | scale | 3 written: intro not reviewed (set reviewed: true) |
+| /edo/53/ussak/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/54/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/55/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/56/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
@@ -189,6 +214,8 @@ Gate 3 fails until a person reads the intro in `content/<id>.md` and sets `revie
 | /edo/70/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/71/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/72/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
+| /edo/72/miracle-10/ | scale | 3 written: intro not reviewed (set reviewed: true) |
+| /edo/72/miracle-11/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/8/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/9/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /historical/ | hub | 3 written: intro not reviewed (set reviewed: true) |
