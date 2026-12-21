@@ -151,3 +151,17 @@ test.describe('touch screens', () => {
     expect(await page.evaluate(() => (window as any).__notes.filter((n: any) => n.on).length)).toBe(1);
   });
 });
+
+test('pitch circle: a played key lights its dot, the view switches, and tapping a dot plays it', async ({ page }) => {
+  await page.goto('/edo/31/major/');
+  await pointer(page, 'pointerdown', 1, 10);
+  await expect(page.locator('pitch-circle [data-pane="pitch"] .pc-note[data-step="10"]')).toHaveClass(/sounding/);
+  await pointer(page, 'pointerup', 1, 10);
+  await expect(page.locator('pitch-circle [data-pane="pitch"] .pc-note.sounding')).toHaveCount(0);
+  await page.locator('pitch-circle [data-view="chain"]').click();
+  await expect(page.locator('pitch-circle [data-pane="chain"]')).toBeVisible();
+  await expect(page.locator('pitch-circle [data-pane="pitch"]')).toBeHidden();
+  const freq = Number(await page.locator('pitch-circle [data-pane="chain"] .pc-note[data-step="18"]').getAttribute('data-freq'));
+  await page.locator('pitch-circle [data-pane="chain"] .pc-note[data-step="18"] circle').click();
+  await expect.poll(() => page.evaluate(() => (window as any).__notes.filter((n: any) => n.on).map((n: any) => n.freq).at(-1))).toBeCloseTo(freq, 1);
+});

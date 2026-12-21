@@ -6,6 +6,7 @@ import LinkList from '../../../../components/LinkList.astro';
 import References from '../../../../components/References.astro';
 import Downloads from '../../../../components/Downloads.astro';
 import CompareButton from '../../../../components/CompareButton.astro';
+import PitchCircle from '../../../../components/PitchCircle.astro';
 import { scales, scale, tuning, chord, content } from '../../../../lib/data';
 import { scaleTitle, scaleCrumbs, scaleSentence, describe, fileName } from '../../../../lib/pages';
 import { fmtCents, fmtErr, round2 } from '../../../../lib/format';
@@ -47,6 +48,8 @@ const nameOf = (step: number) => t.steps[((step % t.size) + t.size) % t.size].na
 
   <About id={s.id} heading="About this scale" observations={s.observations} />
   {nameNote && <section class="prose" aria-labelledby="name-h"><h2 id="name-h">{nameTitle}</h2><Fragment set:html={nameNote.html} /></section>}
+
+  <PitchCircle tuning={t} lit={s.degrees} generator={s.generator?.steps} name={`${s.name} in ${t.name}`} />
 
   <h2>Step pattern</h2>
   <p>In steps of {t.name}: <strong>{s.pattern.join(' ')}</strong>{s.signature && <> ({s.signature})</>}. In cents: {s.pattern.map((x) => fmtCents((x * 1200) / t.size)).join(', ')}.</p>

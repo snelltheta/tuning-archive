@@ -1,0 +1,48 @@
+---
+// Pitch circle section: the tuning's steps around a circle, the scale lit and joined, with a
+// second view ordered by fifths (or the scale's generator). See src/lib/circle-svg.ts.
+import { circleSvg, chainGenerator } from '../lib/circle-svg';
+import type { DTuning } from '../lib/types';
+interface Props {
+  tuning: DTuning;
+  /** Scale degrees to light; the whole tuning when omitted. */
+  lit?: number[];
+  /** A MOS scale's generator, used for the second view instead of the fifth. */
+  generator?: number;
+  name: string;
+}
+const { tuning: t, lit, generator, name } = Astro.props;
+const gen = chainGenerator(t, generator);
+const byGenerator = gen !== null && generator !== undefined && gen === generator && !(t.kind === 'edo' && gen === t.fifth.step);
+const fifthLabels = gen !== null && t.size === 12 && t.kind !== 'edo';
+const chainName = byGenerator ? `By generator (${gen} steps)` : 'By fifths';
+const count = lit ? lit.length : t.size;
+const pitch = circleSvg(t, { lit, view: 'pitch', label: `${name}: ${count} notes placed around a circle by pitch, root at the top` });
+const chain = gen !== null ? circleSvg(t, { lit, view: 'chain', generator: gen, fifthLabels, label: `${name} ordered ${byGenerator ? 'by its generator' : 'by fifths'} around a circle` }) : '';
+---
+<section class="pc" aria-labelledby="pc-h">
+  <h2 id="pc-h">Pitch circle</h2>
+  <p>
+    {lit ? `The ${count} notes of ${name} among the ${t.size} steps of ${t.name}` : `The ${t.size} notes of ${t.name}`}, placed around a circle that closes at the octave, with the root at the top.
+    {t.periodCents === 1200 && ' Grey ticks outside mark the 12 piano notes.'}
+    {gen !== null && (byGenerator
+      ? ` The second view orders the notes by the scale's generator, so the scale shows as one unbroken arc.`
+      : fifthLabels
+        ? ` The second view follows the circle of fifths and labels each tempered fifth's distance from pure, in cents (unlabelled fifths are pure); a large one in red is the wolf.`
+        : ` The second view orders the notes by stacked fifths, the way meantone and Pythagorean scales are built.`)}
+    {' '}Notes light up as they play; tap a dot to hear it.
+  </p>
+  <pitch-circle data-root={t.rootHz} data-period={t.periodCents} data-cents={JSON.stringify(t.cents)}>
+    {chain && (
+      <div class="pc-views" role="group" aria-label="Circle view">
+        <button type="button" class="btn btn-small" data-view="pitch" aria-pressed="true" disabled>By pitch</button>
+        <button type="button" class="btn btn-small" data-view="chain" aria-pressed="false" disabled>{chainName}</button>
+      </div>
+    )}
+    <div class="pc-pane" data-pane="pitch" set:html={pitch} />
+    {chain && <div class="pc-pane" data-pane="chain" hidden set:html={chain} />}
+  </pitch-circle>
+</section>
+<script>
+  import './client/circle';
+</script>

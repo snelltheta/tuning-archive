@@ -6,6 +6,7 @@ import LinkList from './LinkList.astro';
 import References from './References.astro';
 import Downloads from './Downloads.astro';
 import CompareButton from './CompareButton.astro';
+import PitchCircle from './PitchCircle.astro';
 import type { DTuning } from '../lib/types';
 import { tuning, scale, chord, tunings, scales as allScales } from '../lib/data';
 import { tuningTitle, tuningCrumbs, describe, fileName } from '../lib/pages';
@@ -55,6 +56,7 @@ const famLabel: Record<string, string> = { edo: 'EDO', 'just-intonation': 'just 
   <PageTop name={t.name} sentence={t.summary} aka={t.aka} notes={notes} mode="scale" kbTuning={t} appTuning={t.id} />
 
   <About id={t.id} heading="About this tuning" observations={t.observations} />
+  <PitchCircle tuning={t} name={t.name} />
 
   {t.unverified && (
     <p class="note">

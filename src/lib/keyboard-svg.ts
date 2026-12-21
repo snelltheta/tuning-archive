@@ -60,11 +60,25 @@ export function keyboardSvg(t: KeyboardTuning, opts: { lit?: number[]; ring?: nu
         : isLit
           ? `hsl(${hue(k.step)} 45% 32%)`
           : '#2b2b2b';
+    // Pressed colour, set explicitly: a CSS filter on an SVG shape is drawn over its
+    // bounding box on some phones, which shows as a rectangle around the hexagon.
+    const downFill =
+      geo.shape === 'piano'
+        ? k.black
+          ? isLit
+            ? `hsl(${hue(k.step)} 60% 45%)`
+            : '#5a5a5a'
+          : isLit
+            ? `hsl(${hue(k.step)} 70% 72%)`
+            : '#ffffff'
+        : isLit
+          ? `hsl(${hue(k.step)} 62% 54%)`
+          : '#575757';
     const textFill = geo.shape === 'piano' && !k.black ? '#111' : isLit ? '#fff' : '#a3a3a3';
     const cls = ['key', isLit ? 'lit' : '', ringSet.has(k.step) ? 'ring' : '', mod(k.step, N) === 0 ? 'root' : ''].filter(Boolean).join(' ');
     const rowAttrs = row >= 0 ? ` data-kbrow="${row}" data-kbcol="${k.col}"` : '';
     parts.push(`<g class="${cls}" data-step="${k.step}" data-freq="${freqOf(t, k.step).toFixed(3)}"${rowAttrs}>`);
-    parts.push(`<polygon points="${k.points}" fill="${fill}"/>`);
+    parts.push(`<polygon points="${k.points}" style="--f:${fill};--fd:${downFill}"/>`);
     if (!(geo.shape === 'piano' && k.black && !isLit)) {
       const y = geo.shape === 'piano' ? (k.black ? k.y + 22 : k.y + 42) : k.y + fontSize / 3;
       parts.push(`<text x="${k.x}" y="${Math.round(y * 10) / 10}" font-size="${fontSize}" fill="${textFill}" text-anchor="middle">${esc(nameOf(k.step))}</text>`);
