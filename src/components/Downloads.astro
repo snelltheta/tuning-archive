@@ -13,7 +13,7 @@ const { file, name } = Astro.props;
     <li><a href={`/files/${file}.scl`} download data-download="scl">Scala file (.scl)</a></li>
     <li><a href={`/files/${file}.tun`} download data-download="tun">AnaMark tuning file (.tun)</a></li>
   </ul>
-  <p>Load the .scl file in Scale Workshop, Scala or any synth that reads Scala files. The .tun file maps {name} to MIDI notes, with note 60 on the root.</p>
+  <p>Load the .scl file in Scala, in the web app Scale Workshop, or in any synth that reads Scala files. The .tun file maps {name} to MIDI notes, with note 60 on the root.</p>
   <Midi />
 </section>
 <script>

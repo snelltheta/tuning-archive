@@ -2,7 +2,7 @@
 reviewed: false
 ---
 
-Tuning Archive is built so that its numbers can be trusted. Every interval size, error and match on this site is computed by a program from the tuning's definition. Nothing is copied from tables elsewhere, and every computed figure can be checked against the downloadable scale files.
+Tuning Archive is built so that its numbers can be trusted. Every interval size, error and match on this site is computed by a program from the tuning's definition. Nothing is copied from tables elsewhere, and every computed figure can be checked against the downloadable Scala (.scl) files.
 
 Names, dates and historical facts come from the sources listed below. Facts that come from only one source, or that are disputed, are marked as unverified on the page. World tunings show one documented example and say so, since real practice varies.
 
