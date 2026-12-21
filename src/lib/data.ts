@@ -18,6 +18,7 @@ export interface ContentEntry {
   reviewed: boolean;
   draft: boolean;
   file: string;
+  data?: Record<string, unknown>;
 }
 export const content = contentJson as unknown as Record<string, ContentEntry>;
 

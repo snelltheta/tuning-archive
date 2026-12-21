@@ -117,7 +117,7 @@ The build itself fails if a page is more than 4 clicks from home, if two pages s
 2. Write `content/my-tuning.md` (80+ words, `reviewed: false` until a person has read it).
 3. Run `npm run build`. The schema check catches typos. The page, its keyboard, observations, chord matches, similar tunings, `.scl` and `.tun` files and share image are all generated.
 
-Scales work the same way, in `data/scales/<n>-edo.json`. Generated MOS scales come from `data/scales/mos.json`. Chords are in `data/chords.json`.
+Scales work the same way, in `data/scales/<n>-edo.json`. A MOS family can also have a note on its name, in `content/names/<family>.md` (see `names/mothra.md`); it shows on every page of that family. Generated MOS scales come from `data/scales/mos.json`. Chords are in `data/chords.json`.
 
 ## Deploying
 

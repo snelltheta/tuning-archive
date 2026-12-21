@@ -6,7 +6,7 @@ import LinkList from '../../../../components/LinkList.astro';
 import References from '../../../../components/References.astro';
 import Downloads from '../../../../components/Downloads.astro';
 import CompareButton from '../../../../components/CompareButton.astro';
-import { scales, scale, tuning, chord } from '../../../../lib/data';
+import { scales, scale, tuning, chord, content } from '../../../../lib/data';
 import { scaleTitle, scaleCrumbs, scaleSentence, describe, fileName } from '../../../../lib/pages';
 import { fmtCents, fmtErr, round2 } from '../../../../lib/format';
 import notation from '../../../../../data/derived/notation.json';
@@ -36,12 +36,17 @@ const chordItems = s.chords.map((m) => {
   const freqs = m.steps.map((x) => round2(t.rootHz * 2 ** ((r + x) * (t.periodCents / t.size) / 1200)));
   return { c, m, freqs, twelve: c.semitones.map((x) => round2(freqs[0] * 2 ** (x / 12))) };
 });
+// A MOS family can have a note on its name: content/names/<family>.md (e.g. Mothra).
+const family = s.name.match(/^(.+)\[\d+\]$/)?.[1];
+const nameNote = family ? content[`names/${family.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`] : undefined;
+const nameTitle = (nameNote as { data?: { title?: string } } | undefined)?.data?.title ?? `Why it's called ${family}`;
 const nameOf = (step: number) => t.steps[((step % t.size) + t.size) % t.size].name ?? String(step);
 ---
 <Base title={scaleTitle(s)} description={describe(sentence)} path={s.url} crumbs={scaleCrumbs(s)} pageId={s.id} family="edo" pageType="scale" contentId={s.id}>
   <PageTop name={`${s.name} in ${t.name}`} sentence={sentence} aka={s.aka} notes={notes} mode="scale" kbTuning={t} lit={s.degrees} appTuning={t.id} />
 
   <About id={s.id} heading="About this scale" observations={s.observations} />
+  {nameNote && <section class="prose" aria-labelledby="name-h"><h2 id="name-h">{nameTitle}</h2><Fragment set:html={nameNote.html} /></section>}
 
   <h2>Step pattern</h2>
   <p>In steps of {t.name}: <strong>{s.pattern.join(' ')}</strong>{s.signature && <> ({s.signature})</>}. In cents: {s.pattern.map((x) => fmtCents((x * 1200) / t.size)).join(', ')}.</p>
