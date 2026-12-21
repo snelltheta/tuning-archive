@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 The major scale in 31 EDO uses the degrees 0 5 10 13 18 23 28. Its whole steps are 5 steps and its half steps 3, close to the meantone major used on Renaissance keyboards.

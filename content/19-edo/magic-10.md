@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Magic[10] continues the chain of 6-step major thirds to 10 notes. Its steps are 4 and 1, still very uneven.

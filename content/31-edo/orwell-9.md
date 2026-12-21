@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Orwell[9] is a nine-note scale built by stacking a 7-step interval, about 271 cents. That interval sits close to the 7/6 subminor third, linked to the 7th harmonic.

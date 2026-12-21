@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 The double harmonic scale in 31 EDO has two wide gaps, between the second and third notes and between the sixth and seventh. In this tuning each gap is seven steps, about 271 cents, close to the septimal 7:6.

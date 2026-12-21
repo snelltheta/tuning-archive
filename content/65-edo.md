@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Sixty-five equal steps of about 18.5 cents give a fifth less than half a cent flat and a major third about 1.4 cents sharp. That makes its 5-limit harmony almost pure.

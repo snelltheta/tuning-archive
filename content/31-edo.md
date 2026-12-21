@@ -1,5 +1,4 @@
 ---
-reviewed: false
 cite:
   wp:
     name: 'Wikipedia: 31 equal temperament'

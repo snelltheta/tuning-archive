@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Hungarian minor in 31 EDO is the harmonic minor scale with a raised fourth. Its notes are at 0, 194, 310, 581, 697, 813 and 1084 cents.

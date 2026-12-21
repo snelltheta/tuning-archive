@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Mohajira[10] in 17 EDO continues the neutral-third chain to 10 notes. Its steps are 2 and 1, about 141 and 71 cents.

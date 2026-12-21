@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Kleismic[7] stacks a 5-step minor third in 19 EDO, about 316 cents, almost a pure 6/5. Six of these thirds land almost exactly on a 3/1 twelfth, the basis of the kleismic family.

@@ -1,5 +1,4 @@
 ---
-reviewed: false
 cite:
   zarlino:
     name: 'Wikipedia: Gioseffo Zarlino'

@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 The supermajor triad has a major third wider than usual, the ratio 9/7, with a perfect fifth on top. Its ratios are 14:18:21.

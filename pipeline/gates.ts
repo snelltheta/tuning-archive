@@ -5,7 +5,7 @@
 //                clicks it on every gated page and checks a note sounds
 //   2 observes   at least 5 computed observations that its neighbours (pages of the same type
 //                and family that it links to) don't repeat word for word
-//   3 written    a written intro of at least 80 words in content/<id>.md, with `reviewed: true`,
+//   3 written    a written intro of at least 80 words in content/<id>.md, approved on the review page (data/review.json),
 //                and at least 150 visible words on the page
 //   4 original   the intro is not over 80% similar to another page's intro of the same type
 //   5 connects   a way up, plus at least 3 sideways links (and down links where they exist)
@@ -139,7 +139,7 @@ export function evaluate(
     // 3 written intro
     if (!intro) fail(3, `no intro (content/${f.contentId}.md)`);
     else if (intro.words < MIN_INTRO_WORDS) fail(3, `intro has ${intro.words} words (needs ${MIN_INTRO_WORDS})`);
-    else if (!intro.reviewed) fail(3, 'intro not reviewed (set reviewed: true)');
+    else if (!intro.reviewed) fail(3, 'intro not approved yet (review page, /review/)');
     if (f.words < MIN_PAGE_WORDS) fail(3, `page shows ${f.words} words (needs ${MIN_PAGE_WORDS})`);
 
     // 4 near copy
@@ -189,7 +189,7 @@ export function qualityReport(results: GateResult[], date = new Date().toISOStri
     '| --- | ---: |',
     ...[1, 2, 3, 4, 5, 6].map((g) => `| ${g} ${GATE_NAMES[g]} | ${byGate.get(g) ?? 0} |`),
     '',
-    'Gate 3 fails until a person reads the intro in `content/<id>.md` and sets `reviewed: true` in its front matter.',
+    'Gate 3 fails until a person reads the intro and approves it on the review page (/review/), which records it in data/review.json. Editing an approved intro sends that page back for review.',
     '',
     '## Pages marked noindex',
     '',

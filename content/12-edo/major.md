@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 The major scale is the most familiar scale in Western music: do, re, mi, fa, sol, la, ti. In 12 EDO it uses five whole steps and two half steps, in the pattern 2 2 1 2 2 2 1.

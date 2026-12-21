@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Orwell[5] in 22 EDO stacks a 5-step interval, about 273 cents, close to the 7/6 subminor third. Its pattern is four 5-step thirds and one 2-step gap.

@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 This diminished triad uses the ratios 5:6:7. Its third is a pure 6/5 and its top note a 7/5 tritone.

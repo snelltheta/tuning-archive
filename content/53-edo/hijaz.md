@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Maqam Hijaz in 53 EDO opens with 5 steps, a 12-step gap, then 5 steps. That wide gap is about 272 cents, narrower than 24 EDO's 300.

@@ -1,5 +1,4 @@
 ---
-reviewed: false
 cite:
   bio:
     name: 'Wikipedia: Harry Partch'

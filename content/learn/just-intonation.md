@@ -1,5 +1,4 @@
 ---
-reviewed: false
 summary: "Just intonation tunes notes to simple whole-number ratios, so chords sound perfectly still."
 ---
 

@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Maqam Huzam in 53 EDO starts on a neutral note and climbs 6 9 5 12 5 9 7 steps. It has a Hijaz-like wide gap of 12 steps in the middle.

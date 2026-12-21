@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Harmonic minor in 31 EDO keeps the familiar shape, minor third, minor sixth and a raised seventh, but each interval lands on 31 EDO's meantone grid. The minor third is 310 cents and the leading note 1084 cents, a narrow step below the octave that pulls hard upwards.

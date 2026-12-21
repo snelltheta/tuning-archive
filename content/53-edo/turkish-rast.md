@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Turkish Rast is the Rast makam as written in the Arel-Ezgi-Uzdilek system, the standard theory of Turkish classical music. That system measures intervals in Holdrian commas, one fifty-third of an octave or about 22.6 cents, so it maps exactly onto 53 EDO.

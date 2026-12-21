@@ -19,6 +19,8 @@ export interface ContentEntry {
   draft: boolean;
   file: string;
   data?: Record<string, unknown>;
+  /** From data/review.json via pipeline/review.ts. */
+  review: { state: 'approved' | 'flagged' | 'changed' | 'unreviewed'; hash: string; at?: string; edited?: boolean };
   cites?: { key: string; n: number; name: string; url: string; for?: string }[];
 }
 export const content = contentJson as unknown as Record<string, ContentEntry>;

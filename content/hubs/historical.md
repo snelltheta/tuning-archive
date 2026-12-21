@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Before 12 equal steps became standard, keyboard players used many other tunings. This family holds thirteen of them, from medieval Pythagorean tuning and Ramos's monochord of 1482 to Thomas Young's temperament of 1799.

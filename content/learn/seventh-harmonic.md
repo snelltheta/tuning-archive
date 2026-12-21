@@ -1,5 +1,4 @@
 ---
-reviewed: false
 summary: "The 7th harmonic gives a low, smooth minor seventh that pianos can't play; some tunings capture it."
 ---
 

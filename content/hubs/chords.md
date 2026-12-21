@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 These 34 chords range from the familiar major triad to chords built from the 7th and 11th harmonics. Each one is defined by pure ratios, then matched against every tuning on this site.

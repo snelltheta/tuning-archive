@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 The Neapolitan minor scale is harmonic minor with a flattened second: C D♭ E♭ F G A♭ B. The name comes from the Neapolitan chord, the major chord built on that flat second, which was a favourite of Italian opera composers of the 1700s.

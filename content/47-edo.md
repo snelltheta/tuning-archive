@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Forty-seven equal steps of about 26 cents give a very flat fifth, nearly 13 cents narrow. Its major third, though, is only 3 cents flat, and its 7th harmonic within 2 cents.

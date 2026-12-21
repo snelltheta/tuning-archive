@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Maqam Kurd in 53 EDO opens with a 5-step half step, then 9 and 8. Its full pattern is 5 9 8 9 5 9 8 steps.

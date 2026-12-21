@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Superpyth[12] stacks eleven 17 EDO fifths, each 4 cents sharp. The result has 12 notes with steps of 2 and 1, an uneven chromatic scale.

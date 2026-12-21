@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Search every page on Tuning Archive: tunings, scales, chords and explanations. Type a number like 31 to find an EDO, a name like Werckmeister or Hijaz, or an idea like neutral third.

@@ -15,7 +15,7 @@ const ROOT = new URL('..', import.meta.url).pathname;
 const DIST = join(ROOT, 'dist');
 const read = (p: string) => JSON.parse(readFileSync(join(ROOT, p), 'utf8'));
 
-const pages = listPages(DIST);
+const pages = listPages(DIST); // leaves out the private review page (see PRIVATE_DIRS)
 if (!pages.length) throw new Error('postbuild: dist/ is empty; run astro build first');
 
 // Click depth

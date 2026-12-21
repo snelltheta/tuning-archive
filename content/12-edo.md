@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Twelve equal half steps of 100 cents each are the tuning on nearly every piano, guitar and keyboard today. It is the reference the rest of this site is measured against.

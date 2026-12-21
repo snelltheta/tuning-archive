@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Pick any two tunings to compare them side by side. Each side shows its keyboard, its step table and how close it comes to the main pure intervals.

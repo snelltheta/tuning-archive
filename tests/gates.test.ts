@@ -51,11 +51,11 @@ describe('quality gates', () => {
     expect(gatesOf(evaluate([page('/edo/a/', { id: 'a', obs: shared }), b], good, none)[0])).toEqual([]);
   });
 
-  it('gate 3: needs an intro of 80 words with reviewed: true', () => {
+  it('gate 3: needs an intro of 80 words that has been approved', () => {
     const f = [page('/edo/a/', { id: 'a' })];
     expect(evaluate(f, {}, none)[0].failed[0].why).toMatch(/no intro/);
     expect(evaluate(f, { a: intro(WORDS(60, 'a')) }, none)[0].failed[0].why).toMatch(/60 words/);
-    expect(evaluate(f, { a: intro(WORDS(120, 'a'), false) }, none)[0].failed[0].why).toMatch(/not reviewed/);
+    expect(evaluate(f, { a: intro(WORDS(120, 'a'), false) }, none)[0].failed[0].why).toMatch(/not approved/);
     expect(evaluate(f, { a: intro(WORDS(120, 'a'), true) }, none)[0].indexed).toBe(true);
   });
 

@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Meantone[12] is a 12-note scale made by stacking eleven 31 EDO fifths. It works like a Renaissance keyboard tuned to meantone, with one key for each black and white note.

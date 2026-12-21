@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Twenty-two equal steps of about 55 cents give a tuning loved by fans of the 7th and 11th harmonics. Its fifth is 7 cents sharp and its major third about 4 cents flat.

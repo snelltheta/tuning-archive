@@ -1,5 +1,4 @@
 ---
-reviewed: false
 cite:
   wp:
     name: 'Wikipedia: 53 equal temperament'

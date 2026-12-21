@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Mohajira[10] in 24 EDO extends the 7-step neutral-third chain to 10 notes. Its steps are 3 and 1 quarter tones.

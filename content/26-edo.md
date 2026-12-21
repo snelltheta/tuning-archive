@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Twenty-six equal steps of about 46 cents give a very flat fifth, 10 cents narrow, which places 26 EDO at the far end of the meantone family. Its major third is 17 cents flat, close to a neutral-leaning sound.

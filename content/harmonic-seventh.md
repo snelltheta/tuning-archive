@@ -1,5 +1,4 @@
 ---
-reviewed: false
 cite:
   wp:
     name: 'Wikipedia: Harmonic seventh chord'

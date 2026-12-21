@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Mavila[9] extends the same chain of flat 675-cent fifths in 16 EDO to nine notes. The pattern becomes seven large steps of 150 cents and two small steps of 75 cents (7L 2s).

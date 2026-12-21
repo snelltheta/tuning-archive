@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Magic[7] in 22 EDO stacks a generator of seven steps, about 382 cents, a slightly flat major third. Five of these thirds land close to a twelfth (an octave plus a fifth), which is the idea behind magic temperament.

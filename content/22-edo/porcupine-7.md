@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Porcupine[7] is the main seven-note porcupine scale in 22 EDO. Its pattern is six 3-step seconds and one 4-step second.

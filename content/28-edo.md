@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Twenty-eight equal steps of about 43 cents contain 7 EDO, 14 EDO and 4 EDO. Its major third is nearly pure, less than a cent flat, but its fifth is 16 cents flat.

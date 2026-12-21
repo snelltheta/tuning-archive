@@ -1,5 +1,4 @@
 ---
-reviewed: false
 cite:
   qt:
     name: 'Wikipedia: Quarter tone'

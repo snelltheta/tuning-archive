@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Forty-eight equal steps of 25 cents split each 12-note half step into four, giving eighth tones. It contains 24 EDO and 12 EDO, so quarter tones and all familiar music are inside it.

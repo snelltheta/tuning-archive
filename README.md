@@ -14,7 +14,7 @@ The site has 281 pages:
 
 It is a static site built with Astro and hosted on Cloudflare Pages.
 
-> **Before launch, read "The intros need a person" below.** Every written intro is an AI draft marked `reviewed: false`. Until a person reviews them, every page is `noindex` and the sitemap is empty. This is on purpose (quality gate 3).
+> **Before launch, read "The intros need a person" below.** Every written intro is an AI draft. Until a person approves each one on the review page (`/review/`), every page is `noindex` and the sitemap is empty. This is on purpose (quality gate 3).
 
 ## Build and run
 
@@ -65,21 +65,43 @@ Each page's intro lives in `content/`:
 | Concept | `content/learn/cents.md` |
 | Hub | `content/hubs/edo.md` |
 
-All 281 were drafted by the build agent and start with:
+All 281 were drafted by the build agent, and none is approved yet.
 
-```md
----
-reviewed: false
----
-```
+### Reviewing intros (the review page)
 
-To publish a page:
+Review on your phone at **tuningarchive.com/review/**. The page isn't linked from anywhere and is never indexed. It shows one page at a time:
+- the intro as the site shows it;
+- the fact-check notes, with anything that couldn't be verified at the top in orange;
+- the computed facts the intro should agree with;
+- the sources, numbered as on the page;
+- an **Open the page ↗** link to see it in place.
 
-1. Read its intro.
-2. Fix anything wrong, unclear or copied.
-3. Change the line to `reviewed: true`.
+Then:
+- **✓ Approve** records it and moves to the next page. A bar at the bottom offers **Undo** for a few seconds.
+- **⚑ Flag** opens a note: tap a quick label ("Wrong number", "Needs a source"…), add a few words and save. Flagged pages stay unpublished. Ask Claude to "fix the flagged intros" and it will read your notes from `data/review.json`.
+- **‹ ›** step back and forth without deciding.
+- **The chips at the top filter the list:** To review (the default), Flagged, Unverified, Changed and Approved. The bar shows progress: green approved, orange flagged, red changed.
+- **⋯** opens more options: filter by section, jump to any page by name, save now, download a backup of your decisions, or forget the key on this phone.
+- **On a computer:** A approves, F flags, and the arrow keys move.
 
-On the next build the page loses its `noindex` and joins the sitemap, as long as it passes the other gates. Dates, names and history in the drafts deserve the closest look. Numbers on the page are computed, so they don't need checking by hand.
+**Where it's saved.** Every decision is kept on your phone at once, then saved to GitHub in batches: every 20 decisions, 90 seconds after the last one, or as soon as you switch away from the page. Each save is a commit to `data/review.json` on the branch the site builds from, so it's part of the repository, and no push, rebuild or redeploy can lose it. If you lose signal, decisions wait on the phone and go when you're back. The status at the top says what's waiting.
+
+**When an approved intro changes.** Each approval stores a fingerprint of the intro and its sources. If the text changes later, say from a fix or a regeneration, that page alone goes back to unapproved. It shows under **Changed**, with a red note saying it changed after you approved it. Every other approval stands. The build never writes `data/review.json`, and a test checks that a rebuild keeps it as it was.
+
+**Setting it up (once).** This needs three things, all done by you. Never paste the tokens into a chat.
+1. **A GitHub token.** On GitHub, go to *Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token*.
+   - Repository access: *Only select repositories* → `snelltheta/tuning-archive`.
+   - Permissions: *Contents → Read and write*. Nothing else.
+   - Pick an expiry, up to a year, and note the date: when it expires, saving stops until you make a new one. Decisions wait on the phone meanwhile.
+2. **A review key.** Make up a passphrase of at least 24 characters, for example five random words. This is what stops anyone else approving pages.
+3. **Add both to Cloudflare.** In *Workers & Pages → tuning-archive → Settings → Variables and Secrets*, add two secrets: `GITHUB_TOKEN` (the token) and `REVIEW_KEY` (the passphrase). Choose type *Secret*, not *Text*.
+4. **Check the branch.** `wrangler.jsonc` sends review saves to `main` (`REVIEW_BRANCH`). If Cloudflare builds the site from a different branch, change that line to match.
+
+Then open `/review/` on your phone, type the key once, and start. Until it's set up, choose "Review without saving to GitHub": decisions are kept on the phone and saved once the secrets are in. You can also download them as a backup from the ⋯ menu.
+
+**Without the page.** You can edit `data/review.json` by hand, but the page is easier because it fills in each fingerprint for you. Front-matter `reviewed:` lines are no longer used, and the build stops with a message if it finds one.
+
+Each save starts a Cloudflare rebuild, which is how approved pages lose `noindex` and join the sitemap. Batching keeps a full review of all the pages to a few dozen builds.
 
 Writing rules from the spec: everyday words, explain each term, sentences under 25 words, at least 80 words, never copy from another site.
 
@@ -89,7 +111,7 @@ Every build rewrites `reports/quality.md`, which lists each noindexed page and t
 
 1. **plays**: there is something to play. Playwright clicks Play on every page.
 2. **observes**: at least 5 computed observations that no linked neighbour repeats.
-3. **written**: an intro of 80+ words with `reviewed: true`, and 150+ visible words on the page.
+3. **written**: an intro of 80+ words, approved on the review page, and 150+ visible words on the page.
 4. **original**: the intro isn't over 80% similar to another intro of the same type.
 5. **connects**: a way up and at least 3 sideways links.
 6. **labelled**: unverified facts are labelled.
@@ -114,7 +136,7 @@ The build itself fails if a page is more than 4 clicks from home, if two pages s
    ```
 
    Use `cents` instead of `ratios` for tunings measured in cents. Add `"status": "unverified"` when only one source backs it, and the page will say so.
-2. Write `content/my-tuning.md` (80+ words, `reviewed: false` until a person has read it).
+2. Write `content/my-tuning.md` (80+ words). It counts as unreviewed until it's approved on the review page.
 3. Run `npm run build`. The schema check catches typos. The page, its keyboard, observations, chord matches, similar tunings, `.scl` and `.tun` files and share image are all generated.
 
 Scales work the same way, in `data/scales/<n>-edo.json`. A MOS family can also have a note on its name, in `content/names/<family>.md` (see `names/mothra.md`); it shows on every page of that family. Generated MOS scales come from `data/scales/mos.json`. Chords are in `data/chords.json`.

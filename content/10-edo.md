@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Ten equal steps of 120 cents make 10 EDO, which contains 5 EDO as every second step. Each step is a little wider than a 12-note half step.

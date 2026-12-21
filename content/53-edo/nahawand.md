@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Maqam Nahawand in 53 EDO follows a minor shape with a raised seventh. Its pattern is 9 5 8 9 5 12 5 steps.

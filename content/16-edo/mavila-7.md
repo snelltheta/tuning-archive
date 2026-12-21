@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Mavila[7] is the seven-note scale made by stacking 16 EDO's fifth, nine steps or 675 cents. That fifth is so flat that the result turns the familiar major scale inside out. Instead of five large steps and two small ones, it has two large steps of 225 cents and five small ones of 150 cents (2L 5s).

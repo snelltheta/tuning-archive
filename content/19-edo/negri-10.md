@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Negri[10] takes 19 EDO's 126-cent chain one note further. Now nine steps are two EDO steps (126 cents) and one is a single step of 63 cents (9L 1s).

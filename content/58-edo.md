@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Fifty-eight equal steps of about 21 cents double 29 EDO, keeping its nearly pure fifth, 1.5 cents sharp. Its major third, though, moves from 14 cents flat to about 7 sharp.

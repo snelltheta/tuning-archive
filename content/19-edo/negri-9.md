@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Negri[9] in 19 EDO comes from a generator of two steps, about 126 cents, a wide semitone. Four of them make a fourth, so the chain quickly reaches useful harmony.

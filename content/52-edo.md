@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Fifty-two equal steps of about 23 cents double 26 EDO. It keeps 26 EDO's excellent 7th harmonic, within half a cent, and its 11th within 3 cents.

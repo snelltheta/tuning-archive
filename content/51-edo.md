@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Fifty-one equal steps of about 23.5 cents contain 17 EDO and 3 EDO. Its fifth is 4 cents sharp, the same as 17 EDO, and its major third 10 cents flat.

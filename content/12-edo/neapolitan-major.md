@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 The Neapolitan major scale keeps the flat second of the Neapolitan family but raises the sixth and seventh: C D♭ E♭ F G A B. Despite its name its third is minor. The "major" refers to the upper part, which runs in whole tones up to the leading note.

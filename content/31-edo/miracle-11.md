@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Miracle[11] adds one more 116-cent generator to the chain in 31 EDO. Now ten steps are three EDO steps (116 cents) and one is a single step of 39 cents (10L 1s).

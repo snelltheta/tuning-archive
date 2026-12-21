@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 This scale takes harmonics 8 to 15 of a single note, rounded to the nearest 31 EDO step. Its degrees are 0 5 10 14 18 22 25 28.

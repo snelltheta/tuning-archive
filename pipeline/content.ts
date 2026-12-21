@@ -1,5 +1,6 @@
 // Written intros: content/<id>.md with front matter. Steve edits these.
-//   reviewed: true   -> a person has read it (gate 3)
+// Whether a person has read and approved an intro (gate 3) is kept in data/review.json, not
+// here: see pipeline/review.ts.
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import matter from 'gray-matter';
@@ -7,6 +8,7 @@ import { marked } from 'marked';
 import { ROOT } from './load';
 import type { Derived } from '../src/lib/types';
 import { linkConcepts } from '../src/lib/concepts';
+import { introHash, loadReviewFile, pageReview, type PageReview } from './review';
 
 export interface ContentEntry {
   id: string;
@@ -19,6 +21,8 @@ export interface ContentEntry {
   data: Record<string, unknown>;
   /** Numbered citations, in the order they first appear in the text. */
   cites: Cite[];
+  /** Review state from data/review.json, checked against the intro's current fingerprint. */
+  review: PageReview;
 }
 
 export interface Cite {
@@ -74,12 +78,16 @@ export function countWords(md: string): number {
     .filter((w) => /[A-Za-z0-9]/.test(w)).length;
 }
 
-export function loadContent(_d?: Derived): Record<string, ContentEntry> {
-  const dir = join(ROOT, 'content');
+export function loadContent(_d?: Derived, root = ROOT): Record<string, ContentEntry> {
+  const dir = join(root, 'content');
   const out: Record<string, ContentEntry> = {};
+  const reviews = loadReviewFile(root).pages;
   for (const file of walk(dir)) {
     const id = relative(dir, file).replace(/\.md$/, '').split('\\').join('/');
     const { data, content: body } = matter(readFileSync(file, 'utf8'));
+    if ('reviewed' in data)
+      throw new Error(`content/${id}.md has "reviewed:" in its front matter. Review state now lives in data/review.json (use the review page, /review/); remove the line.`);
+    const review = pageReview(reviews[id], introHash(body, data.cite));
     const c = applyCites(id, body.trim(), data);
     const html = linkConcepts(marked.parse(c.marked, { async: false }) as string, id);
     out[id] = {
@@ -87,11 +95,12 @@ export function loadContent(_d?: Derived): Record<string, ContentEntry> {
       body: c.text,
       html,
       words: countWords(c.text),
-      reviewed: data.reviewed === true,
-      draft: data.reviewed !== true,
-      file: relative(ROOT, file),
+      reviewed: review.state === 'approved',
+      draft: review.state !== 'approved',
+      file: relative(root, file),
       data,
       cites: c.cites,
+      review,
     };
   }
   return out;

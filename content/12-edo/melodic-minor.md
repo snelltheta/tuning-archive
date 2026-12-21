@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 The melodic minor scale raises both the sixth and seventh notes of the natural minor. Classical theory often uses it only going up, and the natural minor coming down.

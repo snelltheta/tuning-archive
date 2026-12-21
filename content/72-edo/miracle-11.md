@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Miracle[11] in 72 EDO is the eleven-note step of the chain of 116.7-cent generators. Ten steps of 116.7 cents and one of 33.3 cents (10L 1s) fill the octave.

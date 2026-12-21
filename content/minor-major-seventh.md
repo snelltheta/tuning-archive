@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 The minor-major seventh chord puts a major seventh on top of a minor triad. In just ratios it is 1/1, 6/5, 3/2 and 15/8, or 40:48:60:75. The clash between the minor third and the raised seventh gives it a tense, suspended mood.

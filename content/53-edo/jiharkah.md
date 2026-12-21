@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Maqam Jiharkah in 53 EDO is a major-like scale whose seventh note is neutral. Its pattern is 9 8 5 9 9 7 6 steps.

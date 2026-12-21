@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 The orwell tetrad is a four-note chord with ratios 1/1, 7/6, 11/8 and 3/2. It is named after the orwell temperament, where it fits naturally into the orwell scales.

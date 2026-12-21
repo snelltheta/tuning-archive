@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Sixty equal steps of 20 cents contain 12, 15, 20, 30 and many more EDOs. Its fifth matches 12 EDO, 2 cents flat, and its major third is 6 cents flat.

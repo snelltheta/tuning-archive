@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 The harmonic minor scale in 19 EDO keeps the shape of the 12 EDO version: a natural minor with a raised seventh. Its pattern is 3 2 3 3 2 4 2.

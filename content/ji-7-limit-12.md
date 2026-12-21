@@ -1,5 +1,4 @@
 ---
-reviewed: false
 cite:
   scala:
     name: Scala scale archive, Huygens-Fokker Foundation

@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 The pentatonic scale in 22 EDO stacks four sharp fifths. Its steps are 4 4 5 4 5, so the gaps are nearly even.

@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Saba in 31 EDO approximates Maqam Saba, known for its lowered fourth that gives the maqam a mournful, unresolved quality. It begins with a neutral second of 155 cents and a minor third of 310 cents, then its fourth note sits at 387 cents, much lower than a perfect fourth.

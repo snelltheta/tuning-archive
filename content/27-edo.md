@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Twenty-seven equal steps of about 44 cents give a sharp fifth, 9 cents wide, and the same 400-cent major third as 12 EDO. It contains 9 EDO and 3 EDO.

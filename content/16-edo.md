@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Sixteen equal steps of 75 cents give a tuning with a narrow fifth, 27 cents flat. Stacking it produces an 'anti-diatonic' scale where big and small steps swap places compared with the usual major scale.

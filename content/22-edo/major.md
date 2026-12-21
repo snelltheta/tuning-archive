@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 The major scale in 22 EDO stacks its sharp fifths, 7 cents wide. That gives very wide whole steps of 4 and tiny half steps of 1 step, about 55 cents.

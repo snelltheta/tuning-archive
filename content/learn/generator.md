@@ -1,5 +1,4 @@
 ---
-reviewed: false
 summary: "A generator is the one interval you stack again and again to build a scale."
 ---
 

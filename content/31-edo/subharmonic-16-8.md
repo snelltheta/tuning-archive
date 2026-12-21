@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 The subharmonic scale from 16 down to 8 mirrors the harmonic series segment. Instead of the harmonics 8 to 16, it takes the undertones: the ratios 16/16, 16/15, 16/14 and so on up to 16/9, giving eight notes whose steps widen towards the top.

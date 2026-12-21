@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 The minor triad is a root, a minor third above it and a perfect fifth. In just tuning its ratios are 10:12:15, so the third is a pure 6/5.

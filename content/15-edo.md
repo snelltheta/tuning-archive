@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Fifteen equal steps of 80 cents give a tuning that contains 5 EDO and 3 EDO. Its major third is the same 400 cents as 12 EDO, but its fifth is 720 cents, 18 cents sharp.

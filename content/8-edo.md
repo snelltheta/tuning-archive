@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Eight equal steps of 150 cents give a strange and striking sound. Each step is exactly three quarter tones, halfway between a 12-note half step and whole step.

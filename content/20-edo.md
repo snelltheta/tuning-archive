@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Twenty equal steps of 60 cents contain 10 EDO, 5 EDO and 4 EDO. Its best fifth is 720 cents, 18 cents sharp, while its major third is a neutral 360 cents.

@@ -9,13 +9,16 @@ export interface BuiltPage {
   html: string;
 }
 
+/** Private tools in dist/ that aren't site pages: unlinked, noindex, outside every check. */
+export const PRIVATE_DIRS = ['review'];
+
 export function listPages(dist: string): BuiltPage[] {
   const out: BuiltPage[] = [];
   const walk = (dir: string) => {
     for (const f of readdirSync(dir)) {
       const p = join(dir, f);
       if (statSync(p).isDirectory()) {
-        if (f === 'pagefind' || f === '_astro' || f === 'files') continue;
+        if (f === 'pagefind' || f === '_astro' || f === 'files' || (dir === dist && PRIVATE_DIRS.includes(f))) continue;
         walk(p);
       } else if (f === 'index.html') {
         const rel = relative(dist, dir).split('\\').join('/');

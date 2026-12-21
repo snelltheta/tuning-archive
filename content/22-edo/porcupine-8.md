@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Porcupine[8] extends the porcupine chain to eight notes. Its pattern is seven 3-step seconds and one tiny 1-step second, about 55 cents.

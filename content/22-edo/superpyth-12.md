@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Superpyth[12] in 22 EDO stacks eleven sharp fifths. Its steps are 3 and 1, so it has very uneven half steps.

@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Mothra[16] carries the 31 EDO mothra chain to sixteen notes, the largest mothra scale on this site. The steps are now five of four EDO steps (155 cents) and eleven single steps of 39 cents (5L 11s).

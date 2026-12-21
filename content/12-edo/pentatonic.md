@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 The major pentatonic scale uses five notes with no half steps: C, D, E, G and A. It is found in folk music on every continent, from Scottish songs to Chinese and West African tunes.

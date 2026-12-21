@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Twenty-nine equal steps of about 41 cents give a fifth 1.5 cents sharp, purer than 12 EDO's. Its major third, though, is 14 cents flat, almost the mirror of 12 EDO's sharp third.

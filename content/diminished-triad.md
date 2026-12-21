@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 This diminished triad is built from two stacked 6/5 minor thirds: 1/1, 6/5 and 36/25, or 25:30:36. It is the simplest 5-limit reading of the diminished triad, with both thirds the same size.

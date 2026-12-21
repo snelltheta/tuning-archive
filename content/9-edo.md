@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Nine equal steps of about 133 cents fall between half steps and whole steps. Each step is a third of a 400-cent major third, so three steps land exactly on 12-note E.

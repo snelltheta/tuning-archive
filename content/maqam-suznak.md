@@ -1,5 +1,4 @@
 ---
-reviewed: false
 cite:
   mw:
     name: 'Maqam World: Maqam Suznak'

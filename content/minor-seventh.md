@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 The minor seventh chord adds a minor seventh to a minor triad. In just tuning its ratios are 10:12:15:18.

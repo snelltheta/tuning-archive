@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Music around the world uses tunings that the piano can't play. This family includes fifteen Arabic maqams, four Persian dastgahs, the Chinese five-tone scale tuned in pure fifths, the slendro and pelog tunings of Indonesian gamelan, a 7-step tuning linked with Thai music and the 22 shruti of Indian theory.

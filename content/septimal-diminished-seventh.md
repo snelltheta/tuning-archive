@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 This diminished seventh chord uses the ratios 1/1, 6/5, 7/5 and 5/3. It is a tuned version of the four-note chord that stacks minor thirds on a piano.

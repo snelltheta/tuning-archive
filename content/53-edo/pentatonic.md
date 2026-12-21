@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 The pentatonic scale in 53 EDO uses steps of 9 9 13 9 13. It stacks four fifths, each almost exactly pure, so it is essentially the Pythagorean pentatonic.

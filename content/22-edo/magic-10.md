@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Magic[10] fills in 22 EDO's magic chain to ten notes. The 382-cent generator now gives three steps of five EDO steps (273 cents) and seven single steps of 55 cents (3L 7s).

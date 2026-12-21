@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Porcupine[8] continues 15 EDO's chain of 160-cent steps to eight notes. Now there are seven steps of 160 cents and one of 80 cents (7L 1s).

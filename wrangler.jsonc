@@ -1,12 +1,21 @@
-// Cloudflare Workers config: serves the built static site in dist/.
+// Cloudflare Workers config: serves the built static site in dist/, plus /api/review
+// (worker/index.ts), which saves review decisions to data/review.json on GitHub.
 // Build command: npm run build. Deploy command: npx wrangler deploy.
+// Secrets REVIEW_KEY and GITHUB_TOKEN are set in Cloudflare, never here (see README).
 {
   "name": "tuning-archive",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
     // /edo/31 → /edo/31/ and dist/404.html for missing pages, as on Cloudflare Pages.
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "binding": "ASSETS"
+  },
+  "vars": {
+    "REVIEW_REPO": "snelltheta/tuning-archive",
+    // The branch Cloudflare builds the live site from: review commits go there.
+    "REVIEW_BRANCH": "main"
   }
 }

@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 The pentatonic scale in 31 EDO uses the degrees 0 5 10 18 23. Its steps are 5 5 8 5 8, so the large gaps are clearly wider than the small ones.

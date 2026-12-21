@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Mothra[5] stacks 31 EDO's six-step generator, about 232 cents, four times. That generator is within about a cent of 8/7, the septimal whole tone, and three of them make 31 EDO's fifth.

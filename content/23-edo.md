@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Twenty-three equal steps of about 52 cents have no good fifth: the nearest is 678 cents, 24 cents flat. That makes ordinary triads sound strained and unfamiliar.

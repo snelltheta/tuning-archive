@@ -1,5 +1,4 @@
 ---
-reviewed: false
 summary: A neutral third sits halfway between minor and major, at about 350 cents, and colours much Middle Eastern music.
 cite: {}
 ---

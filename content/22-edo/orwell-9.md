@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Orwell[9] in 22 EDO stacks the 5-step generator eight times. Its steps are 3 and 2, a nearly even nine-note scale.

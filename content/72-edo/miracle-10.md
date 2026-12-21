@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Miracle[10] in 72 EDO uses a generator of seven steps, 116.7 cents, the closest 72 EDO gets to the ideal miracle generator. Six of them make 700 cents, the same fifth as the piano.

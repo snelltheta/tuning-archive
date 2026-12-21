@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 This dominant seventh chord uses a 9/5 seventh: 1/1, 5/4, 3/2 and 9/5, or 20:25:30:36. The 9/5 seventh, 1018 cents, is the minor seventh found a pure fifth above a pure minor third in 5-limit just tuning.

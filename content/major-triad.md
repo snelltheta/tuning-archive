@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 The major triad is three notes: a root, a major third above it and a perfect fifth above it. In just tuning its notes follow the 4:5:6 ratios of the harmonic series, which makes it sound bright and settled.

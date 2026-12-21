@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Porcupine[5] stacks a 3-step interval in 22 EDO, about 164 cents. Its pattern is four equal 3-step seconds and one large 10-step gap.

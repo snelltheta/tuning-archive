@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 The added ninth chord is a major triad with a ninth added and no seventh: 1/1, 5/4, 3/2 and 9/4 in just ratios, or 4:5:6:9. The ninth is a whole tone above the octave, so it shimmers above the triad without adding the pull of a seventh.

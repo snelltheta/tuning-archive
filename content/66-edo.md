@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Sixty-six equal steps of about 18 cents triple 22 EDO. It keeps 22 EDO's sharp fifth, 7 cents wide, and its slightly flat major third.

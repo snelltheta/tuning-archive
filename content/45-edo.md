@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Forty-five equal steps of about 27 cents contain 15, 9, 5 and 3 EDO. Its fifth is about 9 cents flat, deep in meantone territory, and its major third 13 cents flat.

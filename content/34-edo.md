@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Thirty-four equal steps of about 35 cents double 17 EDO, keeping its strong fifth, 4 cents sharp, and adding a major third only 2 cents sharp. That makes both fifths and thirds better than 12 EDO.

@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Sixty-one equal steps of about 20 cents give a fifth 6 cents sharp and a major third 7 cents sharp. The 11th harmonic is within half a cent.

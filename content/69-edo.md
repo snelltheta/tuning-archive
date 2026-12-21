@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Sixty-nine equal steps of about 17 cents triple 23 EDO, but its best fifth is quite different: a meantone fifth 6 cents flat. Its major third is 4 cents flat.

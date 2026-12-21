@@ -1,6 +1,7 @@
 // Sitemaps: one per family plus a sitemap index, indexed pages only.
 // lastmod is the date a page's main content last changed. Hashes and dates live in
 // data/lastmod.json; commit it after a local build so dates stay stable between builds.
+import { PRIVATE_DIRS } from './dist';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, existsSync, unlinkSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -45,7 +46,7 @@ export function writeSitemaps(dist: string, indexedPaths: string[], root: string
   const all: string[] = [];
   const walk = (dir: string, rel: string) => {
     for (const f of readdirSync(dir, { withFileTypes: true })) {
-      if (f.isDirectory() && !['_astro', 'pagefind', 'files'].includes(f.name)) walk(join(dir, f.name), `${rel}${f.name}/`);
+      if (f.isDirectory() && !['_astro', 'pagefind', 'files', ...PRIVATE_DIRS].includes(f.name)) walk(join(dir, f.name), `${rel}${f.name}/`);
       else if (f.name === 'index.html') all.push(rel);
     }
   };

@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 This is a neutral scale in 31 EDO shaped like Arabic maqam Rast, with degrees 0 5 9 13 18 23 27. Its third and seventh notes are neutral, between major and minor.

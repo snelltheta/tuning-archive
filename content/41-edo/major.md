@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 The major scale in 41 EDO stacks its nearly pure fifths. Whole steps are 7 steps, about 205 cents, and half steps are 3 steps, about 88 cents.

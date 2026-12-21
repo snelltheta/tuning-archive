@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Just intonation tunes notes to simple whole-number ratios like 3/2 and 5/4. Chords built this way sound smooth and still, because the notes share their hidden harmonics.

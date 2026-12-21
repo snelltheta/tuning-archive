@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Pythagorean[12] in 53 EDO stacks eleven fifths that are within a tenth of a cent of pure. It is essentially the classic Pythagorean chromatic scale.

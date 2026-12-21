@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 The major seventh chord adds a major seventh to a major triad. In just tuning its ratios are 8:10:12:15.

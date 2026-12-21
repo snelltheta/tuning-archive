@@ -1,5 +1,4 @@
 ---
-reviewed: false
 summary: How the hexagon, piano and step keyboards on this site are laid out, and how to play them.
 cite: {}
 ---

@@ -1,5 +1,4 @@
 ---
-reviewed: false
 summary: "A MOS scale uses only two step sizes, spread as evenly as possible; the major scale is one."
 ---
 

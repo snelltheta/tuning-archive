@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Thirty-five equal steps of about 34 cents contain 7 EDO and 5 EDO. Its fifth is 16 cents flat, so this site gives it a plain step keyboard rather than a fifth-based layout.

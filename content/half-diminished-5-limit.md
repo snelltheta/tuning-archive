@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 This half-diminished seventh chord stacks two 6/5 minor thirds and a 5/4 major third: 1/1, 6/5, 36/25 and 9/5, or 25:30:36:45. It is a 5-limit reading of the chord that serves as ii in minor keys.

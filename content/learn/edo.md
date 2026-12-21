@@ -1,5 +1,4 @@
 ---
-reviewed: false
 summary: "An EDO splits the octave into equal steps; 12 EDO is the piano, and other numbers give new sounds."
 ---
 

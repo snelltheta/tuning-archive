@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Mothra[11] is the eleven-note mothra scale of 31 EDO. It has five steps of five EDO steps (194 cents) and six single steps of 39 cents (5L 6s), so pairs of close notes alternate with meantone whole tones.

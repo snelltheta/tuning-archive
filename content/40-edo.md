@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Forty equal steps of 30 cents give a flat fifth, 12 cents narrow, and a major third about 4 cents sharp. It contains 20, 10, 8, 5 and 4 EDO.

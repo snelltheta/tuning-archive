@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 The pentatonic scale in 41 EDO stacks four nearly pure fifths. Its steps are 7 7 10 7 10, almost exactly the Pythagorean pentatonic.

@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 The major ninth chord adds a ninth to a major seventh chord. In just tuning its ratios are 8:10:12:15:18.

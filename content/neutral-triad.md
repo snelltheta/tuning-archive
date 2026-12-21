@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 The neutral triad has a third exactly between minor and major, built on the ratio 11/9. With a perfect fifth on top, its ratios are 18:22:27.

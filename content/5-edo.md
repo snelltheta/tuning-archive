@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Five equal steps of 240 cents make one of the simplest tunings there is. Each step is wider than a whole tone, so every scale here is a pentatonic one. There are no half steps at all, and no clear major or minor.

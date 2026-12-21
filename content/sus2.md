@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 The suspended second chord replaces the third of a major triad with a whole step. Its ratios are 1/1, 9/8 and 3/2.

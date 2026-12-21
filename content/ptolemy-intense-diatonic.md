@@ -1,5 +1,4 @@
 ---
-reviewed: false
 cite:
   scale:
     name: 'Wikipedia: Ptolemy''s intense diatonic scale'

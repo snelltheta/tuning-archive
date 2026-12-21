@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Twenty-one equal steps of about 57 cents contain 7 EDO, so the even seven-note Thai-style scale sits inside it. The extra notes fill in a dense web around each step.

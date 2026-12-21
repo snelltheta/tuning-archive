@@ -1,5 +1,4 @@
 ---
-reviewed: false
 summary: A temperament nudges pure intervals slightly out of tune so that a fixed set of notes works in more keys.
 cite: {}
 ---

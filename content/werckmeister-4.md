@@ -1,5 +1,4 @@
 ---
-reviewed: false
 cite:
   wp:
     name: 'Wikipedia: Werckmeister temperament, section Werckmeister II (IV)'

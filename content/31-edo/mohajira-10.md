@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Mohajira[10] in 31 EDO extends the chain of 9-step neutral thirds to 10 notes. Its steps are 4 and 1, about 155 and 39 cents.

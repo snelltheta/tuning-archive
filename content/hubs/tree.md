@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Many scales sit inside bigger scales. The pentatonic sits inside the major scale, which sits inside the 12-note chromatic scale. This page shows those relationships for every featured EDO as a tree.

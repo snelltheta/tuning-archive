@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Sixty-three equal steps of about 19 cents contain 21, 9, 7 and 3 EDO. Its fifth is about 3 cents sharp, the 7th harmonic within 3 cents and the 11th within about a cent.

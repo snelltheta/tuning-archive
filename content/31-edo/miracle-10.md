@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Miracle[10] in 31 EDO stacks a generator of three steps, 116 cents, close to the "secor" interval that George Secor found useful in the 1970s. Six generators make almost exactly a fifth, so a short chain covers a lot of useful harmony.

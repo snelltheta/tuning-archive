@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 The major scale in 53 EDO stacks fifths within a tenth of a cent of pure. Whole steps are 9 steps and half steps 4 steps, so it matches the Pythagorean major almost exactly.

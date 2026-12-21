@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 This half-diminished seventh chord uses the harmonic ratios 5:6:7:9. Its notes come from one harmonic series, so it sounds smoother than the 12-note version.

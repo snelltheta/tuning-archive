@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Kleismic[11] extends the chain of 5-step minor thirds to 11 notes. Its steps are 3 and 1.

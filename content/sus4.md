@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 The suspended fourth chord replaces the third of a major triad with a perfect fourth. Its ratios are 1/1, 4/3 and 3/2.

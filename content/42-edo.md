@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Forty-two equal steps of about 29 cents contain 21, 14, 7, 6 and 3 EDO. Its fifth is 12 cents sharp and its major third is the 400 cents of 12 EDO.

@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 The augmented triad stacks two major thirds. In just tuning its ratios are 16:20:25, so its top note is 25/16, about 773 cents above the root.

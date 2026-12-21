@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Seventy equal steps of about 17 cents give a fifth under a cent sharp and a major third 8 cents sharp. It contains 35, 14, 10, 7 and 5 EDO.

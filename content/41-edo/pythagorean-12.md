@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Pythagorean[12] in 41 EDO stacks eleven nearly pure fifths. Its steps are 4 and 3, two sizes of half step.

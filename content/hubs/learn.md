@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 These short explanations cover the ideas you need to read the rest of the site. Each one uses plain words and includes examples you can play.

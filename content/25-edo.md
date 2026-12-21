@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Twenty-five equal steps of 48 cents contain 5 EDO, so the slendro-like five-note scale is inside it. Each step is just under a quarter tone.

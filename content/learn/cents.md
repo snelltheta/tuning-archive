@@ -1,5 +1,4 @@
 ---
-reviewed: false
 summary: "Cents measure the size of an interval: 100 cents is one piano half step, 1200 cents is an octave."
 ---
 

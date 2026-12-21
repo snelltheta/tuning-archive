@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Magic[7] in 41 EDO stacks a 13-step major third, about 380 cents. Five of these thirds land almost exactly on the 3/1 twelfth.

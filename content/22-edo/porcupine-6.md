@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Porcupine[6] continues the chain of 3-step seconds to six notes. Its pattern is five 3-step seconds and one 7-step gap.

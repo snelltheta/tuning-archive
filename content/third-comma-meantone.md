@@ -1,5 +1,4 @@
 ---
-reviewed: false
 cite:
   salinas:
     name: 'Wikipedia: Francisco de Salinas'

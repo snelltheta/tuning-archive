@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 The power chord is a root, a perfect fifth and an octave, with ratios 1/1, 3/2 and 2/1. It has no third, so it is neither major nor minor.

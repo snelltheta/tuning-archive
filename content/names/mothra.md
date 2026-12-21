@@ -1,5 +1,4 @@
 ---
-reviewed: false
 cite:
   film:
     name: 'Wikipedia: Mothra (film)'

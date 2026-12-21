@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 The harmonic ninth chord uses harmonics 4, 5, 6, 7 and 9 of one note. It is a harmonic seventh chord with a ninth on top.

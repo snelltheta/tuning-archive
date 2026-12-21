@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Thirty equal steps of 40 cents contain 15, 10, 6, 5, 3 and 2 EDO, so it holds many simpler tunings at once. Its fifth is the sharp 720 cents of 5 EDO and its major third is the 400 cents of 12 EDO.

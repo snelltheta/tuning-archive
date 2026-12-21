@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Thirty-two equal steps of 37.5 cents give a sharp fifth, 10.5 cents wide, and a major third about 11 cents flat. It contains 16, 8 and 4 EDO.

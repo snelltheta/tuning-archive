@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Eleven equal steps of about 109 cents give a tuning with no good fifth at all. The closest fifth is 655 cents, nearly 50 cents flat, so nothing sounds like ordinary harmony.

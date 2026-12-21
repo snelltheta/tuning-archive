@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 The major scale in 19 EDO uses whole steps of 3 and half steps of 2. Its fifth is 7 cents flat, so stacked fifths give a meantone major scale, much like those of Renaissance keyboards.

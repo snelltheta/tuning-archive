@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 The minor sixth chord adds a major sixth to a minor triad: in just ratios 1/1, 6/5, 3/2 and 5/3, or 30:36:45:50. The combination of a dark minor third and a bright major sixth gives it a bittersweet, unsettled colour.

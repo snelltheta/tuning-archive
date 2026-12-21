@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Harmonic major in 31 EDO is the major scale with a lowered sixth. Its major third, 387 cents, is less than a cent from a pure 5:4, and its minor sixth sits at 813 cents, almost exactly 8:5.

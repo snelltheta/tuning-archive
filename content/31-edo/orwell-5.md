@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Orwell[5] in 31 EDO stacks a 7-step interval, about 271 cents, close to the 7/6 subminor third. Its pattern is four 7-step leaps and one 3-step step.

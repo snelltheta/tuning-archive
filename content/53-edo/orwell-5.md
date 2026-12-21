@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Orwell[5] in 53 EDO stacks a 12-step interval, about 272 cents, a close match to 7/6. Its pattern is four 12-step leaps and one 5-step gap.

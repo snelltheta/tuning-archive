@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Melodic minor in 31 EDO raises both the sixth and seventh of the minor scale, as jazz players use it in both directions. Its notes fall at 0, 194, 310, 503, 697, 890 and 1084 cents.

@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 This keyboard can play every tuning on the site. Choose a tuning from the list and the keys change to match. EDOs use a hexagon grid, 12-note historical and just tunings use a piano layout, and other tunings use a simple step keyboard.

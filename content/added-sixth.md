@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 The major sixth chord adds a major sixth to a major triad. In just tuning its ratios are 12:15:18:20, with the sixth at 5/3.

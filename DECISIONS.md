@@ -36,7 +36,7 @@ Choices made where the build spec was silent or left an option open. One line ea
 - **More tuning observations.** Pages for tunings other than EDOs also list their steps in order, where the smallest step falls, which 12-note scale the notes round to (if any), and which other tuning with the same number of notes is closest note for note. Without these, maqams that differ in a single note (Nawa Athar and Athar Kurd) shared most of their computed facts.
 - **MOS families can list their sizes.** A `mos.json` entry may give `sizes`, and only those sizes get pages. Without it every MOS size from 5 to 12 notes gets one. Newer families use it so that only the sizes people actually use (Miracle[10] and [11], Negri[9] and [10], …) become pages, not every step of the chain.
 - **MOS sizes above 12.** When a `mos.json` entry lists `sizes`, sizes above 12 notes are allowed too (Mothra[16] in 31 EDO). Without a list the default stays 5 to 12.
-- **Name notes for MOS families.** A file `content/names/<family>.md` (for example `names/mothra.md`) adds a "Why it's called …" section to every scale page of that family, under the intro. Its heading comes from the file's `title`. It starts `reviewed: false` like the intros, but gate 3 only looks at each page's own intro.
+- **Name notes for MOS families.** A file `content/names/<family>.md` (for example `names/mothra.md`) adds a "Why it's called …" section to every scale page of that family, under the intro. Its heading comes from the file's `title`. It is reviewed like the intros, but gate 3 only looks at each page's own intro.
 - **More scale observations.** Scale pages also say how many notes sit within 15 cents of a 12-note pitch, how many notes have a near-pure fifth above them inside the scale, and the interval the scale holds most often. MOS pages also give the large step as a multiple of the small one. These differ from one size of a MOS to the next, so sibling pages such as Porcupine[7] and Porcupine[8] in 15 EDO each keep at least five facts of their own (gate 2).
 
 ## Sound and keyboards
@@ -58,7 +58,7 @@ Choices made where the build spec was silent or left an option open. One line ea
 
 ## Pages, links and text
 
-- **Intros are drafts.** All 218 intros in `content/` were drafted by the build agent and carry `reviewed: false`. Under gate 3 these pages stay noindex until Steve reads each one and sets `reviewed: true`. Facts in the drafts come from the computed data or from well-known history; anything shaky is worded with care ("often linked with", "one documented example").
+- **Intros are drafts.** All 218 intros in `content/` were drafted by the build agent and start unapproved. Under gate 3 these pages stay noindex until Steve reads and approves each one (originally a `reviewed: true` front-matter line; now the review page, see below). Facts in the drafts come from the computed data or from well-known history; anything shaky is worded with care ("often linked with", "one documented example").
 - **Concept pages** have 330–450 words, plus two or three `<interval-demo>`/`<chord-demo>` elements each. With scripts off, each demo shows a sentence saying what it plays.
 - **The 12-link limit** covers lists of links (`ul.links`). Data tables, such as the family indexes and the chord match tables, are exempt, because a table row is data rather than a link list. Mode lists hold buttons, not links, so they don't count.
 - **Click depth.** Home links to every family hub, and the hubs list every page in their family, so every page is 2 clicks from home. `tests/built.test.ts` checks for 4 clicks or fewer, and postbuild fails the build if any page is further.
@@ -72,7 +72,7 @@ Choices made where the build spec was silent or left an option open. One line ea
 - **Which gates apply.** Tuning, scale and chord pages: all six. Concept pages: 1, 3, 4 and 5 (they have demos rather than computed observations, and no unverified data). Hubs: 3 and 5.
 - **Gate 1 (plays)** is checked two ways: postbuild checks the HTML for a Play bar with notes (or demos on concept pages), and `tests/e2e/plays.spec.ts` clicks Play on every gated page and waits for a note.
 - **Gate 2 (observations)** counts observations that no neighbour repeats word for word. A neighbour is any page of the same type that the page links to. Comparing against every page on the site was too strict: common facts such as "It plays none of the site's chords" legitimately recur.
-- **Gate 3 (intro)** counts words in the Markdown body, and needs `reviewed: true` in the front matter.
+- **Gate 3 (intro)** counts words in the Markdown body, and needs an approval in `data/review.json` that matches the current intro.
 - **Gate 4 (near copy)** compares intros only, using word 3-gram Jaccard similarity, against every other intro of the same type. Over 0.8 fails. Comparing whole pages would flag every page, since the templates are shared.
 - **Gate 5 (connects)** needs a link up (breadcrumbs count) and at least 3 sideways links. Chord links and concept links count as sideways. Hubs need a link up (except home) and at least one link down or sideways.
 - **Gate 6 (labelled)** checks that pages whose record has `unverified: true` show an "unverified" label.
@@ -106,7 +106,7 @@ Choices made where the build spec was silent or left an option open. One line ea
 - **Sources reached:** Wikipedia (fetched slowly, with an honest client name), Maqam World and the Scala archive (both added to the environment's allowed hosts with Steve's approval). The Xenharmonic Wiki's server refuses automated requests, so it was not used. Claims only it would support are listed as unverified in `reports/fact-check.md`.
 - **Unsourced colour was cut, not cited.** Lines like "popular in film music" or "harpsichord players use it today" were removed where no source supported them, instead of being kept unmarked.
 - **Counts that go stale were removed from prose.** "Matches all 25 chords" and "seven temperaments" were out of date as soon as pages were added. The computed lists on each page carry those numbers instead.
-- **Intros stay `reviewed: false`.** The fact-check corrects and cites; it doesn't replace Steve's read.
+- **Intros stay unapproved.** The fact-check corrects and cites; it doesn't replace Steve's read.
 
 
 ## Full-screen keyboards
@@ -117,3 +117,19 @@ Choices made where the build spec was silent or left an option open. One line ea
 - **A phone held upright turns the keyboard a quarter turn in full screen,** so it runs the length of the screen, with a "hold your phone sideways" hint. An iPhone can't be locked to landscape, and the rotation makes keys about half again as big as fitting the keyboard across the width. Touches still land on the right key, because the browser hit-tests through the rotation; a test checks every key's centre.
 - **The screen stays awake** in full screen (Screen Wake Lock, where supported).
 - **On phones the keyboard runs edge to edge on the page too,** and may take up to 60% of the screen height, so keys are bigger even outside full screen.
+
+## Review page and review state
+
+- **Review state lives in one file: `data/review.json`.** It holds one line per page: approved or flagged, the time, an optional note, and a fingerprint of the intro. The fingerprint is a SHA-256 of the text with trailing spaces normalised, plus its citation sources. Front-matter `reviewed:` lines were removed from all 282 intros; the build stops if one comes back, so state can't split between two places. Before the change none of them was `true`, so no approval was lost.
+- **The build reads it and never writes it.** An approval counts only while its fingerprint matches the current intro. When an intro changes (a fact fix, my regenerations), only that page drops to "changed": the record and note are kept, and the review page says it changed after approval. `tests/review.test.ts` checks this, and that a full pipeline run leaves the file byte for byte as it was.
+- **Saving uses the site's own Worker, not a Pages Function.** The site is deployed as a Worker with static assets (Workers Builds), so `worker/index.ts` answers `/api/review` and Cloudflare serves every other file first.
+  - It commits `data/review.json` through GitHub's contents API with the file's sha. If the file changed in between, it re-reads and re-merges, so concurrent saves can't drop each other.
+  - A decision only touches its own page, and an older decision never overwrites a newer one.
+- **Access is guarded by a shared passphrase, `REVIEW_KEY`.** It is a Cloudflare secret of at least 24 characters, compared in constant time; the Worker refuses to run with a shorter one. The GitHub token is fine-grained, for this one repository and contents only.
+  - Cloudflare Access (login by email code) would be stronger, but needs setting up in the Zero Trust dashboard. It can be added in front of `/review/` and `/api/review` later without code changes.
+  - The key is stored in the phone's browser, so Steve types it once per device.
+- **Nothing is lost on the phone either.** Decisions go to localStorage the moment they're made, and leave only after the Worker confirms the commit. They're sent in batches (20 at once, 90 seconds after the last one, or when the page is hidden) so a full review costs a few dozen Cloudflare builds rather than 282.
+- **The review page is private but not secret.** It is unlinked, `noindex`, left out of the sitemap, search, click-depth, quality and SEO checks (`PRIVATE_DIRS` in `pipeline/dist.ts`), and needs the key to do anything. Its data file `/review/data.json` contains only what's already public (intros, facts, sources, the fact-check log). Notes and decisions come only from the authenticated API.
+  - The notes are in `data/review.json`, so anyone who can read the repository can read them.
+- **Fact-check notes come from `reports/fact-check.md`.** The review page parses its tables and "Unverified" lists per page (`src/lib/factcheck.ts`), so the log stays the single record.
+

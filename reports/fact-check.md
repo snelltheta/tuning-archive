@@ -1,6 +1,6 @@
 # Fact-check log
 
-Every intro was checked claim by claim: names, dates, people, history, and interval or cents values. Each claim that a source supports now carries a numbered citation linking to that source. All intros stay `reviewed: false`.
+Every intro was checked claim by claim: names, dates, people, history, and interval or cents values. Each claim that a source supports now carries a numbered citation linking to that source. All intros stay unapproved until Steve reviews them.
 
 **How numbers were checked.** The site computes every cents value itself. For tunings that aren't equal divisions, those values were compared with the matching file in the Scala scale archive (Huygens-Fokker Foundation), within 0.6 cents and allowing for a different starting note. The archive was used only to check numbers; nothing was imported from it (see DECISIONS.md).
 

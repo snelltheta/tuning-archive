@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Flattone[7] is the major scale of 26 EDO, built from its fifth of 15 steps, about 692 cents. That fifth is flatter than any meantone fifth used in Renaissance tuning, so the whole tones (185 cents) are narrower and the semitones (138 cents) wider than on a piano.

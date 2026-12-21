@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 The neutral seventh chord stacks neutral thirds: its ratios are 1/1, 11/9, 3/2 and 11/6. Its third and seventh both sit between minor and major.

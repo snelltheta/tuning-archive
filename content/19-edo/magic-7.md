@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Magic[7] stacks a 6-step major third in 19 EDO, about 379 cents. Five of these thirds make almost exactly a 3/1 twelfth, which is the trick behind the magic family.

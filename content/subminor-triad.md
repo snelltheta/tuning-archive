@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 The subminor triad uses a minor third narrower than usual, the ratio 7/6, plus a perfect fifth. Its ratios are 6:7:9.

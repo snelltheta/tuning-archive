@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Flattone[12] is the twelve-note chromatic scale of 26 EDO's flat fifth. Twelve stacked 692-cent fifths make seven steps of 138 cents and five of 46 cents (7L 5s).

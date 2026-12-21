@@ -1,0 +1,161 @@
+---
+// The review page: Steve reads each intro, checks it against the computed facts, sources and
+// fact-check notes, and approves or flags it. Unlinked, never indexed, and useless without
+// the review key: decisions are saved through /api/review (worker/index.ts) into
+// data/review.json on GitHub. See README, "Reviewing intros".
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#1d1b22" />
+    <title>Review · Tuning Archive</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div id="app">
+      <section id="login" class="login" hidden>
+        <h1>Review intros</h1>
+        <p>Type your review key. It's saved on this device so you only do this once.</p>
+        <form id="login-form">
+          <label for="key">Review key</label>
+          <input id="key" name="key" type="password" autocomplete="current-password" required minlength="24" />
+          <button class="primary" type="submit">Start reviewing</button>
+          <p id="login-msg" class="msg" role="alert"></p>
+        </form>
+        <p class="small">No key yet? It is the <code>REVIEW_KEY</code> secret set in Cloudflare. See README, "Reviewing intros".</p>
+        <button id="offline" class="link" type="button">Review without saving to GitHub (decisions stay on this phone until it's set up)</button>
+      </section>
+
+      <section id="main" hidden>
+        <header class="top">
+          <div class="row">
+            <strong id="count"></strong>
+            <span id="sync" class="sync" aria-live="polite"></span>
+            <button id="menu-btn" class="icon" type="button" aria-label="More" aria-expanded="false">⋯</button>
+          </div>
+          <div class="bar" aria-hidden="true"><i class="b-ok"></i><i class="b-flag"></i><i class="b-chg"></i></div>
+          <nav class="chips" aria-label="Show">
+            <button type="button" data-filter="todo">To review <b></b></button>
+            <button type="button" data-filter="flagged">Flagged <b></b></button>
+            <button type="button" data-filter="unverified">Unverified <b></b></button>
+            <button type="button" data-filter="changed">Changed <b></b></button>
+            <button type="button" data-filter="approved">Approved <b></b></button>
+            <button type="button" data-filter="all">All <b></b></button>
+          </nav>
+          <div id="menu" class="menu" hidden>
+            <label>Section <select id="group"><option value="">Everything</option></select></label>
+            <label>Go to page <input id="jump" list="ids" placeholder="e.g. 31-edo" autocomplete="off" /></label>
+            <datalist id="ids"></datalist>
+            <button id="save-now" type="button">Save to GitHub now</button>
+            <button id="export" type="button">Download my decisions (backup)</button>
+            <button id="forget" type="button">Forget the key on this device</button>
+            <p class="small">Keys: A approve · F flag · → or N next · ← or P back</p>
+          </div>
+        </header>
+
+        <article id="card" class="card" tabindex="-1"></article>
+        <p id="empty" class="empty" hidden></p>
+
+        <footer class="actions">
+          <button id="b-flag" class="flag" type="button">⚑ Flag</button>
+          <button id="b-prev" class="nav" type="button" aria-label="Previous">‹</button>
+          <button id="b-next" class="nav" type="button" aria-label="Next">›</button>
+          <button id="b-ok" class="ok" type="button">✓ Approve</button>
+        </footer>
+      </section>
+
+      <dialog id="flag-sheet" class="sheet">
+        <form method="dialog" id="flag-form">
+          <h2>Flag <span id="flag-title"></span></h2>
+          <div class="quick">
+            <button type="button" data-q="Wrong number: ">Wrong number</button>
+            <button type="button" data-q="Wrong fact: ">Wrong fact</button>
+            <button type="button" data-q="Needs a source: ">Needs a source</button>
+            <button type="button" data-q="Wording: ">Wording</button>
+            <button type="button" data-q="Cut: ">Cut this</button>
+          </div>
+          <label for="note">What's wrong? (optional)</label>
+          <textarea id="note" rows="5" maxlength="2000"></textarea>
+          <div class="sheet-actions">
+            <button value="cancel" type="submit" class="nav">Cancel</button>
+            <button id="flag-save" value="save" type="submit" class="flag">Save flag</button>
+          </div>
+        </form>
+      </dialog>
+      <div id="toast" class="toast" role="status" hidden><span></span><button type="button">Undo</button></div>
+    </div>
+
+    <style is:global>
+      :root { --bg: #f6f4ef; --fg: #1d1b22; --mut: #6b6676; --line: #ddd8cc; --card: #fff; --ok: #1f7a46; --flag: #b4560a; --chg: #b3261e; --acc: #5b3a9c; }
+      * { box-sizing: border-box; }
+      [hidden] { display: none !important; }
+      html { -webkit-text-size-adjust: 100%; }
+      body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+      button { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+      .login { max-width: 32rem; margin: 0 auto; padding: 2rem 1rem; }
+      .login input { width: 100%; font: inherit; padding: .7rem; border: 1px solid var(--line); border-radius: 10px; margin: .3rem 0 .8rem; }
+      .primary { width: 100%; min-height: 52px; border: 0; border-radius: 12px; background: var(--acc); color: #fff; font-weight: 600; }
+      .link { background: none; border: 0; color: var(--acc); text-decoration: underline; padding: .5rem 0; text-align: left; }
+      .msg { color: var(--chg); min-height: 1.5em; }
+      .small { font-size: .85rem; color: var(--mut); }
+      .top { position: sticky; top: 0; z-index: 5; background: var(--fg); color: #fff; padding: calc(env(safe-area-inset-top) + .45rem) .75rem .4rem; }
+      .row { display: flex; align-items: center; gap: .6rem; }
+      .row strong { font-size: .95rem; }
+      .sync { margin-left: auto; font-size: .8rem; opacity: .85; }
+      .icon { background: none; border: 0; color: #fff; font-size: 1.4rem; min-width: 44px; min-height: 40px; }
+      .bar { display: flex; height: 7px; border-radius: 4px; overflow: hidden; background: #3c3847; margin: .35rem 0 .45rem; }
+      .bar i { display: block; height: 100%; transition: width .3s; }
+      .b-ok { background: #3fbf74; } .b-flag { background: #f0a043; } .b-chg { background: #ef6b62; }
+      .chips { display: flex; gap: .4rem; overflow-x: auto; scrollbar-width: none; padding-bottom: .15rem; }
+      .chips button { flex: none; border: 1px solid #5b566a; background: transparent; color: #ddd; border-radius: 999px; padding: .3rem .75rem; min-height: 36px; font-size: .9rem; }
+      .chips button[aria-pressed='true'] { background: #fff; color: var(--fg); border-color: #fff; font-weight: 600; }
+      .chips b { font-weight: 400; opacity: .75; margin-left: .2rem; }
+      .menu { display: grid; gap: .6rem; padding: .7rem 0 .3rem; }
+      .menu label { display: grid; gap: .2rem; font-size: .9rem; }
+      .menu select, .menu input { font: inherit; padding: .5rem; border-radius: 8px; border: 0; }
+      .menu button { min-height: 44px; border: 1px solid #5b566a; border-radius: 10px; background: #2c2933; color: #fff; }
+      .card { max-width: 46rem; margin: 0 auto; padding: 1rem 1rem 7rem; outline: none; }
+      .meta { font-size: .85rem; color: var(--mut); display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: center; }
+      .card h1 { font-size: 1.45rem; line-height: 1.25; margin: .2rem 0 .4rem; }
+      .badge { display: inline-block; font-size: .78rem; font-weight: 700; border-radius: 6px; padding: .05rem .45rem; color: #fff; }
+      .s-approved { background: var(--ok); } .s-flagged { background: var(--flag); } .s-changed { background: var(--chg); } .s-unreviewed { background: #8a8596; }
+      .warn { background: #fde8e6; color: #7a1610; border-radius: 10px; padding: .6rem .8rem; margin: .6rem 0; font-size: .95rem; }
+      .mynote { background: #fff3e3; color: #6b3606; border-radius: 10px; padding: .6rem .8rem; margin: .6rem 0; font-size: .95rem; white-space: pre-wrap; }
+      .intro { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .2rem 1rem; margin: .7rem 0; font-size: 1.05rem; }
+      .intro a { color: var(--acc); }
+      sup.cite a { text-decoration: none; font-weight: 700; padding: 0 .15rem; }
+      .card h2 { font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--mut); margin: 1.2rem 0 .3rem; }
+      .card ul, .card ol { padding-left: 1.2rem; margin: .2rem 0; }
+      .card li { margin: .25rem 0; }
+      .unv li { color: #7a3b00; }
+      dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: .2rem .8rem; margin: 0; font-size: .95rem; }
+      dl.facts dt { color: var(--mut); } dl.facts dd { margin: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+      .open { color: var(--acc); font-weight: 600; }
+      .empty { text-align: center; color: var(--mut); padding: 3rem 1rem; }
+      .actions { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; display: grid; grid-template-columns: 1.3fr .7fr .7fr 2fr; gap: .5rem; padding: .55rem .75rem calc(env(safe-area-inset-bottom) + .55rem); background: rgba(246,244,239,.96); border-top: 1px solid var(--line); backdrop-filter: blur(6px); }
+      .actions button, .sheet-actions button { min-height: 56px; border-radius: 14px; border: 0; font-weight: 700; font-size: 1.05rem; }
+      .ok { background: var(--ok); color: #fff; } .flag { background: var(--flag); color: #fff; } .nav { background: #e7e3da; color: var(--fg); font-size: 1.6rem !important; }
+      .actions button:disabled { opacity: .4; }
+      .sheet { border: 0; border-radius: 18px 18px 0 0; margin: auto 0 0; width: 100%; max-width: 100%; padding: 1rem 1rem calc(env(safe-area-inset-bottom) + 1rem); }
+      .sheet::backdrop { background: rgba(0,0,0,.45); }
+      .sheet h2 { margin: 0 0 .6rem; font-size: 1.1rem; }
+      .sheet textarea { width: 100%; font: inherit; padding: .6rem; border-radius: 10px; border: 1px solid var(--line); }
+      .quick { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .6rem; }
+      .quick button { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: .35rem .8rem; min-height: 40px; }
+      .sheet-actions { display: grid; grid-template-columns: 1fr 2fr; gap: .5rem; margin-top: .7rem; }
+      .sheet-actions .nav { font-size: 1rem !important; }
+      .toast { position: fixed; left: .75rem; right: .75rem; bottom: calc(env(safe-area-inset-bottom) + 80px); z-index: 7; background: var(--fg); color: #fff; border-radius: 12px; padding: .5rem .5rem .5rem .9rem; display: flex; align-items: center; gap: .5rem; max-width: 30rem; margin: 0 auto; }
+      .toast button { margin-left: auto; background: none; border: 0; color: #c9b5ff; font-weight: 700; min-height: 40px; padding: 0 .6rem; }
+      @media (min-width: 900px) { .actions { max-width: 46rem; margin: 0 auto; border-radius: 16px 16px 0 0; border: 1px solid var(--line); } }
+    </style>
+
+    <script>
+      import { createReviewApp } from '../../components/client/review';
+      createReviewApp();
+    </script>
+  </body>
+</html>

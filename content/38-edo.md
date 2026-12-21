@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Thirty-eight equal steps of about 32 cents double 19 EDO. It keeps 19 EDO's meantone fifth, 7 cents flat, and its sweet minor third, and adds notes halfway between them.

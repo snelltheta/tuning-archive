@@ -1,5 +1,4 @@
 ---
-reviewed: false
 ---
 
 Sixty-eight equal steps of about 18 cents double 34 EDO, keeping its fifth, 4 cents sharp, and its near-pure major third, 2 cents sharp.
