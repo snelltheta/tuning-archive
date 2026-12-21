@@ -186,6 +186,7 @@ test('Play puts every note on the audio clock up front, evenly spaced, so a busy
 for (const path of ['/edo/31/', '/edo/31/major/', '/keyboard/', '/', '/edo/', '/historical/', '/historical/werckmeister-3/']) {
   test(`Play lights each note on the keyboard as it sounds: ${path}`, async ({ page }) => {
     await page.goto(path);
+    await page.waitForFunction(() => customElements.get('tuning-keyboard') && customElements.get('tuning-player'));
     const want: number[] = await page.evaluate(() => JSON.parse((document.querySelector('tuning-player') as HTMLElement).dataset.notes!));
     await page.evaluate(() => {
       (window as any).__lit = [];
@@ -206,3 +207,30 @@ for (const path of ['/edo/31/', '/edo/31/major/', '/keyboard/', '/', '/edo/', '/
     lit.forEach(([f], i) => expect(Math.abs(1200 * Math.log2(f / want[i]))).toBeLessThan(0.5));
   });
 }
+
+test.describe('pitch circle on a phone', () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+
+  test('a tap near a dot, not right on it, plays that note; a tap in the middle plays nothing', async ({ page }) => {
+    await page.goto('/edo/31/major/');
+    const svg = page.locator('pitch-circle [data-pane="pitch"] svg');
+    await svg.scrollIntoViewIfNeeded();
+    // A point 20 drawing units inside the ring, in line with step 18's dot (a finger's miss).
+    const { x, y, cx, cy, freq } = await page.evaluate(() => {
+      const s = document.querySelector('pitch-circle [data-pane="pitch"] svg') as SVGSVGElement;
+      const g = s.querySelector('.pc-note[data-step="18"]')!;
+      const c = g.querySelector('circle')!;
+      const px = Number(c.getAttribute('cx')), py = Number(c.getAttribute('cy'));
+      const k = (118 - 20) / 118;
+      const m = s.getScreenCTM()!;
+      const p = new DOMPoint(170 + (px - 170) * k, 170 + (py - 170) * k).matrixTransform(m);
+      const mid = new DOMPoint(170, 170).matrixTransform(m);
+      return { x: p.x, y: p.y, cx: mid.x, cy: mid.y, freq: Number(g.getAttribute('data-freq')) };
+    });
+    await page.touchscreen.tap(cx, cy);
+    await page.waitForTimeout(150);
+    expect(await page.evaluate(() => (window as any).__notes.length)).toBe(0);
+    await page.touchscreen.tap(x, y);
+    await expect.poll(() => page.evaluate(() => (window as any).__notes.filter((n: any) => n.on).map((n: any) => n.freq).at(-1))).toBeCloseTo(freq, 1);
+  });
+});

@@ -2,6 +2,11 @@
 // that sounds (any keyboard, Play button or demo), and plays a note when its dot is tapped.
 import { synth } from './audio';
 import type { NoteEventDetail } from './audio';
+import { CIRCLE_W, CIRCLE_R } from '../../lib/circle-svg';
+
+/** The ring's centre and radius in the drawing's units (see lib/circle-svg.ts), and how far in
+ *  and out of it a tap still counts: about a finger's width either side on a phone. */
+const RING = { c: CIRCLE_W / 2, r: CIRCLE_R, inside: 48, outside: 40 };
 
 class PitchCircle extends HTMLElement {
   private held = new Map<string, number>(); // note key -> step
@@ -42,10 +47,36 @@ class PitchCircle extends HTMLElement {
       } else this.held.delete(d.key);
       paint();
     });
-    this.addEventListener('click', (e) => {
-      const g = (e.target as Element).closest<SVGGElement>('.pc-note');
-      if (g) synth().play([Number(g.dataset.freq)], 'scale', 'pc');
+    // A tap anywhere on the ring plays the nearest note, not only a tap right on its dot:
+    // the dots are a few pixels across on a phone. Taps in the middle or far outside do nothing.
+    this.addEventListener('pointerdown', (e) => {
+      if (e.button > 0) return;
+      const g = this.nearest(e);
+      if (!g) return;
+      synth().play([Number(g.dataset.freq)], 'scale', 'pc');
     });
+  }
+
+  /** The note nearest a tap by angle around the ring, or null when the tap is off the ring. */
+  private nearest(e: PointerEvent): SVGGElement | null {
+    const svg = (e.target as Element).closest<SVGSVGElement>('svg.pc-svg');
+    const m = svg?.getScreenCTM();
+    if (!svg || !m) return null;
+    const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+    const [cx, cy] = [RING.c, RING.c];
+    const r = Math.hypot(pt.x - cx, pt.y - cy);
+    if (r < RING.r - RING.inside || r > RING.r + RING.outside) return null;
+    const a = Math.atan2(pt.y - cy, pt.x - cx);
+    let best: SVGGElement | null = null;
+    let bestD = Infinity;
+    for (const g of svg.querySelectorAll<SVGGElement>('.pc-note')) {
+      const c = g.querySelector('circle')!;
+      const b = Math.atan2(Number(c.getAttribute('cy')) - cy, Number(c.getAttribute('cx')) - cx);
+      let d = Math.abs(a - b);
+      if (d > Math.PI) d = 2 * Math.PI - d;
+      if (d < bestD) [best, bestD] = [g, d];
+    }
+    return best;
   }
 }
 

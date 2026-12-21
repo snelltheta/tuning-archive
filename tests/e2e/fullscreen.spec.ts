@@ -8,7 +8,8 @@ test('full-screen button opens and closes native full screen', async ({ page }) 
   const shell = page.locator('kb-shell').first();
   await shell.locator('[data-fs]').click();
   await expect(shell).toHaveClass(/is-fs/);
-  expect(await page.evaluate(() => document.fullscreenElement?.tagName)).toBe('KB-SHELL');
+  // The class is set at once; the browser enters full screen a moment later.
+  await expect.poll(() => page.evaluate(() => document.fullscreenElement?.tagName)).toBe('KB-SHELL');
   await page.keyboard.press('Escape');
   await expect(shell).not.toHaveClass(/is-fs/);
   await expect(page.locator('html')).not.toHaveClass(/kb-fs-open/);

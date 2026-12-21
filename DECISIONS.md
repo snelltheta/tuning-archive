@@ -162,3 +162,9 @@ Choices made where the build spec was silent or left an option open. One line ea
 - **Hex keyboards show each pitch more than once.** The lit key is one of the page's scale, nearest the key lit before it, so a scale climbs across the keyboard in one line rather than jumping about.
 - **The family hubs (EDOs, just intonation, historical, world) had a Play bar but no keyboard,** so they now show the demo tuning's keyboard under it.
 - **The Chords hub is left as it is.** Its button plays one just chord whose pitches aren't on any single keyboard, and it plays them together rather than up and down.
+
+## Pitch circle taps on phones
+
+- **A tap anywhere on the ring plays the nearest note,** not only a tap right on its dot. The dots are 5–14 pixels across on a phone, smaller than a fingertip.
+- **The tap area is a band around the ring,** from about a finger's width inside it to a finger's width outside. Taps in the middle of the circle do nothing, so scrolling past it is safe.
+- **"Nearest" means nearest by angle,** so it works the same in the pitch and chain views. Dots stay the size they were, so the drawing doesn't change.

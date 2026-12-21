@@ -17,9 +17,11 @@ export interface CircleOptions {
   label: string;
 }
 
-const W = 340;
+export const CIRCLE_W = 340;
+const W = CIRCLE_W;
 const C = W / 2;
-const R = 118;
+export const CIRCLE_R = 118;
+const R = CIRCLE_R;
 const PURE_FIFTH = 701.955;
 
 function gcd(a: number, b: number): number {
