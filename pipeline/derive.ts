@@ -65,7 +65,7 @@ export function expandScales(raw: RawData): ScaleRecord[] {
   const tuning = (id: string) => raw.tunings.find((t) => t.id === id)!;
   for (const spec of raw.mos) {
     const n = tuning(spec.tuning).divisions!;
-    for (const m of mosFromGenerator(n, spec.steps)) {
+    for (const m of mosFromGenerator(n, spec.steps, spec.sizes)) {
       if (m.size >= n - 1) continue; // the whole tuning minus one note is not worth a page
       if (spec.sizes && !spec.sizes.includes(m.size)) continue; // only the sizes people use
       const label = `${spec.name}[${m.size}]`;
