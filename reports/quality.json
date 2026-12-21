@@ -1254,7 +1254,7 @@
   "failed": [
    {
     "gate": 3,
-    "why": "intro not reviewed (set reviewed: true)"
+    "why": "intro has 77 words (needs 80)"
    }
   ],
   "indexed": false
@@ -1266,7 +1266,7 @@
   "failed": [
    {
     "gate": 3,
-    "why": "intro not reviewed (set reviewed: true)"
+    "why": "intro has 78 words (needs 80)"
    }
   ],
   "indexed": false
@@ -1278,7 +1278,7 @@
   "failed": [
    {
     "gate": 3,
-    "why": "intro not reviewed (set reviewed: true)"
+    "why": "intro has 77 words (needs 80)"
    }
   ],
   "indexed": false
@@ -1290,7 +1290,7 @@
   "failed": [
    {
     "gate": 3,
-    "why": "intro not reviewed (set reviewed: true)"
+    "why": "intro has 79 words (needs 80)"
    }
   ],
   "indexed": false
@@ -1338,7 +1338,7 @@
   "failed": [
    {
     "gate": 3,
-    "why": "intro not reviewed (set reviewed: true)"
+    "why": "intro has 74 words (needs 80)"
    }
   ],
   "indexed": false

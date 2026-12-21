@@ -91,3 +91,38 @@ All other EDO numbers checked out.
 - **41-edo:** the Kite guitar. It is documented on the Xenharmonic Wiki, which can't be reached from here.
 - **22, 23, 15-edo:** that re-fretted guitars exist.
 - **The "favourite of" and "popular with" lines** throughout. These are general colour, not checkable facts.
+
+## Scale pages (115)
+
+Every cents value, step count and step pattern in the scale intros was compared with the computed scale. Named-scale history was checked against Wikipedia, and maqam structure against Maqam World.
+
+| Page | Corrected |
+| --- | --- |
+| 12-edo/hirajoshi | **Wrong fact.** Its pattern is the In scale's begun from that scale's *third* note, not the fourth. The version used is now sourced to Kostka & Payne and Speed (Wikipedia lists three versions); now verified. |
+| 12-edo/in-scale | **Wrong fact.** The note to begin from is F, the *third* note, not the fourth. Now verified against Wikipedia. |
+| 12-edo/enigmatic | "1880s journal" made exact: Adolfo Crescentini's puzzle in the Gazzetta Musicale di Milano, 1888. |
+| 12-edo/bebop-dominant | Removed an unsourced Charlie Parker claim. David Baker's naming confirmed. |
+| 12-edo/augmented | Replaced an unsourced film-music claim with a sourced jazz example (Oliver Nelson, Stolen Moments). |
+| 12-edo/harmonic-major | Rimsky-Korsakov's role restated as Wikipedia gives it. |
+| 12-edo/double-harmonic, harmonic-minor, hungarian-minor, octatonic, persian, prometheus, whole-tone, blues | Confirmed and cited. Octatonic adds Messiaen's mode 2. |
+| 17-edo/major, 17-edo/pentatonic | **Wrong number.** Major third 424 cents, not 412. |
+| 17-edo/mohajira-7, 24-edo/mohajira-7, 31-edo/mosh | **Wrong claim.** Not all thirds are neutral: one of the seven is not. 24 EDO's is a 300-cent minor third, so "no minor thirds at all" was false. |
+| 19-edo/meantone-12 | **Wrong claim.** The 19 EDO wolf (about 758 cents) is not milder than historical ones; it matches third-comma meantone's. |
+| 24-edo/jiharkah | **Wrong family**, as on the world page. |
+| 24-edo/sikah | **Wrong claim**, as on the world page. |
+| 24-edo/ajam, bayati, hijaz, kurd, nahawand | Removed unsourced claims (patriotic songs, Qur'an recitation, film soundtracks, Kurdish pop). Cited Maqam World. |
+| 24-edo/huzam | Unsourced Egyptian-music claim replaced with Maqam World's. |
+| 31-edo/meantone-19 | **Wrong claim.** Its steps (39 and 77 cents) are not "almost even", and it is not "very close to 19 EDO". |
+| 41-edo/magic-10 | **Wrong interval name.** The 9-step gap (263 cents) is near 7/6, not "a near-pure major second". |
+| 53-edo/bayati | **Wrong comparison.** Its opening second is *further* from the just version than 24 EDO's; the rest is closer. |
+| 53-edo/rast | **Wrong comparison.** Its neutral notes are further from the just version (+8 cents) than 24 EDO's (−5 cents). |
+| 53-edo/saba | **Wrong interval.** Its fourth note is on a major third (385 cents), not "just above a minor third". |
+| 53-edo/sikah | **Wrong interval.** The 24-step note is its fourth, not its third, and isn't near 5/4. The third is a 340-cent neutral third. |
+
+All other scale numbers checked out.
+
+**Unverified:**
+- **53-edo/turkish-rast, ussak, huseyni:** the Arel-Ezgi-Uzdilek step sizes and the seyir (melodic path) of Hüseyni. No reachable source covers Turkish makam theory in detail. These stay marked unverified.
+- **31-edo/miracle-10:** George Secor's 1970s discovery of the secor.
+- **72-edo/miracle-10:** the names Blackjack and Canasta. Both are documented on the Xenharmonic Wiki, which can't be reached from here.
+- **17-edo/mohajira-10:** "close to some descriptions of medieval Arabic 17-note theory" is loose: Urmawi's system was Pythagorean, not equal.
