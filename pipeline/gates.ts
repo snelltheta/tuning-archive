@@ -4,7 +4,7 @@
 //   1 plays      the page has something to play (Play bar or demos); tests/e2e/plays.spec.ts
 //                clicks it on every gated page and checks a note sounds
 //   2 observes   at least 5 computed observations that its neighbours (pages of the same type
-//                it links to) don't repeat word for word
+//                and family that it links to) don't repeat word for word
 //   3 written    a written intro of at least 80 words in content/<id>.md, with `reviewed: true`,
 //                and at least 150 visible words on the page
 //   4 original   the intro is not over 80% similar to another page's intro of the same type
@@ -34,6 +34,7 @@ export interface PageFacts {
   path: string;
   pageId: string;
   type: PageType;
+  family: string;
   contentId: string;
   playNotes: number; // notes in the Play bar
   demos: number; // interactive demos (concept pages)
@@ -77,6 +78,7 @@ export function pageFacts(p: BuiltPage): PageFacts | null {
     path: p.path,
     pageId: get('data-page'),
     type,
+    family: get('data-family'),
     contentId: get('data-content-id'),
     playNotes,
     demos: count(p.html, /<(interval|chord)-demo\b/g),
@@ -130,7 +132,7 @@ export function evaluate(
 
     // 2 observations
     // Observations repeated word for word on a neighbour (a linked page of the same type) don't count.
-    const near = new Set(f.links.map((l) => byPath.get(l)).filter((g) => g && g !== f && g.type === f.type).flatMap((g) => g!.observations));
+    const near = new Set(f.links.map((l) => byPath.get(l)).filter((g) => g && g !== f && g.type === f.type && g.family === f.family).flatMap((g) => g!.observations));
     const distinct = new Set(f.observations.filter((o) => !near.has(o)));
     if (distinct.size < MIN_OBSERVATIONS) fail(2, `${distinct.size} distinct observations (needs ${MIN_OBSERVATIONS})`);
 

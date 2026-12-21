@@ -27,6 +27,8 @@ export function seoProblems(pages: BuiltPage[], dist: string): SeoProblem[] {
     const bad = (problem: string) => out.push({ path: p.path, problem });
     const title = p.html.match(/<title>([^<]*)<\/title>/)?.[1];
     const desc = p.html.match(/<meta name="description" content="([^"]*)"/)?.[1];
+    const plainTitle = title?.replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/&quot;/g, '"');
+    if (plainTitle && plainTitle.length > 60) bad(`title is ${plainTitle.length} characters (max 60)`);
     if (!title) bad('no <title>');
     else if (titles.has(title)) bad(`title duplicates ${titles.get(title)}`);
     else titles.set(title, p.path);

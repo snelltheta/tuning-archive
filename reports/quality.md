@@ -7,7 +7,7 @@ Built 2026-12-21. 218 pages checked: 0 indexed, 218 marked noindex and left out 
 | Gate | Pages failing |
 | --- | ---: |
 | 1 plays | 0 |
-| 2 observes | 3 |
+| 2 observes | 0 |
 | 3 written | 218 |
 | 4 original | 0 |
 | 5 connects | 0 |
@@ -91,7 +91,7 @@ Gate 3 fails until a person reads the intro in `content/<id>.md` and sets `revie
 | /edo/22/porcupine-5/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/22/porcupine-6/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/22/porcupine-7/ | scale | 3 written: intro not reviewed (set reviewed: true) |
-| /edo/22/porcupine-8/ | scale | 2 observes: 4 distinct observations (needs 5); 3 written: intro not reviewed (set reviewed: true) |
+| /edo/22/porcupine-8/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/22/superpyth-12/ | scale | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/23/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /edo/24/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
@@ -204,7 +204,7 @@ Gate 3 fails until a person reads the intro in `content/<id>.md` and sets `revie
 | /just-intonation/ji-5-limit-12/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /just-intonation/ji-7-limit-12/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /just-intonation/partch-43/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
-| /just-intonation/ptolemy-intense-diatonic/ | tuning | 2 observes: 1 distinct observations (needs 5); 3 written: intro not reviewed (set reviewed: true) |
+| /just-intonation/ptolemy-intense-diatonic/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /keyboard/ | hub | 3 written: intro not reviewed (set reviewed: true) |
 | /learn/ | hub | 3 written: intro not reviewed (set reviewed: true) |
 | /learn/cents/ | concept | 3 written: intro not reviewed (set reviewed: true) |
@@ -224,7 +224,7 @@ Gate 3 fails until a person reads the intro in `content/<id>.md` and sets `revie
 | /world/dastgah-chahargah/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /world/dastgah-segah/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /world/dastgah-shur/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
-| /world/maqam-ajam/ | tuning | 2 observes: 2 distinct observations (needs 5); 3 written: intro not reviewed (set reviewed: true) |
+| /world/maqam-ajam/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /world/maqam-bayati/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /world/maqam-hijaz/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /world/maqam-huzam/ | tuning | 3 written: intro not reviewed (set reviewed: true) |

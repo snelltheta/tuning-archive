@@ -16,17 +16,27 @@ export function describe(sentence: string): string {
   return s + PLAY;
 }
 
+// Shorter names for titles only, where the full name would push the title past 60 characters.
+export const TITLE_NAMES: Record<string, string> = {
+  'ji-5-limit-12': '12-note 5-limit just tuning',
+  'ji-7-limit-12': '12-note 7-limit just tuning',
+  'dominant-seventh': 'Pythagorean dominant 7th',
+  'half-diminished-5-6-7-9': 'Half-diminished 5:6:7:9',
+  'septimal-diminished-seventh': 'Septimal diminished seventh',
+  '31-edo/harmonic-8-16': 'Harmonic 8 to 16',
+};
+
 export function tuningTitle(t: DTuning): string {
   if (t.kind === 'edo') return withSuffix(`${t.size} EDO (${t.size}-TET): hear and play ${t.size} equal temperament`);
-  return withSuffix(`${t.shortName}: hear it, play it, see its notes`);
+  return withSuffix(`${TITLE_NAMES[t.id] ?? t.shortName}: hear it, play it, see its notes`);
 }
 
 export function scaleTitle(s: DScale): string {
-  return withSuffix(`${s.name} in ${tuning(s.tuning).name}: hear it, play it, see its notes`);
+  return withSuffix(`${TITLE_NAMES[s.id] ?? s.name} in ${tuning(s.tuning).name}: hear it, play it, see its notes`);
 }
 
 export function chordTitle(c: DChord): string {
-  return withSuffix(`${c.name}: hear it, play it, see its notes`);
+  return withSuffix(`${TITLE_NAMES[c.id] ?? c.name}: hear it, play it, see its notes`);
 }
 
 export function scaleSentence(s: DScale): string {

@@ -869,10 +869,6 @@
   "type": "scale",
   "failed": [
    {
-    "gate": 2,
-    "why": "4 distinct observations (needs 5)"
-   },
-   {
     "gate": 3,
     "why": "intro not reviewed (set reviewed: true)"
    }
@@ -2229,10 +2225,6 @@
   "type": "tuning",
   "failed": [
    {
-    "gate": 2,
-    "why": "1 distinct observations (needs 5)"
-   },
-   {
     "gate": 3,
     "why": "intro not reviewed (set reviewed: true)"
    }
@@ -2472,10 +2464,6 @@
   "pageId": "maqam-ajam",
   "type": "tuning",
   "failed": [
-   {
-    "gate": 2,
-    "why": "2 distinct observations (needs 5)"
-   },
    {
     "gate": 3,
     "why": "intro not reviewed (set reviewed: true)"

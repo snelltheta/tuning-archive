@@ -157,6 +157,8 @@ function otherTuningObservations(d: Derived, t: DTuning): string[] {
   }
   const edo = t.similar.map((s) => d.tunings.find((x) => x.id === s.id)!).find((x) => x.kind === 'edo');
   if (edo) out.push(`The EDO nearest to it by fifth and major third is ${edo.name}.`);
+  const twins = d.tunings.filter((o) => o !== t && o.size === N && o.cents.every((c, i) => Math.abs(c - t.cents[i]) < 0.01));
+  if (twins.length) out.push(`${list(twins.map((o) => o.name))} ${twins.length === 1 ? 'has' : 'have'} exactly the same notes, filed under ${list([...new Set(twins.map((o) => o.family.replace('-', ' ')))])}.`);
   const top = t.similar[0] && d.tunings.find((x) => x.id === t.similar[0].id);
   if (top && top !== edo) out.push(`The tuning on this site most like it, by fifth and major third, is ${top.name}.`);
   const dev = t.cents.map((c, i) => ({ i, e: c - Math.round(c / 100) * 100 }));
@@ -222,6 +224,12 @@ function scaleObservations(d: Derived, s: DScale): string[] {
   if (s.generator) out.push(`It can be built by stacking ${s.generator.steps} steps (${f1((s.generator.steps * 1200) / t.size)} cents) ${N - 1} times and folding the notes into one octave.`);
   const parentNames = s.parents.map((p) => d.scales.find((x) => x.id === p)!.name);
   if (parentNames.length) out.push(`Every note of it is also in ${list(parentNames)}.`);
+  const biggest = s.children.map((p) => d.scales.find((x) => x.id === p)!).sort((a, b) => b.degrees.length - a.degrees.length)[0];
+  if (biggest && biggest.degrees.length === N - 1) {
+    const added = s.degrees.find((x) => !biggest.degrees.includes(x))!;
+    const iv = s.intervals.find((x) => x.step === added)!;
+    out.push(`Compared with ${biggest.name}, it adds one note: step ${added}${iv.name ? ` (${iv.name})` : ''}, ${f1(iv.cents)} cents above the root.`);
+  }
   const childNames = s.children.map((p) => d.scales.find((x) => x.id === p)!.name);
   if (childNames.length) out.push(`${list(childNames)} ${childNames.length === 1 ? 'sits' : 'sit'} inside it.`);
   // Scales elsewhere with exactly the same notes, or the same notes from another starting point.
