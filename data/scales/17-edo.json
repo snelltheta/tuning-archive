@@ -1,0 +1,4 @@
+[
+ {"id":"17-edo/major","tuning":"17-edo","name":"Major","degrees":[0,3,6,7,10,13,16],"generator":{"steps":10,"from":-1,"to":5}},
+ {"id":"17-edo/pentatonic","tuning":"17-edo","name":"Pentatonic","degrees":[0,3,6,10,13],"generator":{"steps":10,"from":0,"to":4}}
+]

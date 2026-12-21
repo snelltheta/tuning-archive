@@ -1,0 +1,14 @@
+[
+ {"id":"53-edo/major","tuning":"53-edo","name":"Major","degrees":[0,9,18,22,31,40,49],"generator":{"steps":31,"from":-1,"to":5}},
+ {"id":"53-edo/pentatonic","tuning":"53-edo","name":"Pentatonic","degrees":[0,9,18,31,40],"generator":{"steps":31,"from":0,"to":4}},
+ {"id":"53-edo/rast","tuning":"53-edo","name":"Rast","aka":["Maqam Rast"],"degrees":[0,9,16,22,31,40,47],"approximates":"maqam-rast"},
+ {"id":"53-edo/bayati","tuning":"53-edo","name":"Bayati","aka":["Maqam Bayati"],"degrees":[0,7,13,22,31,36,44],"approximates":"maqam-bayati"},
+ {"id":"53-edo/saba","tuning":"53-edo","name":"Saba","aka":["Maqam Saba"],"degrees":[0,7,13,17,31,36,44],"approximates":"maqam-saba"},
+ {"id":"53-edo/hijaz","tuning":"53-edo","name":"Hijaz","aka":["Maqam Hijaz"],"degrees":[0,5,17,22,31,38,44],"approximates":"maqam-hijaz"},
+ {"id":"53-edo/sikah","tuning":"53-edo","name":"Sikah","aka":["Maqam Sikah"],"degrees":[0,6,15,24,31,37,46],"approximates":"maqam-sikah"},
+ {"id":"53-edo/nahawand","tuning":"53-edo","name":"Nahawand","aka":["Maqam Nahawand"],"degrees":[0,9,14,22,31,36,48],"approximates":"maqam-nahawand"},
+ {"id":"53-edo/ajam","tuning":"53-edo","name":"Ajam","aka":["Maqam Ajam"],"degrees":[0,9,17,22,31,39,48],"approximates":"maqam-ajam"},
+ {"id":"53-edo/kurd","tuning":"53-edo","name":"Kurd","aka":["Maqam Kurd"],"degrees":[0,5,14,22,31,36,45],"approximates":"maqam-kurd"},
+ {"id":"53-edo/huzam","tuning":"53-edo","name":"Huzam","aka":["Maqam Huzam"],"degrees":[0,6,15,20,32,37,46],"approximates":"maqam-huzam"},
+ {"id":"53-edo/jiharkah","tuning":"53-edo","name":"Jiharkah","aka":["Maqam Jiharkah"],"degrees":[0,9,17,22,31,40,47],"approximates":"maqam-jiharkah"}
+]

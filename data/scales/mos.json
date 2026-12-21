@@ -1,0 +1,19 @@
+[
+ {"tuning":"12-edo","steps":7,"name":"Meantone"},
+ {"tuning":"17-edo","steps":10,"name":"Superpyth"},
+ {"tuning":"17-edo","steps":5,"name":"Mohajira"},
+ {"tuning":"19-edo","steps":11,"name":"Meantone"},
+ {"tuning":"19-edo","steps":6,"name":"Magic"},
+ {"tuning":"19-edo","steps":5,"name":"Kleismic"},
+ {"tuning":"22-edo","steps":13,"name":"Superpyth"},
+ {"tuning":"22-edo","steps":3,"name":"Porcupine"},
+ {"tuning":"22-edo","steps":5,"name":"Orwell"},
+ {"tuning":"24-edo","steps":7,"name":"Mohajira"},
+ {"tuning":"31-edo","steps":18,"name":"Meantone"},
+ {"tuning":"31-edo","steps":7,"name":"Orwell"},
+ {"tuning":"31-edo","steps":9,"name":"Mohajira"},
+ {"tuning":"41-edo","steps":24,"name":"Pythagorean"},
+ {"tuning":"41-edo","steps":13,"name":"Magic"},
+ {"tuning":"53-edo","steps":31,"name":"Pythagorean"},
+ {"tuning":"53-edo","steps":12,"name":"Orwell"}
+]

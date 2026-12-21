@@ -1,0 +1,11 @@
+[
+ {"id":"12-edo/major","tuning":"12-edo","name":"Major","degrees":[0,2,4,5,7,9,11],"aka":["Ionian","diatonic major"],"generator":{"steps":7,"from":-1,"to":5}},
+ {"id":"12-edo/pentatonic","tuning":"12-edo","name":"Major pentatonic","degrees":[0,2,4,7,9],"aka":["pentatonic"],"generator":{"steps":7,"from":0,"to":4}},
+ {"id":"12-edo/harmonic-minor","tuning":"12-edo","name":"Harmonic minor","degrees":[0,2,3,5,7,8,11]},
+ {"id":"12-edo/melodic-minor","tuning":"12-edo","name":"Melodic minor","degrees":[0,2,3,5,7,9,11],"aka":["jazz minor"]},
+ {"id":"12-edo/whole-tone","tuning":"12-edo","name":"Whole-tone","degrees":[0,2,4,6,8,10],"aka":["hexatonic whole-tone"]},
+ {"id":"12-edo/octatonic","tuning":"12-edo","name":"Octatonic","degrees":[0,2,3,5,6,8,9,11],"aka":["diminished scale","whole-half scale"]},
+ {"id":"12-edo/blues","tuning":"12-edo","name":"Blues","degrees":[0,3,5,6,7,10],"aka":["minor blues scale"]},
+ {"id":"12-edo/hungarian-minor","tuning":"12-edo","name":"Hungarian minor","degrees":[0,2,3,6,7,8,11],"aka":["Gypsy minor"]},
+ {"id":"12-edo/double-harmonic","tuning":"12-edo","name":"Double harmonic","degrees":[0,1,4,5,7,8,11],"aka":["Byzantine scale","Arabic scale"]}
+]

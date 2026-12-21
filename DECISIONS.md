@@ -1,0 +1,31 @@
+# Decisions
+
+Choices made where the build spec was silent or left an option open. One line each, newest at the bottom of each section.
+
+## Data and math
+
+- **EDO records are generated.** `pipeline/generate-edos.ts` writes all 68 EDO records (5 to 72) into `data/tunings/edo.json`; rerun it only to change the range or the aliases.
+- **Root pitch.** A4 = 440 Hz. In an EDO, step 0 is C4, placed so that A (three best fifths up, octave-reduced) is exactly 440 Hz. This gives 261.63 Hz in 12 EDO and 263.09 Hz in 31 EDO, matching the 31 EDO app.
+- **Root pitch of other tunings.** 12-note tunings rooted on C put their own A on 440 Hz. Tunings whose tonic is named (maqam Bayati on D, Sikah on E half-flat) start at that note's 12-note pitch, with half-flat and koron taken as 50 cents down. Everything else starts at 12-note middle C (261.63 Hz).
+- **Nearest-ratio list.** Every ratio from 1/1 to 2/1 whose odd limit is 15 or less. Ties go to the ratio with the smaller numerator × denominator.
+- **Harmonic errors.** In an EDO, the error of the nearest step to each harmonic. In other tunings, the nearest step measured from the root (step 0), not from every note.
+- **Best fifth and third of non-EDO tunings** are the steps nearest 3/2 and 5/4 above the root. "Similar tunings" uses these with plain Euclidean distance; ties go to the smaller tuning.
+- **Similar tunings may include multiples.** 62 EDO has exactly the same fifth and third as 31 EDO, so it is listed as similar. This is true and kept simple.
+- **Chord matching.** A chord matches when each note, measured from the chord's root, has a step within the chord's tolerance. In non-equal tunings every step is tried as root and the root with the smallest worst error wins. The worst (largest) error is the sort key.
+- **Chord tolerances.** 15 cents, as in the spec's example. The two big chords (otonal hexad, Orwell tetrad) use 20 cents, since they have more notes that must all fit.
+- **Chord in a scale.** A chord is in a scale when, on some scale degree, all its steps (from the tuning's match) are scale degrees.
+- **MOS scales.** For each featured EDO, `data/scales/mos.json` names its main generators. The pipeline makes every MOS of 5 to 12 notes from them, except a MOS with n − 1 notes (the whole tuning minus one note). A MOS that is a mode of a named scale doesn't get its own page; the named scale gets the MOS name (for example "Meantone[7]") and pattern ("5L 2s") as other names.
+- **MOS mode.** A MOS page uses the mode made by stacking the generator upward from the root (the brightest mode for a fifth or a third generator).
+- **Generator names.** MOS pages are named after the temperament family the generator belongs to in that EDO: Meantone (12, 19, 31), Superpyth (17, 22), Pythagorean (41, 53), Mohajira, Magic, Kleismic, Porcupine and Orwell.
+- **Scale count.** Wave 1 has 74 scale pages (49 named and 25 MOS) rather than "about 100". Adding scales is a data change.
+- **Primary parent.** A scale's breadcrumb goes through its smallest direct parent (ties by name), which gives Meantone[19] › Meantone[12] › Major › Pentatonic.
+- **Modes.** Wave 1 shows modes on the scale page (each playable). Diatonic and pentatonic modes get their usual names (Dorian, minor pentatonic and so on). Separate mode pages wait for wave 2.
+- **Note names.** 12 EDO uses C C# D Eb E F F# G Ab A Bb B. 31 EDO uses the app spec's table (‡ = half-sharp, d = half-flat). Other EDOs that have a working diatonic (the hex layout rule applies) use sharps and flats plus ups (^) and downs (v). The spelling with no double sharps, no octave wrap-around and the fewest ups wins. EDOs where the layout rule falls back (5, 7, 8, 10, 13 and others) show step numbers only.
+- **Historical temperaments are stored two ways:** as `cents`, and as the list of tempered fifths that rebuilds those cents. A test checks that they agree, so the site's own math confirms them.
+- **Pythagorean and meantone wolf.** The chain runs from E♭ to G♯, so the wolf fifth is G♯–E♭.
+- **Young's temperament** is Young's second temperament (1799): the six fifths C–G–D–A–E–B–F♯ are each narrowed by 1/6 of a Pythagorean comma.
+- **Maqam data.** Each Arabic maqam has one documented just version on its world page, built from the usual ajnas (tetrachords) with simple ratios. The 24 and 53 EDO scale pages are the nearest steps to that just version, and a test checks this. All maqam, Persian and gamelan records are marked `unverified` until a second source is checked.
+- **Persian dastgah** use the quarter-tone (24-tone, Vaziri-style) positions, with koron taken as 50 cents flat. They are labelled as one documented version.
+- **Slendro and pelog** are single example sets of cents, labelled "one documented example". Real gamelan sets differ.
+- **Thai 7 EDO** is the 7 EDO page, which lists "Thai 7-tone equal tuning" as another name and also appears in the World index. A separate page would be a near copy.
+- **.tun format.** AnaMark v1 with an `[Exact Tuning]` section; MIDI note 60 = step 0. Scale Workshop imports the .scl files (checked by a test with SonicWeave, the library Scale Workshop uses for parsing). Its .tun importer only reads the newer "functional" format, so use the .scl there.

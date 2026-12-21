@@ -1,0 +1,20 @@
+{
+  "$id": "chord",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["id", "name", "ratios", "tolerance_cents", "semitones", "sources"],
+    "properties": {
+      "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+      "name": { "type": "string" },
+      "aka": { "type": "array", "items": { "type": "string" } },
+      "ratios": { "type": "array", "items": { "type": "string", "pattern": "^\\d+/\\d+$" }, "minItems": 2 },
+      "semitones": { "type": "array", "items": { "type": "integer" } },
+      "tolerance_cents": { "type": "number", "exclusiveMinimum": 0 },
+      "summary": { "type": "string" },
+      "status": { "enum": ["unverified", "verified"] },
+      "sources": { "type": "array", "minItems": 1, "items": { "type": "object", "required": ["name", "url"] } }
+    }
+  }
+}

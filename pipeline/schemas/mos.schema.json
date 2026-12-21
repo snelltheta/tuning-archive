@@ -1,0 +1,6 @@
+{
+  "$id": "mos",
+  "type": "array",
+  "items": { "type": "object", "additionalProperties": false, "required": ["tuning", "steps", "name"],
+    "properties": { "tuning": { "type": "string" }, "steps": { "type": "integer", "minimum": 1 }, "name": { "type": "string" } } }
+}

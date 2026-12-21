@@ -1,0 +1,4 @@
+[
+ {"id":"41-edo/major","tuning":"41-edo","name":"Major","degrees":[0,7,14,17,24,31,38],"generator":{"steps":24,"from":-1,"to":5}},
+ {"id":"41-edo/pentatonic","tuning":"41-edo","name":"Pentatonic","degrees":[0,7,14,24,31],"generator":{"steps":24,"from":0,"to":4}}
+]

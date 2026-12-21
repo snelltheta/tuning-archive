@@ -1,0 +1,1368 @@
+[
+ {
+  "id": "5-edo",
+  "kind": "edo",
+  "name": "5 EDO",
+  "aka": [
+   "5-TET",
+   "5 equal temperament",
+   "5-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 5,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/5edo"
+   }
+  ]
+ },
+ {
+  "id": "6-edo",
+  "kind": "edo",
+  "name": "6 EDO",
+  "aka": [
+   "6-TET",
+   "6 equal temperament",
+   "6-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 6,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/6edo"
+   }
+  ]
+ },
+ {
+  "id": "7-edo",
+  "kind": "edo",
+  "name": "7 EDO",
+  "aka": [
+   "7-TET",
+   "7 equal temperament",
+   "7-ET",
+   "Thai 7-tone equal tuning"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 7,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/7edo"
+   }
+  ]
+ },
+ {
+  "id": "8-edo",
+  "kind": "edo",
+  "name": "8 EDO",
+  "aka": [
+   "8-TET",
+   "8 equal temperament",
+   "8-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 8,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/8edo"
+   }
+  ]
+ },
+ {
+  "id": "9-edo",
+  "kind": "edo",
+  "name": "9 EDO",
+  "aka": [
+   "9-TET",
+   "9 equal temperament",
+   "9-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 9,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/9edo"
+   }
+  ]
+ },
+ {
+  "id": "10-edo",
+  "kind": "edo",
+  "name": "10 EDO",
+  "aka": [
+   "10-TET",
+   "10 equal temperament",
+   "10-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 10,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/10edo"
+   }
+  ]
+ },
+ {
+  "id": "11-edo",
+  "kind": "edo",
+  "name": "11 EDO",
+  "aka": [
+   "11-TET",
+   "11 equal temperament",
+   "11-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 11,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/11edo"
+   }
+  ]
+ },
+ {
+  "id": "12-edo",
+  "kind": "edo",
+  "name": "12 EDO",
+  "aka": [
+   "12-TET",
+   "12 equal temperament",
+   "12-ET",
+   "12-tone equal temperament",
+   "standard tuning"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 12,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/12edo"
+   }
+  ]
+ },
+ {
+  "id": "13-edo",
+  "kind": "edo",
+  "name": "13 EDO",
+  "aka": [
+   "13-TET",
+   "13 equal temperament",
+   "13-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 13,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/13edo"
+   }
+  ]
+ },
+ {
+  "id": "14-edo",
+  "kind": "edo",
+  "name": "14 EDO",
+  "aka": [
+   "14-TET",
+   "14 equal temperament",
+   "14-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 14,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/14edo"
+   }
+  ]
+ },
+ {
+  "id": "15-edo",
+  "kind": "edo",
+  "name": "15 EDO",
+  "aka": [
+   "15-TET",
+   "15 equal temperament",
+   "15-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 15,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/15edo"
+   }
+  ]
+ },
+ {
+  "id": "16-edo",
+  "kind": "edo",
+  "name": "16 EDO",
+  "aka": [
+   "16-TET",
+   "16 equal temperament",
+   "16-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 16,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/16edo"
+   }
+  ]
+ },
+ {
+  "id": "17-edo",
+  "kind": "edo",
+  "name": "17 EDO",
+  "aka": [
+   "17-TET",
+   "17 equal temperament",
+   "17-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 17,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/17edo"
+   }
+  ]
+ },
+ {
+  "id": "18-edo",
+  "kind": "edo",
+  "name": "18 EDO",
+  "aka": [
+   "18-TET",
+   "18 equal temperament",
+   "18-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 18,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/18edo"
+   }
+  ]
+ },
+ {
+  "id": "19-edo",
+  "kind": "edo",
+  "name": "19 EDO",
+  "aka": [
+   "19-TET",
+   "19 equal temperament",
+   "19-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 19,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/19edo"
+   }
+  ]
+ },
+ {
+  "id": "20-edo",
+  "kind": "edo",
+  "name": "20 EDO",
+  "aka": [
+   "20-TET",
+   "20 equal temperament",
+   "20-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 20,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/20edo"
+   }
+  ]
+ },
+ {
+  "id": "21-edo",
+  "kind": "edo",
+  "name": "21 EDO",
+  "aka": [
+   "21-TET",
+   "21 equal temperament",
+   "21-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 21,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/21edo"
+   }
+  ]
+ },
+ {
+  "id": "22-edo",
+  "kind": "edo",
+  "name": "22 EDO",
+  "aka": [
+   "22-TET",
+   "22 equal temperament",
+   "22-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 22,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/22edo"
+   }
+  ]
+ },
+ {
+  "id": "23-edo",
+  "kind": "edo",
+  "name": "23 EDO",
+  "aka": [
+   "23-TET",
+   "23 equal temperament",
+   "23-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 23,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/23edo"
+   }
+  ]
+ },
+ {
+  "id": "24-edo",
+  "kind": "edo",
+  "name": "24 EDO",
+  "aka": [
+   "24-TET",
+   "24 equal temperament",
+   "24-ET",
+   "quarter-tone tuning"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 24,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/24edo"
+   }
+  ]
+ },
+ {
+  "id": "25-edo",
+  "kind": "edo",
+  "name": "25 EDO",
+  "aka": [
+   "25-TET",
+   "25 equal temperament",
+   "25-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 25,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/25edo"
+   }
+  ]
+ },
+ {
+  "id": "26-edo",
+  "kind": "edo",
+  "name": "26 EDO",
+  "aka": [
+   "26-TET",
+   "26 equal temperament",
+   "26-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 26,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/26edo"
+   }
+  ]
+ },
+ {
+  "id": "27-edo",
+  "kind": "edo",
+  "name": "27 EDO",
+  "aka": [
+   "27-TET",
+   "27 equal temperament",
+   "27-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 27,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/27edo"
+   }
+  ]
+ },
+ {
+  "id": "28-edo",
+  "kind": "edo",
+  "name": "28 EDO",
+  "aka": [
+   "28-TET",
+   "28 equal temperament",
+   "28-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 28,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/28edo"
+   }
+  ]
+ },
+ {
+  "id": "29-edo",
+  "kind": "edo",
+  "name": "29 EDO",
+  "aka": [
+   "29-TET",
+   "29 equal temperament",
+   "29-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 29,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/29edo"
+   }
+  ]
+ },
+ {
+  "id": "30-edo",
+  "kind": "edo",
+  "name": "30 EDO",
+  "aka": [
+   "30-TET",
+   "30 equal temperament",
+   "30-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 30,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/30edo"
+   }
+  ]
+ },
+ {
+  "id": "31-edo",
+  "kind": "edo",
+  "name": "31 EDO",
+  "aka": [
+   "31-TET",
+   "31 equal temperament",
+   "31-ET",
+   "Huygens' 31-tone tuning"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 31,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/31edo"
+   }
+  ]
+ },
+ {
+  "id": "32-edo",
+  "kind": "edo",
+  "name": "32 EDO",
+  "aka": [
+   "32-TET",
+   "32 equal temperament",
+   "32-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 32,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/32edo"
+   }
+  ]
+ },
+ {
+  "id": "33-edo",
+  "kind": "edo",
+  "name": "33 EDO",
+  "aka": [
+   "33-TET",
+   "33 equal temperament",
+   "33-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 33,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/33edo"
+   }
+  ]
+ },
+ {
+  "id": "34-edo",
+  "kind": "edo",
+  "name": "34 EDO",
+  "aka": [
+   "34-TET",
+   "34 equal temperament",
+   "34-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 34,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/34edo"
+   }
+  ]
+ },
+ {
+  "id": "35-edo",
+  "kind": "edo",
+  "name": "35 EDO",
+  "aka": [
+   "35-TET",
+   "35 equal temperament",
+   "35-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 35,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/35edo"
+   }
+  ]
+ },
+ {
+  "id": "36-edo",
+  "kind": "edo",
+  "name": "36 EDO",
+  "aka": [
+   "36-TET",
+   "36 equal temperament",
+   "36-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 36,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/36edo"
+   }
+  ]
+ },
+ {
+  "id": "37-edo",
+  "kind": "edo",
+  "name": "37 EDO",
+  "aka": [
+   "37-TET",
+   "37 equal temperament",
+   "37-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 37,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/37edo"
+   }
+  ]
+ },
+ {
+  "id": "38-edo",
+  "kind": "edo",
+  "name": "38 EDO",
+  "aka": [
+   "38-TET",
+   "38 equal temperament",
+   "38-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 38,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/38edo"
+   }
+  ]
+ },
+ {
+  "id": "39-edo",
+  "kind": "edo",
+  "name": "39 EDO",
+  "aka": [
+   "39-TET",
+   "39 equal temperament",
+   "39-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 39,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/39edo"
+   }
+  ]
+ },
+ {
+  "id": "40-edo",
+  "kind": "edo",
+  "name": "40 EDO",
+  "aka": [
+   "40-TET",
+   "40 equal temperament",
+   "40-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 40,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/40edo"
+   }
+  ]
+ },
+ {
+  "id": "41-edo",
+  "kind": "edo",
+  "name": "41 EDO",
+  "aka": [
+   "41-TET",
+   "41 equal temperament",
+   "41-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 41,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/41edo"
+   }
+  ]
+ },
+ {
+  "id": "42-edo",
+  "kind": "edo",
+  "name": "42 EDO",
+  "aka": [
+   "42-TET",
+   "42 equal temperament",
+   "42-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 42,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/42edo"
+   }
+  ]
+ },
+ {
+  "id": "43-edo",
+  "kind": "edo",
+  "name": "43 EDO",
+  "aka": [
+   "43-TET",
+   "43 equal temperament",
+   "43-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 43,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/43edo"
+   }
+  ]
+ },
+ {
+  "id": "44-edo",
+  "kind": "edo",
+  "name": "44 EDO",
+  "aka": [
+   "44-TET",
+   "44 equal temperament",
+   "44-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 44,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/44edo"
+   }
+  ]
+ },
+ {
+  "id": "45-edo",
+  "kind": "edo",
+  "name": "45 EDO",
+  "aka": [
+   "45-TET",
+   "45 equal temperament",
+   "45-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 45,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/45edo"
+   }
+  ]
+ },
+ {
+  "id": "46-edo",
+  "kind": "edo",
+  "name": "46 EDO",
+  "aka": [
+   "46-TET",
+   "46 equal temperament",
+   "46-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 46,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/46edo"
+   }
+  ]
+ },
+ {
+  "id": "47-edo",
+  "kind": "edo",
+  "name": "47 EDO",
+  "aka": [
+   "47-TET",
+   "47 equal temperament",
+   "47-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 47,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/47edo"
+   }
+  ]
+ },
+ {
+  "id": "48-edo",
+  "kind": "edo",
+  "name": "48 EDO",
+  "aka": [
+   "48-TET",
+   "48 equal temperament",
+   "48-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 48,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/48edo"
+   }
+  ]
+ },
+ {
+  "id": "49-edo",
+  "kind": "edo",
+  "name": "49 EDO",
+  "aka": [
+   "49-TET",
+   "49 equal temperament",
+   "49-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 49,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/49edo"
+   }
+  ]
+ },
+ {
+  "id": "50-edo",
+  "kind": "edo",
+  "name": "50 EDO",
+  "aka": [
+   "50-TET",
+   "50 equal temperament",
+   "50-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 50,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/50edo"
+   }
+  ]
+ },
+ {
+  "id": "51-edo",
+  "kind": "edo",
+  "name": "51 EDO",
+  "aka": [
+   "51-TET",
+   "51 equal temperament",
+   "51-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 51,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/51edo"
+   }
+  ]
+ },
+ {
+  "id": "52-edo",
+  "kind": "edo",
+  "name": "52 EDO",
+  "aka": [
+   "52-TET",
+   "52 equal temperament",
+   "52-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 52,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/52edo"
+   }
+  ]
+ },
+ {
+  "id": "53-edo",
+  "kind": "edo",
+  "name": "53 EDO",
+  "aka": [
+   "53-TET",
+   "53 equal temperament",
+   "53-ET",
+   "Mercator's 53"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 53,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/53edo"
+   }
+  ]
+ },
+ {
+  "id": "54-edo",
+  "kind": "edo",
+  "name": "54 EDO",
+  "aka": [
+   "54-TET",
+   "54 equal temperament",
+   "54-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 54,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/54edo"
+   }
+  ]
+ },
+ {
+  "id": "55-edo",
+  "kind": "edo",
+  "name": "55 EDO",
+  "aka": [
+   "55-TET",
+   "55 equal temperament",
+   "55-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 55,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/55edo"
+   }
+  ]
+ },
+ {
+  "id": "56-edo",
+  "kind": "edo",
+  "name": "56 EDO",
+  "aka": [
+   "56-TET",
+   "56 equal temperament",
+   "56-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 56,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/56edo"
+   }
+  ]
+ },
+ {
+  "id": "57-edo",
+  "kind": "edo",
+  "name": "57 EDO",
+  "aka": [
+   "57-TET",
+   "57 equal temperament",
+   "57-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 57,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/57edo"
+   }
+  ]
+ },
+ {
+  "id": "58-edo",
+  "kind": "edo",
+  "name": "58 EDO",
+  "aka": [
+   "58-TET",
+   "58 equal temperament",
+   "58-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 58,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/58edo"
+   }
+  ]
+ },
+ {
+  "id": "59-edo",
+  "kind": "edo",
+  "name": "59 EDO",
+  "aka": [
+   "59-TET",
+   "59 equal temperament",
+   "59-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 59,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/59edo"
+   }
+  ]
+ },
+ {
+  "id": "60-edo",
+  "kind": "edo",
+  "name": "60 EDO",
+  "aka": [
+   "60-TET",
+   "60 equal temperament",
+   "60-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 60,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/60edo"
+   }
+  ]
+ },
+ {
+  "id": "61-edo",
+  "kind": "edo",
+  "name": "61 EDO",
+  "aka": [
+   "61-TET",
+   "61 equal temperament",
+   "61-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 61,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/61edo"
+   }
+  ]
+ },
+ {
+  "id": "62-edo",
+  "kind": "edo",
+  "name": "62 EDO",
+  "aka": [
+   "62-TET",
+   "62 equal temperament",
+   "62-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 62,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/62edo"
+   }
+  ]
+ },
+ {
+  "id": "63-edo",
+  "kind": "edo",
+  "name": "63 EDO",
+  "aka": [
+   "63-TET",
+   "63 equal temperament",
+   "63-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 63,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/63edo"
+   }
+  ]
+ },
+ {
+  "id": "64-edo",
+  "kind": "edo",
+  "name": "64 EDO",
+  "aka": [
+   "64-TET",
+   "64 equal temperament",
+   "64-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 64,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/64edo"
+   }
+  ]
+ },
+ {
+  "id": "65-edo",
+  "kind": "edo",
+  "name": "65 EDO",
+  "aka": [
+   "65-TET",
+   "65 equal temperament",
+   "65-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 65,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/65edo"
+   }
+  ]
+ },
+ {
+  "id": "66-edo",
+  "kind": "edo",
+  "name": "66 EDO",
+  "aka": [
+   "66-TET",
+   "66 equal temperament",
+   "66-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 66,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/66edo"
+   }
+  ]
+ },
+ {
+  "id": "67-edo",
+  "kind": "edo",
+  "name": "67 EDO",
+  "aka": [
+   "67-TET",
+   "67 equal temperament",
+   "67-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 67,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/67edo"
+   }
+  ]
+ },
+ {
+  "id": "68-edo",
+  "kind": "edo",
+  "name": "68 EDO",
+  "aka": [
+   "68-TET",
+   "68 equal temperament",
+   "68-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 68,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/68edo"
+   }
+  ]
+ },
+ {
+  "id": "69-edo",
+  "kind": "edo",
+  "name": "69 EDO",
+  "aka": [
+   "69-TET",
+   "69 equal temperament",
+   "69-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 69,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/69edo"
+   }
+  ]
+ },
+ {
+  "id": "70-edo",
+  "kind": "edo",
+  "name": "70 EDO",
+  "aka": [
+   "70-TET",
+   "70 equal temperament",
+   "70-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 70,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/70edo"
+   }
+  ]
+ },
+ {
+  "id": "71-edo",
+  "kind": "edo",
+  "name": "71 EDO",
+  "aka": [
+   "71-TET",
+   "71 equal temperament",
+   "71-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 71,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/71edo"
+   }
+  ]
+ },
+ {
+  "id": "72-edo",
+  "kind": "edo",
+  "name": "72 EDO",
+  "aka": [
+   "72-TET",
+   "72 equal temperament",
+   "72-ET"
+  ],
+  "period": {
+   "ratio": "2/1"
+  },
+  "divisions": 72,
+  "sources": [
+   {
+    "name": "Xenharmonic Wiki",
+    "url": "https://en.xen.wiki/w/72edo"
+   }
+  ]
+ }
+]

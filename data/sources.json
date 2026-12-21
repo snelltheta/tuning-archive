@@ -1,0 +1,8 @@
+[
+ {"id":"computed","name":"Computed by Tuning Archive","url":"https://tuningarchive.com/about/","licence":"Ours","use":"Main source of numbers on every page"},
+ {"id":"xen-wiki","name":"Xenharmonic Wiki","url":"https://en.xen.wiki/w/Xenharmonic_Wiki:License","licence":"CC BY-NC-SA 4.0","use":"Facts only (names, step patterns). Never copy sentences, tables or images. Credit and link."},
+ {"id":"scale-omnibus","name":"The Scale Omnibus data (Francesco Balena)","url":"https://github.com/ioanszilagyi/scale_omnibus","licence":"CC BY 3.0","use":"Names and aliases for 12-note scales and modes, credited on each page that uses it. Not imported in wave 1."},
+ {"id":"wikipedia","name":"Wikipedia","url":"https://en.wikipedia.org/","licence":"CC BY-SA 4.0","use":"Facts to check against; no copied text"},
+ {"id":"maqamworld","name":"Maqam World","url":"https://www.maqamworld.com/","licence":"All rights reserved","use":"Facts only: which ajnas make up each maqam. No copied text."},
+ {"id":"scala","name":"Scala scale archive","url":"https://en.wikipedia.org/wiki/Scala_(software)","licence":"No licence stated","use":"Wave 3 only, after Steve has asked the maintainer. No import until then."}
+]

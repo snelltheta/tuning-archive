@@ -1,0 +1,1 @@
+{ "$id": "sources", "type": "array", "items": { "type": "object", "required": ["id", "name", "url", "licence", "use"] } }

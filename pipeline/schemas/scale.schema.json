@@ -1,0 +1,21 @@
+{
+  "$id": "scale",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["id", "tuning", "name", "degrees"],
+    "properties": {
+      "id": { "type": "string", "pattern": "^[a-z0-9-]+/[a-z0-9]+(-[a-z0-9]+)*$" },
+      "tuning": { "type": "string" },
+      "name": { "type": "string" },
+      "aka": { "type": "array", "items": { "type": "string" } },
+      "degrees": { "type": "array", "items": { "type": "integer", "minimum": 0 }, "minItems": 2 },
+      "generator": { "type": "object", "required": ["steps", "from", "to"], "additionalProperties": false, "properties": { "steps": { "type": "integer" }, "from": { "type": "integer" }, "to": { "type": "integer" } } },
+      "approximates": { "type": "string" },
+      "related": { "type": "array", "items": { "type": "string" } },
+      "status": { "enum": ["unverified", "verified"] },
+      "sources": { "type": "array", "items": { "type": "object", "required": ["name", "url"] } }
+    }
+  }
+}
