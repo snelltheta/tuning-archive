@@ -525,14 +525,14 @@
  {
   "id": "slendro",
   "kind": "world",
-  "name": "Slendro (one documented example)",
+  "name": "Slendro (average of 30 gamelans)",
   "aka": [
    "Slendro",
    "Javanese slendro",
    "salendro"
   ],
   "rootName": "1 (ji)",
-  "summary": "A five-note Javanese gamelan tuning with nearly equal steps; this is one example set, not a standard.",
+  "summary": "A five-note Javanese gamelan tuning with nearly equal steps, shown as the average of 30 measured gamelans.",
   "period": {
    "ratio": "2/1"
   },
@@ -554,31 +554,34 @@
    {
     "name": "Wikipedia: Slendro",
     "url": "https://en.wikipedia.org/wiki/Slendro"
+   },
+   {
+    "name": "Scala scale archive, Huygens-Fokker Foundation",
+    "url": "https://www.huygens-fokker.org/docs/scales.zip"
    }
-  ],
-  "status": "unverified"
+  ]
  },
  {
   "id": "pelog",
   "kind": "world",
-  "name": "Pelog (one documented example)",
+  "name": "Pelog (Kunst average)",
   "aka": [
    "Pelog",
    "Javanese pelog"
   ],
   "rootName": "1 (ji)",
-  "summary": "A seven-note Javanese gamelan tuning with small and large steps; this is one example set, not a standard.",
+  "summary": "A seven-note Javanese gamelan tuning with small and large steps, shown as Jaap Kunst's average of 39 gamelans.",
   "period": {
    "ratio": "2/1"
   },
   "cents": [
    0,
    120,
-   258,
-   539,
-   675,
+   270,
+   540,
+   670,
    785,
-   943
+   950
   ],
   "noteNames": [
    "ji (1)",
@@ -593,9 +596,12 @@
    {
     "name": "Wikipedia: Pelog",
     "url": "https://en.wikipedia.org/wiki/Pelog"
+   },
+   {
+    "name": "Scala scale archive, Huygens-Fokker Foundation",
+    "url": "https://www.huygens-fokker.org/docs/scales.zip"
    }
-  ],
-  "status": "unverified"
+  ]
  },
  {
   "id": "shruti-22",

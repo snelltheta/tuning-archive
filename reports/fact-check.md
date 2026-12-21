@@ -33,3 +33,30 @@ Every intro was checked claim by claim: names, dates, people, history, and inter
 | ptolemy-intense-diatonic | Ratios confirmed. Ptolemy in Alexandria, 2nd century AD. | Added that it is one of several diatonic tunings Ptolemy gave. "Greek scholar" changed to "scholar" (Wikipedia calls him Greco-Roman). |
 | harmonic-series-8-16 | Ratios match harm8.scl. | **Instrument claim fixed.** A bugle doesn't reach harmonics 8–15 in normal use; now says natural horn or natural trumpet in the high register. |
 | partch-43 | Ratios match partch_43.scl. Dates and Genesis of a Music confirmed. | **Number was wrong.** "Smallest steps about 22 cents" changed to "steps from about 14 to 39 cents". |
+
+## World tunings
+
+Each maqam's structure (which ajnas it is built from, and on which degree) was checked against its own Maqam World page, which is now cited. The exact just ratios used for maqams are one possible reading; the maqams stay marked unverified for that reason, as players tune by ear.
+
+| Page | Result | Corrected |
+| --- | --- | --- |
+| maqam-rast | Main maqam of its family, confirmed. Ratios match rast_11-limit.scl. | None. |
+| maqam-bayati | Ajnas confirmed. | **Wrong degree.** The upper part starts on the 4th note (Nahawand or Rast), not the 5th. Removed an unsourced "folk song and religious chant" claim. |
+| maqam-saba | Ajnas confirmed, including that the octave is not reached (Db in place of D). | Added the Hijaz shape on the 3rd note. |
+| maqam-hijaz | Ajnas confirmed. Gap 274.6 cents. | "About 274" changed to "about 275" (it rounds to 275). Removed an unsourced list of other traditions. |
+| maqam-sikah | Ajnas confirmed. | **Wrong claim.** "Important in Egyptian and Iraqi music" removed; Maqam World calls Maqam Sikah a rare member of its family. |
+| maqam-nahawand | Ajnas confirmed (Hijaz up, Kurd down). | Removed an unsourced "film music" claim. |
+| maqam-ajam | Ajnas and B♭ tonic confirmed. | None. |
+| maqam-kurd | Ajnas confirmed. | Removed an unsourced claim about Kurdish music and pop. |
+| maqam-huzam | Confirmed as the most common maqam of the Sikah family. | Replaced an unsourced "appears with Sikah in Egyptian music" with its ajnas. |
+| maqam-jiharkah | Tonic F and the upper Rast shape confirmed. | **Wrong family.** It isn't in the Ajam family; Maqam World says it belongs to no family. |
+| maqam-nikriz | Ajnas confirmed. | **Incomplete steps.** The upper part is a whole tone, a semitone *and* a whole tone (Jins Nahawand). |
+| maqam-hijazkar | Notes confirmed. | Added Maqam World's analysis (Hijaz on the tonic, Nikriz on the 4th). |
+| maqam-suznak | Ajnas confirmed. | None. |
+| maqam-nawa-athar | Ajnas confirmed. | None. |
+| maqam-athar-kurd | Ajnas confirmed. | Added that it is rare and probably a 20th-century development. |
+| dastgah-shur, -segah, -chahargah, -homayun | The seven dastgahs, and Bayat-e Esfahan as part of Homayun, confirmed (Wikipedia: Dastgah). | "Avaz-e Esfahan" renamed "Bayat-e Esfahan", as the source has it. The 24-tone grid stays a simplification and these stay unverified. |
+| slendro | Cents match slendro_av.scl: the average of 30 measured gamelans (Surjodiningrat et al., 1993). | "One documented example" now says what it is; page renamed "Slendro (average of 30 gamelans)". Now verified. |
+| pelog | The old cents (0, 120, 258, 539, 675, 785, 943) matched no source found. | **Data replaced** with Jaap Kunst's normalised average of 39 Javanese gamelans (0, 120, 270, 540, 670, 785, 950), from pelog_av.scl. Step range in the text updated. Now verified. |
+| shruti-22 | Ratios match indian.scl. Natya Shastra's 22 shruti confirmed. | **Wrong example.** 16/15 and 10/9 aren't a pair; it is 256/243 and 16/15. Sa and Pa have only one version each. |
+| chinese-pentatonic | Ratios match chin_5.scl. | None. The sanfen sunyi method is from memory: the Wikipedia pages fetched don't describe it. **Unverified.** |

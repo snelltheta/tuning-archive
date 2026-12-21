@@ -104,7 +104,7 @@
   "date": "2026-12-21"
  },
  "/chords/power-chord/": {
-  "hash": "4c51843c9b06b8f1",
+  "hash": "205e935ae8840fde",
   "date": "2026-12-21"
  },
  "/chords/quartal-triad/": {
@@ -148,7 +148,7 @@
   "date": "2026-12-21"
  },
  "/compare/": {
-  "hash": "b6ecf70f59d2dc9b",
+  "hash": "1fe4292851abbd5b",
   "date": "2026-12-21"
  },
  "/edo/": {
@@ -696,7 +696,7 @@
   "date": "2026-12-21"
  },
  "/edo/5/": {
-  "hash": "ee1c3b629d614c07",
+  "hash": "9b4c0a5585cfefbe",
   "date": "2026-12-21"
  },
  "/edo/50/": {
@@ -880,7 +880,7 @@
   "date": "2026-12-21"
  },
  "/edo/8/": {
-  "hash": "e295d5e847ef3c16",
+  "hash": "67c5e8b1fabc30e6",
   "date": "2026-12-21"
  },
  "/edo/9/": {
@@ -968,7 +968,7 @@
   "date": "2026-12-21"
  },
  "/keyboard/": {
-  "hash": "a7141eaf216b5911",
+  "hash": "ce7eff8c6a3cb9b2",
   "date": "2026-12-21"
  },
  "/learn/": {
@@ -1028,99 +1028,99 @@
   "date": "2026-12-21"
  },
  "/world/": {
-  "hash": "7a15d38d06108e24",
+  "hash": "3199a4207d69b0c6",
   "date": "2026-12-21"
  },
  "/world/chinese-pentatonic/": {
-  "hash": "99874d0f48d444a1",
+  "hash": "50ffd16bcb60c198",
   "date": "2026-12-21"
  },
  "/world/dastgah-chahargah/": {
-  "hash": "57b37be3c5b61d21",
+  "hash": "4dd7d40d18595e0e",
   "date": "2026-12-21"
  },
  "/world/dastgah-homayun/": {
-  "hash": "8a9a41468d454d7c",
+  "hash": "85b72c9e0d7b869a",
   "date": "2026-12-21"
  },
  "/world/dastgah-segah/": {
-  "hash": "da02757e842f3f09",
+  "hash": "737426618a69b602",
   "date": "2026-12-21"
  },
  "/world/dastgah-shur/": {
-  "hash": "bb677bdd5cbd7e81",
+  "hash": "154f197290c8a2b2",
   "date": "2026-12-21"
  },
  "/world/maqam-ajam/": {
-  "hash": "20bd5f10b8159951",
+  "hash": "f324d7bae4a680b5",
   "date": "2026-12-21"
  },
  "/world/maqam-athar-kurd/": {
-  "hash": "f455feeee625250e",
+  "hash": "2db32d2abe07e85b",
   "date": "2026-12-21"
  },
  "/world/maqam-bayati/": {
-  "hash": "97a6fbe1872d6612",
+  "hash": "4454cc86e4fe7be1",
   "date": "2026-12-21"
  },
  "/world/maqam-hijaz/": {
-  "hash": "3819776e22ca6a84",
+  "hash": "5000e4e8f01de2bd",
   "date": "2026-12-21"
  },
  "/world/maqam-hijazkar/": {
-  "hash": "8dd8fe32f6627439",
+  "hash": "5b0c137b477a6c80",
   "date": "2026-12-21"
  },
  "/world/maqam-huzam/": {
-  "hash": "9a28ceb342b69f49",
+  "hash": "53565f6767a34aed",
   "date": "2026-12-21"
  },
  "/world/maqam-jiharkah/": {
-  "hash": "5c4f65ad1f5acb00",
+  "hash": "181ca0467e68f35b",
   "date": "2026-12-21"
  },
  "/world/maqam-kurd/": {
-  "hash": "221152cbcab4b194",
+  "hash": "06c5dfc26e15691a",
   "date": "2026-12-21"
  },
  "/world/maqam-nahawand/": {
-  "hash": "6366fb3a8e703e96",
+  "hash": "9cfdb8a947a71e61",
   "date": "2026-12-21"
  },
  "/world/maqam-nawa-athar/": {
-  "hash": "f2910082e7979b2f",
+  "hash": "1b9e33b957c8c1c8",
   "date": "2026-12-21"
  },
  "/world/maqam-nikriz/": {
-  "hash": "c12afd86fcbc63db",
+  "hash": "e8105cdb8e01c7dd",
   "date": "2026-12-21"
  },
  "/world/maqam-rast/": {
-  "hash": "760f8ea286e66aac",
+  "hash": "e24bdd75af5542cc",
   "date": "2026-12-21"
  },
  "/world/maqam-saba/": {
-  "hash": "43c3e6f0686b775f",
+  "hash": "fb3aa5544c9a7d8e",
   "date": "2026-12-21"
  },
  "/world/maqam-sikah/": {
-  "hash": "e4886201cd9c07c8",
+  "hash": "cd0c01a6a9942086",
   "date": "2026-12-21"
  },
  "/world/maqam-suznak/": {
-  "hash": "d547367860d8deac",
+  "hash": "2a5918518919fc2c",
   "date": "2026-12-21"
  },
  "/world/pelog/": {
-  "hash": "0e9de05ff64732b5",
+  "hash": "eaf419ee2ca2b089",
   "date": "2026-12-21"
  },
  "/world/shruti-22/": {
-  "hash": "89004077f41704a0",
+  "hash": "c9a6eb0480051b7f",
   "date": "2026-12-21"
  },
  "/world/slendro/": {
-  "hash": "aee54465e5d6dc83",
+  "hash": "c9870a144df0d732",
   "date": "2026-12-21"
  }
 }

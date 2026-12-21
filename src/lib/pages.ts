@@ -27,6 +27,7 @@ export const TITLE_NAMES: Record<string, string> = {
   '31-edo/subharmonic-16-8': 'Undertone scale',
   'dominant-seventh-5-limit': '5-limit dominant 7th',
   'half-diminished-5-limit': '5-limit half-diminished 7th',
+  slendro: 'Slendro, 30-gamelan average',
 };
 
 export function tuningTitle(t: DTuning): string {
