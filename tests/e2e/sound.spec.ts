@@ -90,29 +90,41 @@ test('the last note does not ring on under the next one', async ({ page }) => {
   expect(voices).toEqual([269]); // only the new note (one step of 31 EDO above C4) is still sounding
 });
 
-test('compare is only offered where notes match one to one', async ({ page }) => {
+test('no compare in the Play bar; each chord in the list compares with its 12-note version', async ({ page }) => {
   await page.goto('/edo/31/');
-  await expect(page.locator('tuning-player button[data-compare-btn]')).toHaveCount(0);
-  await page.goto('/historical/werckmeister-3/');
-  await page.locator('tuning-player button[data-compare-btn]').click();
-  const status = page.locator('tuning-player [data-status]');
-  await expect(status).toHaveText('1 of 2: Werckmeister III');
-  // The 12 notes go up one at a time: never two held at once.
-  await expect.poll(() => page.evaluate(() => (window as any).__notes.filter((n: any) => n.on).length)).toBe(3);
-  expect(await page.evaluate(() => (window as any).__taSynth.activeVoices)).toBe(1);
-  await expect(status).toHaveText('2 of 2: 12-note equal tuning', { timeout: 6000 });
-  await expect(status).toHaveText('', { timeout: 7000 });
-  const ons: number[] = await page.evaluate(() => (window as any).__notes.filter((n: any) => n.on).map((n: any) => n.freq));
-  expect(ons.length).toBe(26);
-  const root = ons[0];
-  ons.slice(13).forEach((f, i) => expect(f).toBeCloseTo(root * 2 ** (i / 12), 1)); // same keys, equal steps
+  await expect(page.locator('tuning-player button')).toHaveCount(1); // Play only
+  const btn = page.getByRole('button', { name: 'Compare Major triad in 31 EDO with 12-note' });
+  const label = await btn.textContent();
+  // Note how many notes are held each time one starts.
+  await page.evaluate(() => {
+    (window as any).__held = [];
+    window.addEventListener('ta-note', (e: any) => e.detail.on && (window as any).__held.push((window as any).__taSynth.activeVoices));
+  });
+  await btn.click();
+  await expect(btn).toHaveText('1 of 2: 31 EDO');
+  await expect(btn).toHaveText('2 of 2: 12-note', { timeout: 4000 });
+  await expect(btn).toHaveText(label!, { timeout: 6000 });
+  const ons = await page.evaluate(() => (window as any).__notes.filter((n: any) => n.on).map((n: any) => Math.round(n.freq)));
+  expect(ons).toEqual([263, 329, 393, 263, 329, 393, 263, 331, 394, 263, 331, 394]);
+  // Each chord one note at a time (one held), then together (up to three held).
+  expect(await page.evaluate(() => (window as any).__held)).toEqual([1, 1, 1, 1, 2, 3, 1, 1, 1, 1, 2, 3]);
 });
 
-test('chord pages compare the just chord note by note, then together, then the 12-note one', async ({ page }) => {
-  await page.goto('/chords/major-triad/');
-  await page.locator('tuning-player button[data-compare-btn]').click();
-  await expect(page.locator('tuning-player [data-status]')).toHaveText('1 of 2: Just version');
-  await expect.poll(() => page.evaluate(() => (window as any).__notes.filter((n: any) => n.on).length)).toBe(2);
-  expect(await page.evaluate(() => (window as any).__taSynth.activeVoices)).toBe(1);
-  await expect.poll(() => page.evaluate(() => (window as any).__taSynth.activeVoices), { timeout: 3000 }).toBe(3);
-})
+test('every chord a tuning lists can be compared, not just the major triad', async ({ page }) => {
+  await page.goto('/edo/31/');
+  const rows = page.locator('li:has(button[data-play-notes][aria-label^="Play "])');
+  expect(await rows.count()).toBeGreaterThan(3);
+  expect(await page.locator('li button[data-compare-a]').count()).toBe(await rows.count());
+  await page.goto('/edo/12/');
+  await expect(page.locator('button[data-compare-a]')).toHaveCount(0); // 12 EDO is the 12-note version
+});
+
+test('scale pages compare the scale under the intervals table', async ({ page }) => {
+  await page.goto('/edo/31/major/');
+  const btn = page.locator('button[data-compare-mode="scale"]');
+  await btn.click();
+  await expect(btn).toHaveText('1 of 2: Major');
+  // Playing something else puts the label back.
+  await page.locator('tuning-player button[data-play]').click();
+  await expect(btn).toHaveText('▶ Scale, then its nearest 12-note version');
+});

@@ -4,6 +4,7 @@ import PageTop from '../../../components/PageTop.astro';
 import About from '../../../components/About.astro';
 import LinkList from '../../../components/LinkList.astro';
 import References from '../../../components/References.astro';
+import CompareButton from '../../../components/CompareButton.astro';
 import { chords, tuning, scale } from '../../../lib/data';
 import { chordTitle, describe, HOME, familyCrumb } from '../../../lib/pages';
 import { fmtCents, fmtErr } from '../../../lib/format';
@@ -26,15 +27,12 @@ const scaleItems = c.scales.map((x) => scale(x.id)).sort((a, b) => tuning(a.tuni
     aka={c.aka}
     notes={c.justFreqs}
     mode="chord"
-    compare={c.twelveFreqs}
-    compareMode="chord"
-    compareName="Just version"
     kbTuning={kbT}
     lit={kbMatch ? kbMatch.steps.map((s) => s % kbT.size) : []}
     ring={kbMatch?.steps}
     kbNote={kbMatch ? `The keyboard shows the chord in <a href="${kbT.url}" data-link-type="sideways">${kbT.name}</a>, ringed.` : undefined}
   />
-  <p class="aka">Play sounds the just version; Compare plays it one note at a time and then together, then does the same for the 12-note version.</p>
+  <p class="aka">Play sounds the just version. The 12-note version is in the table below.</p>
 
   <h2>Just and 12-note versions side by side</h2>
   {c.unverified && <p class="note"><span class="unverified">unverified</span> This chord's definition comes from one source.</p>}
@@ -50,7 +48,8 @@ const scaleItems = c.scales.map((x) => scale(x.id)).sort((a, b) => tuning(a.tuni
   </div>
   <p>
     <button type="button" class="btn btn-small" data-play-notes={JSON.stringify(c.justFreqs)} data-play-label="play_chord">▶ Just version</button>{' '}
-    <button type="button" class="btn btn-small" data-play-notes={JSON.stringify(c.twelveFreqs)} data-play-label="play_chord">▶ 12-note version</button>
+    <button type="button" class="btn btn-small" data-play-notes={JSON.stringify(c.twelveFreqs)} data-play-label="play_chord">▶ 12-note version</button>{' '}
+    <CompareButton a={c.justFreqs} b={c.twelveFreqs} name="Just" label="▶ One then the other" ariaLabel="Play the just version, then the 12-note version, each one note at a time and then together" />
   </p>
 
   <About id={c.id} heading="How it sounds and where it's used" observations={c.observations} />

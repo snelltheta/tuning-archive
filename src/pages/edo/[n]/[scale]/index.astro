@@ -5,6 +5,7 @@ import About from '../../../../components/About.astro';
 import LinkList from '../../../../components/LinkList.astro';
 import References from '../../../../components/References.astro';
 import Downloads from '../../../../components/Downloads.astro';
+import CompareButton from '../../../../components/CompareButton.astro';
 import { scales, scale, tuning, chord } from '../../../../lib/data';
 import { scaleTitle, scaleCrumbs, scaleSentence, describe, fileName } from '../../../../lib/pages';
 import { fmtCents, fmtErr, round2 } from '../../../../lib/format';
@@ -33,13 +34,12 @@ const chordItems = s.chords.map((m) => {
   const c = chord(m.id);
   const r = m.roots[0];
   const freqs = m.steps.map((x) => round2(t.rootHz * 2 ** ((r + x) * (t.periodCents / t.size) / 1200)));
-  return { c, m, freqs };
+  return { c, m, freqs, twelve: c.semitones.map((x) => round2(freqs[0] * 2 ** (x / 12))) };
 });
 const nameOf = (step: number) => t.steps[((step % t.size) + t.size) % t.size].name ?? String(step);
 ---
 <Base title={scaleTitle(s)} description={describe(sentence)} path={s.url} crumbs={scaleCrumbs(s)} pageId={s.id} family="edo" pageType="scale" contentId={s.id}>
-  <PageTop name={`${s.name} in ${t.name}`} sentence={sentence} aka={s.aka} notes={notes} mode="scale" compare={compare} compareMode="scale" kbTuning={t} lit={s.degrees} appTuning={t.id} />
-  {compare && <p class="aka">Compare plays the scale, then its nearest 12-note version.</p>}
+  <PageTop name={`${s.name} in ${t.name}`} sentence={sentence} aka={s.aka} notes={notes} mode="scale" kbTuning={t} lit={s.degrees} appTuning={t.id} />
 
   <About id={s.id} heading="About this scale" observations={s.observations} />
 
@@ -63,6 +63,7 @@ const nameOf = (step: number) => t.steps[((step % t.size) + t.size) % t.size].na
       </tbody>
     </table>
   </div>
+  {compare && <p><CompareButton a={notes} b={compare} name={s.name} mode="scale" label="▶ Scale, then its nearest 12-note version" /></p>}
   {svg && <><h3>On the staff</h3><div class="notation" set:html={svg} /><p class="aka">{t.size === 31 ? '‡ is a half-sharp and d a half-flat.' : t.size === 24 ? 'Quarter-tone sharps and flats mark the in-between notes.' : 'Arrows mark ups and downs: one step of the EDO above or below the written note.'}</p></>}
 
   <h2>Modes</h2>
@@ -80,9 +81,10 @@ const nameOf = (step: number) => t.steps[((step % t.size) + t.size) % t.size].na
   {chordItems.length ? (
     <>
       <ul class="links">
-        {chordItems.slice(0, 12).map(({ c, m, freqs }) => (
+        {chordItems.slice(0, 12).map(({ c, m, freqs, twelve }) => (
           <li>
             <button type="button" class="btn btn-small" data-play-notes={JSON.stringify(freqs)} data-play-label="play_chord" aria-label={`Play ${c.name}`}>▶</button>{' '}
+            {t.size !== 12 && <><CompareButton a={freqs} b={twelve} name={t.name} ariaLabel={`Compare ${c.name} in ${t.name} with 12-note`} />{' '}</>}
             <a href={c.url} data-link-type="chord">{c.name}</a> · on {m.roots.map(nameOf).join(', ')}
           </li>
         ))}

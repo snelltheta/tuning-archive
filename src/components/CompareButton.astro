@@ -1,0 +1,22 @@
+---
+// A small button that plays one set of notes, then their 12-note version (wired in client/player.ts).
+// mode "broken" plays a chord one note at a time and then together; "scale" plays the notes going up.
+interface Props {
+  a: number[];
+  b: number[];
+  name: string;
+  mode?: 'broken' | 'scale';
+  label?: string;
+  ariaLabel?: string;
+}
+const { a, b, name, mode = 'broken', label = '▶ vs 12-note', ariaLabel } = Astro.props;
+---
+<button
+  type="button"
+  class="btn btn-small"
+  data-compare-a={JSON.stringify(a)}
+  data-compare-b={JSON.stringify(b)}
+  data-compare-name={name}
+  data-compare-mode={mode}
+  aria-label={ariaLabel}
+>{label}</button>

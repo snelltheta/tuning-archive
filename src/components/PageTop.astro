@@ -10,22 +10,18 @@ interface Props {
   aka: string[];
   notes: number[];
   mode: 'scale' | 'chord';
-  compare?: number[] | null;
-  compareMode?: 'scale' | 'chord';
   kbTuning: DTuning;
   lit?: number[];
   ring?: number[];
   kbNote?: string;
   appTuning?: string;
-  /** What Compare calls the page's own notes; the page name if not given. */
-  compareName?: string;
 }
 const p = Astro.props;
 ---
 <h1>{p.name}</h1>
 <p class="lede">{p.sentence}</p>
 {p.aka.length > 0 && <p class="aka">Also called: {p.aka.join(', ')}</p>}
-<Player notes={p.notes} mode={p.mode} compare={p.compare} compareMode={p.compareMode} compareName={p.compareName ?? p.name} />
+<Player notes={p.notes} mode={p.mode} />
 <Keyboard tuning={p.kbTuning} lit={p.lit} ring={p.ring} />
 {p.kbNote && <p class="aka" set:html={p.kbNote} />}
 <AppCard tuningId={p.appTuning} />

@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import HubIntro from '../../components/HubIntro.astro';
 import Player from '../../components/Player.astro';
+import CompareButton from '../../components/CompareButton.astro';
 import { chords, chord } from '../../lib/data';
 import { HOME, familyCrumb, withSuffix } from '../../lib/pages';
 const demo = chord('harmonic-seventh');
@@ -9,8 +10,9 @@ const demo = chord('harmonic-seventh');
 <Base title={withSuffix('Chords in every tuning: just, 12-note and beyond')} description="25 chords, from the major triad to the 4:5:6:7:9:11 otonal chord, matched in every tuning on the site. Play it free in your browser." path="/chords/" crumbs={[HOME, familyCrumb('chords')]} pageId="hubs/chords" family="chords" pageType="hub" contentId="hubs/chords">
   <h1>Chords</h1>
   <HubIntro id="chords" />
-  <p>Hear one: the harmonic seventh chord, then its 12-note version.</p>
-  <Player notes={demo.justFreqs} mode="chord" compare={demo.twelveFreqs} compareMode="chord" compareName="Just version" />
+  <p>Hear one: the harmonic seventh chord.</p>
+  <Player notes={demo.justFreqs} mode="chord" />
+  <p>And its 12-note version after it: <CompareButton a={demo.justFreqs} b={demo.twelveFreqs} name="Just" label="▶ Just, then 12-note" /></p>
   <h2>All {chords.length} chords</h2>
   <div class="table-scroll">
     <table data-sortable>

@@ -25,7 +25,7 @@ test('play, key, download, midi_on and app events', async ({ page }) => {
   await page.goto('/edo/31/');
   await page.locator('tuning-player button[data-play]').click();
   await expect.poll(async () => (await last(page, 'play'))?.path).toBe('play?page=31-edo&family=edo&button=play');
-  await expect(page.locator('tuning-player button[data-compare-btn]')).toHaveCount(0); // 31 notes: no 12-note match
+  await expect(page.locator('tuning-player button[data-compare-btn]')).toHaveCount(0); // compare sits with the chords now
 
   await page.locator('tuning-keyboard').first().scrollIntoViewIfNeeded();
   await pointer(page, 'pointerdown', 1, 0);
@@ -78,7 +78,7 @@ test('demo plays count as play events', async ({ page }) => {
 });
 
 test('compare event', async ({ page }) => {
-  await page.goto('/historical/werckmeister-3/');
-  await page.locator('tuning-player button[data-compare-btn]').click();
-  await expect.poll(async () => (await last(page, 'play'))?.path).toBe('play?page=werckmeister-3&family=historical&button=compare');
+  await page.goto('/edo/31/');
+  await page.locator('button[data-compare-a]').first().click();
+  await expect.poll(async () => (await last(page, 'play'))?.path).toBe('play?page=31-edo&family=edo&button=compare');
 });

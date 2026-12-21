@@ -5,6 +5,7 @@ import About from './About.astro';
 import LinkList from './LinkList.astro';
 import References from './References.astro';
 import Downloads from './Downloads.astro';
+import CompareButton from './CompareButton.astro';
 import type { DTuning } from '../lib/types';
 import { tuning, scale, chord, tunings, scales as allScales } from '../lib/data';
 import { tuningTitle, tuningCrumbs, describe, fileName } from '../lib/pages';
@@ -17,9 +18,6 @@ interface Props {
 }
 const { t } = Astro.props;
 const notes = [...t.steps.map((s) => s.freq), round2(t.rootHz * 2 ** (t.periodCents / 1200))];
-// Compare: only a 12-note tuning has a note-for-note match in 12-note equal tuning.
-// It plays this tuning's 12 notes and octave going up, then the same keys in 12-note equal tuning.
-const compare = t.size === 12 && t.id !== '12-edo' ? Array.from({ length: 13 }, (_, i) => round2(t.rootHz * 2 ** (i / 12))) : null;
 const hasRatios = t.steps.every((s) => s.ratio);
 const hasNames = t.steps.some((s) => s.name);
 
@@ -29,7 +27,11 @@ const mosScales = own.filter((s) => s.isMosPage).sort((a, b) => a.degrees.length
 const named = own.filter((s) => !s.isMosPage).sort((a, b) => a.degrees.length - b.degrees.length || a.name.localeCompare(b.name));
 const versions = allScales.filter((s) => s.approximates === t.id);
 
-const chordItems = t.chords.map((m) => ({ m, c: chord(m.id) }));
+// Each chord can be compared with its 12-note version, built on the same root.
+const chordItems = t.chords.map((m) => {
+  const c = chord(m.id);
+  return { m, c, twelve: c.semitones.map((x) => round2(m.freqs[0] * 2 ** (x / 12))) };
+});
 const similar = t.similar.map((s) => tuning(s.id));
 const compareWith = [t.id === '12-edo' ? tuning('31-edo') : tuning('12-edo'), ...similar.slice(0, 2)];
 const sideways = [
@@ -50,8 +52,7 @@ const famLabel: Record<string, string> = { edo: 'EDO', 'just-intonation': 'just 
   contentId={t.id}
 
 >
-  <PageTop name={t.name} sentence={t.summary} aka={t.aka} notes={notes} mode="scale" compare={compare} compareMode="scale" kbTuning={t} appTuning={t.id} />
-  {compare && <p class="aka">Compare plays this tuning's 12 notes going up, then the same keys in 12-note equal tuning.</p>}
+  <PageTop name={t.name} sentence={t.summary} aka={t.aka} notes={notes} mode="scale" kbTuning={t} appTuning={t.id} />
 
   <About id={t.id} heading="About this tuning" observations={t.observations} />
 
@@ -133,11 +134,12 @@ const famLabel: Record<string, string> = { edo: 'EDO', 'just-intonation': 'just 
   <h2>Chords in this tuning</h2>
   {chordItems.length ? (
     <>
-      <p>Chords from the site's list that fit {t.name}, every note within the chord's tolerance. Press a chord to hear it.</p>
+      <p>Chords from the site's list that fit {t.name}, every note within the chord's tolerance. Press ▶ to hear a chord{t.id !== '12-edo' && <>, or ▶ vs 12-note to hear it one note at a time and then together, followed by the same in 12-note equal tuning</>}.</p>
       <ul class="links">
-        {chordItems.slice(0, 12).map(({ m, c }) => (
+        {chordItems.slice(0, 12).map(({ m, c, twelve }) => (
           <li>
             <button type="button" class="btn btn-small" data-play-notes={JSON.stringify(m.freqs)} data-play-label="play_chord" aria-label={`Play ${c.name}`}>▶</button>{' '}
+            {t.id !== '12-edo' && <><CompareButton a={m.freqs} b={twelve} name={t.name} ariaLabel={`Compare ${c.name} in ${t.name} with 12-note`} />{' '}</>}
             <a href={c.url} data-link-type="chord">{c.name}</a> · worst error {m.maxError.toFixed(1)} cents
           </li>
         ))}
