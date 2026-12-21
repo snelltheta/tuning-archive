@@ -60,3 +60,34 @@ Each maqam's structure (which ajnas it is built from, and on which degree) was c
 | pelog | The old cents (0, 120, 258, 539, 675, 785, 943) matched no source found. | **Data replaced** with Jaap Kunst's normalised average of 39 Javanese gamelans (0, 120, 270, 540, 670, 785, 950), from pelog_av.scl. Step range in the text updated. Now verified. |
 | shruti-22 | Ratios match indian.scl. Natya Shastra's 22 shruti confirmed. | **Wrong example.** 16/15 and 10/9 aren't a pair; it is 256/243 and 16/15. Sa and Pa have only one version each. |
 | chinese-pentatonic | Ratios match chin_5.scl. | None. The sanfen sunyi method is from memory: the Wikipedia pages fetched don't describe it. **Unverified.** |
+
+## EDO tunings (5 to 72)
+
+Every number in every EDO intro was compared with a fresh calculation of the step size, the best fifth, the major and minor thirds, and the 5th, 7th, 11th and 13th harmonics. History claims were checked against Wikipedia.
+
+| Page | Corrected |
+| --- | --- |
+| 17-edo | **Wrong number.** Its wide major third is 424 cents (6 steps), not 412. Replaced a confusing "a sharp lowers nothing". The Safi al-Din Urmawi 17-tone system is now named and cited. |
+| 31-edo | **Wrong fact.** "Step 9 sits between C# and Db" was wrong: C# is step 2 and Db step 3. **Wrong date.** The Fokker organ was installed in Teylers Museum in 1951, not built in 1950. Huygens dated to 1691. |
+| 37-edo | **Wrong fact.** Its second-best fifth is 21 steps (681 cents); the old sentence ("26 steps' neighbour") was meaningless. |
+| 43-edo | **Misleading.** Its fifth is fifth-comma meantone's (within 0.1 cent), not "the kind used in well temperaments". |
+| 44-edo | **Wrong comparison.** Its 7th harmonic (+13 cents) is the same as 22 EDO's, not worse. |
+| 50-edo | **Overstated.** Woolhouse regarded 50 EDO as the better meantone but proposed 19 EDO as the practical one. |
+| 64-edo | 13th harmonic is +3.2 cents, so "within 3" changed to "about 3". The similarity list puts Werckmeister IV first. |
+| 33, 37, 41, 46, 49, 53, 56, 57, 62, 67, 71 | **Stale counts.** "Matches all 25 chords" (or 23 of 25) was out of date: there are 34 chords now, and 33 and 37 EDO match 32. Removed from the prose; the computed chord list on each page is always current. |
+| 13-edo | Blackwood's Twelve Microtonal Etudes (1980–81) named and cited. |
+| 14-edo | Removed an unsourced claim about hand spans. |
+| 18, 36-edo | Busoni's Sketch (1907) and his two rows of third tones cited; the unsourced Persian claim on 36 EDO removed. |
+| 19-edo | Costeley's chanson Seigneur Dieu ta pitié (1558) and Mandelbaum's thesis cited. |
+| 24-edo | Mishaqa (about 1840) added and cited. |
+| 53-edo | Holder (1694) added and cited. |
+| 72-edo | "Composers in Boston" made specific (Joe Maneri, the Boston Microtonal Society) and cited. |
+
+All other EDO numbers checked out.
+
+**Unverified:**
+- **55-edo:** Telemann's division of the whole tone into nine parts. Wikipedia's Telemann article doesn't mention it; the text now says "is said to".
+- **43-edo:** Sauveur's 43-part system. Wikipedia's Sauveur article doesn't give the number.
+- **41-edo:** the Kite guitar. It is documented on the Xenharmonic Wiki, which can't be reached from here.
+- **22, 23, 15-edo:** that re-fretted guitars exist.
+- **The "favourite of" and "popular with" lines** throughout. These are general colour, not checkable facts.
