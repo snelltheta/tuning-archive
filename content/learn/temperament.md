@@ -19,7 +19,7 @@ Quarter-comma meantone keeps the third pure and makes the fifths flat. Pythagore
 
 ## Three main kinds
 
-**Meantone** temperaments narrow every fifth by the same amount to get sweet thirds. They sound wonderful in a few keys and dreadful in others, where a 'wolf' fifth appears.
+**Meantone** temperaments narrow every fifth by the same amount to get sweet thirds. They sound wonderful in a few keys and dreadful in others, where a 'wolf' fifth appears: the one fifth left to make up for all the others, so out of tune that it seems to howl.
 
 **Well temperaments**, such as Werckmeister III and Vallotti, narrow some fifths and leave others pure. Every key works, but each key has its own colour.
 

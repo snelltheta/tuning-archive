@@ -1266,7 +1266,7 @@
   "failed": [
    {
     "gate": 3,
-    "why": "intro has 78 words (needs 80)"
+    "why": "intro not approved yet (review page, /review/)"
    }
   ],
   "indexed": false
@@ -2394,7 +2394,7 @@
   "failed": [
    {
     "gate": 3,
-    "why": "intro has 76 words (needs 80)"
+    "why": "intro not approved yet (review page, /review/)"
    }
   ],
   "indexed": false
@@ -2406,7 +2406,7 @@
   "failed": [
    {
     "gate": 3,
-    "why": "intro has 78 words (needs 80)"
+    "why": "intro not approved yet (review page, /review/)"
    }
   ],
   "indexed": false
@@ -2478,7 +2478,7 @@
   "failed": [
    {
     "gate": 3,
-    "why": "intro has 78 words (needs 80)"
+    "why": "intro not approved yet (review page, /review/)"
    }
   ],
   "indexed": false
@@ -2538,7 +2538,7 @@
   "failed": [
    {
     "gate": 3,
-    "why": "intro has 77 words (needs 80)"
+    "why": "intro not approved yet (review page, /review/)"
    }
   ],
   "indexed": false
@@ -2754,7 +2754,7 @@
   "failed": [
    {
     "gate": 3,
-    "why": "intro has 76 words (needs 80)"
+    "why": "intro not approved yet (review page, /review/)"
    }
   ],
   "indexed": false
@@ -3038,6 +3038,18 @@
  {
   "path": "/learn/temperament/",
   "pageId": "learn/temperament",
+  "type": "concept",
+  "failed": [
+   {
+    "gate": 3,
+    "why": "intro not approved yet (review page, /review/)"
+   }
+  ],
+  "indexed": false
+ },
+ {
+  "path": "/learn/wolf-interval/",
+  "pageId": "learn/wolf-interval",
   "type": "concept",
   "failed": [
    {

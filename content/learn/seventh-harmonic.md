@@ -28,7 +28,7 @@ Barbershop quartets are known for tuning their seventh chords this way. The chor
 
 ## Other 7-based intervals
 
-The 7th harmonic gives a family of intervals. 7/6, about 267 cents, is a dark **subminor third**. 9/7, about 435 cents, is a bright **supermajor third**. 7/5, about 583 cents, is a smooth tritone. 8/7, about 231 cents, is a wide whole tone.
+The 7th harmonic gives a family of intervals, called **septimal**, from the Latin for seven. 7/6, about 267 cents, is a dark **subminor third**. 9/7, about 435 cents, is a bright **supermajor third**. 7/5, about 583 cents, is a smooth tritone. 8/7, about 231 cents, is a wide whole tone.
 
 These intervals give music using the 7th harmonic a bluesy, sometimes otherworldly colour.
 

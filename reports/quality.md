@@ -1,6 +1,6 @@
 # Quality report
 
-Built 2026-12-21. 281 pages checked: 0 indexed, 281 marked noindex and left out of the sitemap.
+Built 2026-12-21. 282 pages checked: 0 indexed, 282 marked noindex and left out of the sitemap.
 
 ## Failures by gate
 
@@ -8,7 +8,7 @@ Built 2026-12-21. 281 pages checked: 0 indexed, 281 marked noindex and left out 
 | --- | ---: |
 | 1 plays | 0 |
 | 2 observes | 0 |
-| 3 written | 281 |
+| 3 written | 282 |
 | 4 original | 0 |
 | 5 connects | 0 |
 | 6 labelled | 0 |
@@ -124,7 +124,7 @@ Gate 3 fails until a person reads the intro and approves it on the review page (
 | /edo/24/ | tuning | 3 written: intro not approved yet (review page, /review/) |
 | /edo/24/ajam/ | scale | 3 written: intro not approved yet (review page, /review/) |
 | /edo/24/bayati/ | scale | 3 written: intro has 77 words (needs 80) |
-| /edo/24/hijaz/ | scale | 3 written: intro has 78 words (needs 80) |
+| /edo/24/hijaz/ | scale | 3 written: intro not approved yet (review page, /review/) |
 | /edo/24/huzam/ | scale | 3 written: intro has 77 words (needs 80) |
 | /edo/24/jiharkah/ | scale | 3 written: intro has 79 words (needs 80) |
 | /edo/24/kurd/ | scale | 3 written: intro not approved yet (review page, /review/) |
@@ -218,19 +218,19 @@ Gate 3 fails until a person reads the intro and approves it on the review page (
 | /edo/53/ussak/ | scale | 3 written: intro not approved yet (review page, /review/) |
 | /edo/54/ | tuning | 3 written: intro not approved yet (review page, /review/) |
 | /edo/55/ | tuning | 3 written: intro not approved yet (review page, /review/) |
-| /edo/56/ | tuning | 3 written: intro has 76 words (needs 80) |
-| /edo/57/ | tuning | 3 written: intro has 78 words (needs 80) |
+| /edo/56/ | tuning | 3 written: intro not approved yet (review page, /review/) |
+| /edo/57/ | tuning | 3 written: intro not approved yet (review page, /review/) |
 | /edo/58/ | tuning | 3 written: intro not approved yet (review page, /review/) |
 | /edo/59/ | tuning | 3 written: intro not approved yet (review page, /review/) |
 | /edo/6/ | tuning | 3 written: intro not approved yet (review page, /review/) |
 | /edo/60/ | tuning | 3 written: intro not approved yet (review page, /review/) |
 | /edo/61/ | tuning | 3 written: intro not approved yet (review page, /review/) |
-| /edo/62/ | tuning | 3 written: intro has 78 words (needs 80) |
+| /edo/62/ | tuning | 3 written: intro not approved yet (review page, /review/) |
 | /edo/63/ | tuning | 3 written: intro not approved yet (review page, /review/) |
 | /edo/64/ | tuning | 3 written: intro not approved yet (review page, /review/) |
 | /edo/65/ | tuning | 3 written: intro not approved yet (review page, /review/) |
 | /edo/66/ | tuning | 3 written: intro not approved yet (review page, /review/) |
-| /edo/67/ | tuning | 3 written: intro has 77 words (needs 80) |
+| /edo/67/ | tuning | 3 written: intro not approved yet (review page, /review/) |
 | /edo/68/ | tuning | 3 written: intro not approved yet (review page, /review/) |
 | /edo/69/ | tuning | 3 written: intro not approved yet (review page, /review/) |
 | /edo/7/ | tuning | 3 written: intro not approved yet (review page, /review/) |
@@ -248,7 +248,7 @@ Gate 3 fails until a person reads the intro and approves it on the review page (
 | /historical/pythagorean/ | tuning | 3 written: intro not approved yet (review page, /review/) |
 | /historical/quarter-comma-meantone/ | tuning | 3 written: intro not approved yet (review page, /review/) |
 | /historical/ramos/ | tuning | 3 written: intro not approved yet (review page, /review/) |
-| /historical/sixth-comma-meantone/ | tuning | 3 written: intro has 76 words (needs 80) |
+| /historical/sixth-comma-meantone/ | tuning | 3 written: intro not approved yet (review page, /review/) |
 | /historical/third-comma-meantone/ | tuning | 3 written: intro not approved yet (review page, /review/) |
 | /historical/two-sevenths-comma-meantone/ | tuning | 3 written: intro not approved yet (review page, /review/) |
 | /historical/vallotti/ | tuning | 3 written: intro not approved yet (review page, /review/) |
@@ -273,6 +273,7 @@ Gate 3 fails until a person reads the intro and approves it on the review page (
 | /learn/reading-the-keyboard/ | concept | 3 written: intro not approved yet (review page, /review/) |
 | /learn/seventh-harmonic/ | concept | 3 written: intro not approved yet (review page, /review/) |
 | /learn/temperament/ | concept | 3 written: intro not approved yet (review page, /review/) |
+| /learn/wolf-interval/ | concept | 3 written: intro not approved yet (review page, /review/) |
 | /scales/ | hub | 3 written: intro not approved yet (review page, /review/) |
 | /scales/tree/ | hub | 3 written: intro not approved yet (review page, /review/) |
 | /search/ | hub | 3 written: intro not approved yet (review page, /review/) |

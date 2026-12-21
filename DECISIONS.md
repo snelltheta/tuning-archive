@@ -133,3 +133,10 @@ Choices made where the build spec was silent or left an option open. One line ea
   - The notes are in `data/review.json`, so anyone who can read the repository can read them.
 - **Fact-check notes come from `reports/fact-check.md`.** The review page parses its tables and "Unverified" lists per page (`src/lib/factcheck.ts`), so the log stays the single record.
 
+## Jargon on first use
+
+- **Each tuning term is explained where it first appears in an intro,** in a few words or a short follow-on sentence, even if a concept page also explains it. A link alone isn't an explanation for someone reading on a phone.
+- **"Wolf" got its own concept page,** since it comes up on most historical and meantone pages. That makes eleven concept pages; the Learn titles now say so.
+- **Sentences may run a little past 25 words where an explanation needs it.** Steve said 25 words is a target, not a hard limit. Glosses that pushed a sentence well past it became separate sentences.
+- **Each concept is linked once per page.** An intro is linked once in the pipeline and again on its page. The second pass used to link the next use of a term a second time; it now treats concepts already linked as used.
+

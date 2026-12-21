@@ -150,3 +150,28 @@ Every other chord ratio, harmonic-series form (such as 4:5:6:7 and 30:36:45:50),
 ## Pages without citations
 
 84 pages now carry numbered citations. The rest are MOS and generated scale pages whose claims are all computed by the site, and EDO pages with no historical claims. For those, the existing source links stay under References as further reading, and nothing needed citing.
+
+## Jargon explained on first use (21 December 2026)
+
+Steve asked for terms like "the wolf" to be explained where they first appear. Every intro was scanned for tuning jargon used before it was explained. Each first use now gets a short explanation, either inline or as the next sentence:
+- wolf fifth;
+- Pythagorean comma and syntonic comma;
+- schisma;
+- well temperament;
+- meantone;
+- "tempers out";
+- 5-, 7- and 11-limit;
+- septimal, subminor;
+- jins;
+- koron and sori;
+- gusheh;
+- tetrachord;
+- monochord;
+- shruti.
+
+That covers 91 intros. A new concept page, **Wolf interval** (`/learn/wolf-interval/`, cited to Wikipedia), explains where the wolf comes from, with sound. The first use of "wolf" on every page links to it. The automatic concept links now also cover meantone, the n-limits, the harmonic series, septimal, subminor, supermajor and "tempers out". The 7th harmonic page now defines "septimal".
+
+Every number in the new explanations was checked against the site's own computed tunings:
+- Pythagorean wolf: 678.5 cents.
+- Meantone wolves: quarter-comma 737.6, sixth-comma 717.9, fifth-comma 725.8, third-comma 757.4, 2/7-comma 746.1.
+- 5-limit D to A: 680.4.
