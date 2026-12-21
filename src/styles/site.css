@@ -128,3 +128,9 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .pc-note text.pc-small { font-size: 8.5px; font-weight: 500; }
 .pc-fifth { font: 10px system-ui, sans-serif; fill: var(--muted); text-anchor: middle; dominant-baseline: central; }
 .pc-fifth.pc-wolf { fill: #b3261e; font-weight: 700; }
+
+sup.cite { font-size: .7em; line-height: 0; margin-left: 1px; }
+sup.cite a { text-decoration: none; padding: 0 .15em; }
+.refs ol.cites { padding-left: 1.6rem; }
+.refs ol.cites li:target { background: #fff4c2; }
+.cite-for { color: #555; }

@@ -19,6 +19,7 @@ export interface ContentEntry {
   draft: boolean;
   file: string;
   data?: Record<string, unknown>;
+  cites?: { key: string; n: number; name: string; url: string; for?: string }[];
 }
 export const content = contentJson as unknown as Record<string, ContentEntry>;
 

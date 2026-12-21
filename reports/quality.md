@@ -248,7 +248,7 @@ Gate 3 fails until a person reads the intro in `content/<id>.md` and sets `revie
 | /historical/pythagorean/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /historical/quarter-comma-meantone/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /historical/ramos/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
-| /historical/sixth-comma-meantone/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
+| /historical/sixth-comma-meantone/ | tuning | 3 written: intro has 76 words (needs 80) |
 | /historical/third-comma-meantone/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /historical/two-sevenths-comma-meantone/ | tuning | 3 written: intro not reviewed (set reviewed: true) |
 | /historical/vallotti/ | tuning | 3 written: intro not reviewed (set reviewed: true) |

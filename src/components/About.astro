@@ -2,6 +2,7 @@
 // "About this ..." section: the written intro plus computed observations, with concept terms linked on first use.
 import { content } from '../lib/data';
 import { linkConcepts } from '../lib/concepts';
+import { pageCites } from '../lib/cites';
 interface Props {
   id: string;
   heading: string;
@@ -12,7 +13,7 @@ const { id, heading, observations, conceptSelf = '' } = Astro.props;
 const intro = content[id];
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const obsHtml = `<ul class="obs">${observations.map((o) => `<li>${esc(o)}</li>`).join('')}</ul>`;
-const html = linkConcepts((intro?.html ?? '') + '<h3>What the numbers say</h3>' + obsHtml, conceptSelf);
+const html = linkConcepts(pageCites([id]).html(id, intro?.html ?? '') + '<h3>What the numbers say</h3>' + obsHtml, conceptSelf);
 ---
 <section class="prose" aria-labelledby="about-h">
   <h2 id="about-h">{heading}</h2>

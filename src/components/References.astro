@@ -1,16 +1,34 @@
 ---
 import type { Source } from '../music/tuning';
+import { pageCites } from '../lib/cites';
 interface Props {
   sources: Source[];
+  /** Intros whose citations are listed here (the page's own, then any name note). */
+  contentIds?: string[];
   extra?: string;
 }
-const { sources, extra } = Astro.props;
+const { sources, contentIds = [], extra } = Astro.props;
+const cites = pageCites(contentIds).list;
+const citedUrls = new Set(cites.map((c) => c.url));
+const rest = sources.filter((s) => !citedUrls.has(s.url));
 ---
 <section class="refs" aria-labelledby="refs-h">
   <h2 id="refs-h">References</h2>
   <p>Numbers on this page are computed by Tuning Archive from the data below. Sources are used for names and facts only; no text is copied.</p>
-  <ul>
-    {sources.map((s) => <li><a href={s.url} rel="nofollow noopener">{s.name}</a></li>)}
-  </ul>
+  {cites.length > 0 && (
+    <ol class="cites">
+      {cites.map((c) => (
+        <li id={`cite-${c.n}`}><a href={c.url} rel="nofollow noopener">{c.name}</a>{c.for && <span class="cite-for">: {c.for}</span>}</li>
+      ))}
+    </ol>
+  )}
+  {rest.length > 0 && (
+    <>
+      {cites.length > 0 && <p>Further reading:</p>}
+      <ul>
+        {rest.map((s) => <li><a href={s.url} rel="nofollow noopener">{s.name}</a></li>)}
+      </ul>
+    </>
+  )}
   {extra && <p>{extra}</p>}
 </section>

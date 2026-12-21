@@ -165,5 +165,5 @@ const famLabel: Record<string, string> = { edo: 'EDO', 'just-intonation': 'just 
   <LinkList type="sideways" items={compareWith.map((x) => ({ name: `${t.name} and ${x.name}`, url: `/compare/?a=${t.id}&b=${x.id}` }))} />
 
   <Downloads file={fileName(t.id)} name={t.name} />
-  <References sources={t.sources} />
+  <References sources={t.sources} contentIds={[t.id]} />
 </Base>

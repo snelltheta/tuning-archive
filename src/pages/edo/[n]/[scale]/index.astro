@@ -8,6 +8,7 @@ import Downloads from '../../../../components/Downloads.astro';
 import CompareButton from '../../../../components/CompareButton.astro';
 import PitchCircle from '../../../../components/PitchCircle.astro';
 import { scales, scale, tuning, chord, content } from '../../../../lib/data';
+import { pageCites } from '../../../../lib/cites';
 import { scaleTitle, scaleCrumbs, scaleSentence, describe, fileName } from '../../../../lib/pages';
 import { fmtCents, fmtErr, round2 } from '../../../../lib/format';
 import notation from '../../../../../data/derived/notation.json';
@@ -47,7 +48,7 @@ const nameOf = (step: number) => t.steps[((step % t.size) + t.size) % t.size].na
   <PageTop name={`${s.name} in ${t.name}`} sentence={sentence} aka={s.aka} notes={notes} mode="scale" kbTuning={t} lit={s.degrees} appTuning={t.id} />
 
   <About id={s.id} heading="About this scale" observations={s.observations} />
-  {nameNote && <section class="prose" aria-labelledby="name-h"><h2 id="name-h">{nameTitle}</h2><Fragment set:html={nameNote.html} /></section>}
+  {nameNote && <section class="prose" aria-labelledby="name-h"><h2 id="name-h">{nameTitle}</h2><Fragment set:html={pageCites([s.id, nameNote.id]).html(nameNote.id, nameNote.html)} /></section>}
 
   <PitchCircle tuning={t} lit={s.degrees} generator={s.generator?.steps} name={`${s.name} in ${t.name}`} />
 
@@ -110,5 +111,5 @@ const nameOf = (step: number) => t.steps[((step % t.size) + t.size) % t.size].na
   <p>Back to <a href={t.url} data-link-type="up">{t.name}</a> or see the <a href="/scales/tree/" data-link-type="family">scale family tree</a>.</p>
 
   <Downloads file={fileName(s.id)} name={`${s.name} in ${t.name}`} />
-  <References sources={s.sources} />
+  <References sources={s.sources} contentIds={[s.id, ...(nameNote ? [nameNote.id] : [])]} />
 </Base>

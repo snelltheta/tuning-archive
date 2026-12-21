@@ -2754,7 +2754,7 @@
   "failed": [
    {
     "gate": 3,
-    "why": "intro not reviewed (set reviewed: true)"
+    "why": "intro has 76 words (needs 80)"
    }
   ],
   "indexed": false
