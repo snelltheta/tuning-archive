@@ -29,6 +29,8 @@ Choices made where the build spec was silent or left an option open. One line ea
 - **Slendro and pelog** are single example sets of cents, labelled "one documented example". Real gamelan sets differ.
 - **Thai 7 EDO** is the 7 EDO page, which lists "Thai 7-tone equal tuning" as another name and also appears in the World index. A separate page would be a near copy.
 - **.tun format.** AnaMark v1 with an `[Exact Tuning]` section; MIDI note 60 = step 0. Scale Workshop imports the .scl files (checked by a test with SonicWeave, the library Scale Workshop uses for parsing). Its .tun importer only reads the newer "functional" format, so use the .scl there.
+- **MOS families can list their sizes.** A `mos.json` entry may give `sizes`, and only those sizes get pages. Without it every MOS size from 5 to 12 notes gets one. Newer families use it so that only the sizes people actually use (Miracle[10] and [11], Negri[9] and [10], …) become pages, not every step of the chain.
+- **More scale observations.** Scale pages also say how many notes sit within 15 cents of a 12-note pitch, how many notes have a near-pure fifth above them inside the scale, and the interval the scale holds most often. MOS pages also give the large step as a multiple of the small one. These differ from one size of a MOS to the next, so sibling pages such as Porcupine[7] and Porcupine[8] in 15 EDO each keep at least five facts of their own (gate 2).
 
 ## Sound and keyboards
 

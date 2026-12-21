@@ -200,6 +200,10 @@ function scaleObservations(d: Derived, s: DScale): string[] {
   out.push(`It has ${N} notes, with steps of ${s.pattern.join(' ')} in ${t.name}.`);
   if (s.signature)
     out.push(`Its steps come in two sizes, ${sizes[0]} and ${sizes[1]} (${f1((sizes[0] * 1200) / t.size)} and ${f1((sizes[1] * 1200) / t.size)} cents), arranged as a ${s.signature} MOS pattern.`);
+  if (s.signature) {
+    const r = sizes[0] / sizes[1];
+    out.push(`Its large step is ${Number.isInteger(r) ? r : r.toFixed(2).replace(/0$/, '')} times its small step${r >= 3 ? ', so the scale sounds clustered' : r <= 1.5 ? ', so its steps sound nearly even' : ''}.`);
+  }
   else out.push(`Its steps come in ${sizes.length} sizes, from ${f1((sizes[sizes.length - 1] * 1200) / t.size)} to ${f1((sizes[0] * 1200) / t.size)} cents, so it is not a MOS scale.`);
   const nearJ = s.intervals.filter((x) => x.degree > 1 && x.nearest && Math.abs(x.nearest.error) <= 5).map((x) => x.nearest!.ratio);
   out.push(nearJ.length ? `Above the root, ${nearJ.length} of its notes ${nearJ.length === 1 ? 'is' : 'are'} within 5 cents of a simple ratio: ${list(nearJ)}.` : `Above the root, none of its notes is within 5 cents of a simple ratio.`);
@@ -232,6 +236,18 @@ function scaleObservations(d: Derived, s: DScale): string[] {
   }
   const childNames = s.children.map((p) => d.scales.find((x) => x.id === p)!.name);
   if (childNames.length) out.push(`${list(childNames)} ${childNames.length === 1 ? 'sits' : 'sit'} inside it.`);
+  // How much of it a piano can play, how many of its notes carry a fifth, and its commonest interval.
+  const cOf = s.intervals.map((x) => x.cents);
+  if (t.size !== 12) {
+    const nearPiano = cOf.filter((c) => Math.abs(c - Math.round(c / 100) * 100) <= 15).length;
+    out.push(`${nearPiano} of its ${N} notes ${nearPiano === 1 ? 'is' : 'are'} within 15 cents of a 12-note pitch above the root.`);
+  }
+  const withFifth = cOf.filter((c) => cOf.some((o) => Math.abs((((o - c) % 1200) + 1200) % 1200 - ratioCents('3/2')) <= 15)).length;
+  out.push(withFifth ? `${withFifth} of its ${N} notes ${withFifth === 1 ? 'has' : 'have'} a fifth (within 15 cents of 3:2) above ${withFifth === 1 ? 'it' : 'them'} inside the scale.` : `None of its notes has a fifth within 15 cents of 3:2 above it inside the scale.`);
+  const counts = new Map<number, number>();
+  for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) counts.set(s.degrees[j] - s.degrees[i], (counts.get(s.degrees[j] - s.degrees[i]) ?? 0) + 1);
+  const [common, times] = [...counts].sort((a, b) => b[1] - a[1] || a[0] - b[0])[0] ?? [0, 0];
+  if (times > 1) out.push(`The interval it holds most often between two of its notes is ${common} step${common === 1 ? '' : 's'} (${f1((common * 1200) / t.size)} cents), ${times} times.`);
   // Scales elsewhere with exactly the same notes, or the same notes from another starting point.
   const cents = s.intervals.map((x) => Math.round(x.cents * 100));
   const twins: string[] = [];

@@ -26,6 +26,8 @@ export interface MosSpec {
   tuning: string;
   steps: number;
   name: string;
+  /** Only these MOS sizes get pages; all sizes when absent. */
+  sizes?: number[];
 }
 
 export interface RawData {
