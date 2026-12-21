@@ -159,6 +159,21 @@ function otherTuningObservations(d: Derived, t: DTuning): string[] {
   if (edo) out.push(`The EDO nearest to it by fifth and major third is ${edo.name}.`);
   const twins = d.tunings.filter((o) => o !== t && o.size === N && o.cents.every((c, i) => Math.abs(c - t.cents[i]) < 0.01));
   if (twins.length) out.push(`${list(twins.map((o) => o.name))} ${twins.length === 1 ? 'has' : 'have'} exactly the same notes, filed under ${list([...new Set(twins.map((o) => o.family.replace('-', ' ')))])}.`);
+  // The other tuning with the same number of notes that is closest note for note.
+  const rivals = d.tunings
+    .filter((o) => o !== t && o.kind !== 'edo' && o.size === N && !twins.includes(o))
+    .map((o) => {
+      const diffs = o.cents.map((c, i) => Math.abs(c - t.cents[i]));
+      return { o, diffs, changed: diffs.filter((x) => x > 1).length, max: Math.max(...diffs) };
+    })
+    .sort((a, b) => a.changed - b.changed || a.max - b.max);
+  const twin = rivals[0];
+  if (twin && twin.changed <= Math.ceil(N / 2)) {
+    if (twin.changed === 1) {
+      const k = twin.diffs.findIndex((x) => x > 1);
+      out.push(`Note for note, the closest other ${N}-note tuning on the site is ${twin.o.name}: only its note ${stepLabel(t, k)} differs, by ${f1(twin.max)} cents.`);
+    } else out.push(`Note for note, the closest other ${N}-note tuning on the site is ${twin.o.name}, with ${twin.changed} notes differing by up to ${f1(twin.max)} cents.`);
+  }
   const top = t.similar[0] && d.tunings.find((x) => x.id === t.similar[0].id);
   if (top && top !== edo) out.push(`The tuning on this site most like it, by fifth and major third, is ${top.name}.`);
   const dev = t.cents.map((c, i) => ({ i, e: c - Math.round(c / 100) * 100 }));
@@ -170,6 +185,21 @@ function otherTuningObservations(d: Derived, t: DTuning): string[] {
   const wides = steps.map((x, i) => (maxStep - x < 0.05 ? i : -1)).filter((i) => i >= 0);
   const span = (i: number) => `${stepLabel(t, i)} to ${i + 1 < N ? stepLabel(t, i + 1) : 'the octave'}`;
   out.push(wides.length === 1 ? `Its widest step, ${f1(maxStep)} cents, runs from ${span(wides[0])}.` : `Its widest step, ${f1(maxStep)} cents, appears ${wides.length} times: ${list(wides.map(span))}.`);
+  if (N <= 12) out.push(`Its steps, from the root up, are ${list(steps.map(f1))} cents.`);
+  const minStep = Math.min(...steps);
+  const smalls = steps.map((x, i) => (x - minStep < 0.05 ? i : -1)).filter((i) => i >= 0);
+  if (minStep < maxStep - 0.05)
+    out.push(smalls.length === 1 ? `Its smallest step, ${f1(minStep)} cents, runs from ${span(smalls[0])}.` : `Its smallest step, ${f1(minStep)} cents, appears ${smalls.length} times: ${list(smalls.map(span))}.`);
+  // Which named 12-note scale its notes round to, if any (counting modes).
+  const semis = [...new Set(t.cents.map((c) => Math.round(c / 100) % 12))];
+  if (t.size !== 12 && semis.length === N) {
+    const set = new Set(semis);
+    const piano = d.scales.filter((o) => o.tuning === '12-edo' && o.degrees.length === N);
+    const exact = piano.find((o) => o.degrees.every((x) => set.has(x)));
+    const mode = exact ? null : piano.find((o) => o.degrees.some((r) => o.degrees.every((x) => set.has((x - r + 12) % 12))));
+    if (exact) out.push(`Rounded to the nearest piano keys, its notes match ${exact.name} in 12 EDO.`);
+    else if (mode) out.push(`Rounded to the nearest piano keys, its notes match a mode of ${mode.name} in 12 EDO.`);
+  }
   const cs = chordSentence(d, t.chords.map((c) => c.id), 'It plays');
   if (cs) out.push(cs);
   const versions = d.scales.filter((s) => s.approximates === t.id);
