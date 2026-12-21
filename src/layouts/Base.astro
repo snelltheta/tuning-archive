@@ -21,7 +21,8 @@ interface Props {
 }
 const { title, description, path, crumbs = [], noindex = false, pageId, family = '', image, ogType = 'website', pageType = 'hub', contentId } = Astro.props;
 const canonical = new URL(path, site.url).href;
-const imageUrl = image ? new URL(image, site.url).href : new URL('/share/default.png', site.url).href;
+const shareSlug = path.split('/').filter(Boolean).join('-') || 'home';
+const imageUrl = new URL(image ?? (pageType === 'system' ? '/share/default.png' : `/share/${shareSlug}.png`), site.url).href;
 const breadcrumbLd =
   crumbs.length > 0
     ? {

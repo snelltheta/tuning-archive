@@ -8,6 +8,8 @@ import { join } from 'node:path';
 import { listPages, clickDepths } from './dist';
 import { pageFacts, evaluate, addNoindex, qualityReport, type PageType, type IntroInfo } from './gates';
 import { writeSitemaps } from './sitemap';
+import { writeShareImages } from './share';
+import { seoProblems, visibleWords } from './seo';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const DIST = join(ROOT, 'dist');
@@ -37,7 +39,13 @@ const byPath = new Map(results.map((r) => [r.path, r]));
 
 for (const p of pages) {
   const r = byPath.get(p.path);
-  if (r && !r.indexed) writeFileSync(p.file, addNoindex(p.html));
+  if (!r) continue;
+  // Re-running postbuild on the same dist must also lift noindex from pages that now pass.
+  const html = r.indexed ? p.html.replace('<meta name="robots" content="noindex">', '') : addNoindex(p.html);
+  if (html !== p.html) {
+    writeFileSync(p.file, html);
+    p.html = html;
+  }
 }
 
 mkdirSync(join(ROOT, 'reports'), { recursive: true });
@@ -51,5 +59,11 @@ const indexed = pages.filter((p) => {
 });
 const sm = writeSitemaps(DIST, indexed.map((p) => p.path), ROOT);
 
+const share = writeShareImages(pages, DIST, ROOT);
+const seo = seoProblems(pages.filter((p) => p.path !== '/404/'), DIST);
+if (seo.length) {
+  console.error(`postbuild: ${seo.length} SEO problem(s):\n  ${seo.map((x) => `${x.path}: ${x.problem}`).join('\n  ')}`);
+  process.exit(1);
+}
 const failing = results.filter((r) => !r.indexed).length;
-console.log(`postbuild: ${pages.length} pages, max depth ${Math.max(...depth.values())}, ${results.length - failing} indexed, ${failing} noindex (see reports/quality.md), ${sm} sitemaps`);
+console.log(`postbuild: ${pages.length} pages, max depth ${Math.max(...depth.values())}, ${results.length - failing} indexed, ${failing} noindex (see reports/quality.md), ${sm} sitemaps, share images ${share.drawn} drawn + ${share.cached} cached`);

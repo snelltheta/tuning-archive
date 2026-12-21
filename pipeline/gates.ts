@@ -5,11 +5,13 @@
 //                clicks it on every gated page and checks a note sounds
 //   2 observes   at least 5 computed observations that its neighbours (pages of the same type
 //                it links to) don't repeat word for word
-//   3 written    a written intro of at least 80 words in content/<id>.md, with `reviewed: true`
+//   3 written    a written intro of at least 80 words in content/<id>.md, with `reviewed: true`,
+//                and at least 150 visible words on the page
 //   4 original   the intro is not over 80% similar to another page's intro of the same type
 //   5 connects   a way up, plus at least 3 sideways links (and down links where they exist)
 //   6 labelled   if the page's data is unverified, the page says so
 import { pageLinks, type BuiltPage } from './dist';
+import { visibleWords } from './seo';
 
 export type PageType = 'tuning' | 'scale' | 'chord' | 'concept' | 'hub';
 export const GATE_NAMES = ['', 'plays', 'observes', 'written', 'original', 'connects', 'labelled'] as const;
@@ -42,6 +44,7 @@ export interface PageFacts {
   unverifiedLabels: number;
   hasNoindex: boolean;
   links: string[];
+  words: number;
 }
 
 export interface GateResult {
@@ -84,6 +87,7 @@ export function pageFacts(p: BuiltPage): PageFacts | null {
     unverifiedLabels: count(p.html, /class="unverified"/g),
     hasNoindex: /<meta name="robots" content="noindex"/.test(p.html),
     links: pageLinks(p.html),
+    words: visibleWords(p.html),
   };
 }
 
@@ -107,6 +111,7 @@ export const NEAR_COPY = 0.8;
 export const MIN_INTRO_WORDS = 80;
 export const MIN_OBSERVATIONS = 5;
 export const MIN_SIDEWAYS = 3;
+export const MIN_PAGE_WORDS = 150;
 
 export function evaluate(
   facts: PageFacts[],
@@ -133,6 +138,7 @@ export function evaluate(
     if (!intro) fail(3, `no intro (content/${f.contentId}.md)`);
     else if (intro.words < MIN_INTRO_WORDS) fail(3, `intro has ${intro.words} words (needs ${MIN_INTRO_WORDS})`);
     else if (!intro.reviewed) fail(3, 'intro not reviewed (set reviewed: true)');
+    if (f.words < MIN_PAGE_WORDS) fail(3, `page shows ${f.words} words (needs ${MIN_PAGE_WORDS})`);
 
     // 4 near copy
     if (intro) {
@@ -169,7 +175,7 @@ export function addNoindex(html: string): string {
 export function qualityReport(results: GateResult[], date = new Date().toISOString().slice(0, 10)): string {
   const fails = results.filter((r) => !r.indexed);
   const byGate = new Map<number, number>();
-  for (const r of fails) for (const f of r.failed) byGate.set(f.gate, (byGate.get(f.gate) ?? 0) + 1);
+  for (const r of fails) for (const g of new Set(r.failed.map((f) => f.gate))) byGate.set(g, (byGate.get(g) ?? 0) + 1);
   const lines = [
     '# Quality report',
     '',

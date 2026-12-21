@@ -19,7 +19,7 @@ const kbT = tuning(kbMatch?.tuning ?? '31-edo');
 const crumbs = [HOME, familyCrumb('chords'), { name: c.name, url: c.url }];
 const scaleItems = c.scales.map((x) => scale(x.id)).sort((a, b) => tuning(a.tuning).size - tuning(b.tuning).size);
 ---
-<Base title={chordTitle(c)} description={describe(c.summary)} path={c.url} crumbs={crumbs} pageId={c.id} family="chords" pageType="chord" contentId={c.id} image={`/share/${c.id}.png`}>
+<Base title={chordTitle(c)} description={describe(c.summary)} path={c.url} crumbs={crumbs} pageId={c.id} family="chords" pageType="chord" contentId={c.id}>
   <PageTop
     name={c.name}
     sentence={c.summary}

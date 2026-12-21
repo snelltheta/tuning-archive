@@ -37,7 +37,7 @@ const chordItems = s.chords.map((m) => {
 });
 const nameOf = (step: number) => t.steps[((step % t.size) + t.size) % t.size].name ?? String(step);
 ---
-<Base title={scaleTitle(s)} description={describe(sentence)} path={s.url} crumbs={scaleCrumbs(s)} pageId={s.id} family="edo" pageType="scale" contentId={s.id} image={`/share/${fileName(s.id)}.png`}>
+<Base title={scaleTitle(s)} description={describe(sentence)} path={s.url} crumbs={scaleCrumbs(s)} pageId={s.id} family="edo" pageType="scale" contentId={s.id}>
   <PageTop name={`${s.name} in ${t.name}`} sentence={sentence} aka={s.aka} notes={notes} mode="scale" compare={compare} compareMode="scale" kbTuning={t} lit={s.degrees} appTuning={t.id} />
   {compare && <p class="aka">Compare plays the scale, then its nearest 12-note version.</p>}
 

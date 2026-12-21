@@ -32,7 +32,7 @@ import { HOME, withSuffix } from '../../lib/pages';
     const items = await Promise.all(r.results.slice(0, 20).map((x: { data: () => Promise<unknown> }) => x.data()));
     if (sentFor !== q) {
       sentFor = q;
-      track('search', { length: q.length, results: r.results.length });
+      track('search', { length: q.length });
     }
     out.innerHTML = items.length
       ? `<p>${r.results.length} result${r.results.length === 1 ? '' : 's'}</p><ul class="links">${items

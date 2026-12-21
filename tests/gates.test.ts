@@ -8,7 +8,7 @@ import { countWords } from '../pipeline/content';
 
 const WORDS = (n: number, seed: string) => Array.from({ length: n }, (_, i) => `${seed}${i % 7 === 0 ? i : ''}word${i}`).join(' ');
 
-function page(path: string, o: { type?: string; id?: string; notes?: number; obs?: string[]; up?: number; side?: number; down?: number; unv?: boolean; links?: string[] } = {}) {
+function page(path: string, o: { type?: string; id?: string; notes?: number; obs?: string[]; up?: number; side?: number; down?: number; unv?: boolean; links?: string[]; words?: number } = {}) {
   const type = o.type ?? 'tuning';
   const id = o.id ?? path.split('/').filter(Boolean).join('-');
   const notes = JSON.stringify(Array.from({ length: o.notes ?? 8 }, (_, i) => 261.63 + i * 10));
@@ -19,7 +19,7 @@ function page(path: string, o: { type?: string; id?: string; notes?: number; obs
 <ul class="obs">${(o.obs ?? ['a1', 'a2', 'a3', 'a4', 'a5'].map((x) => `${id} ${x}`)).map((x) => `<li>${x}</li>`).join('')}</ul>
 ${(o.links ?? []).map((l) => `<a href="${l}" data-link-type="sideways">n</a>`).join('')}
 ${'<a href="/x/" data-link-type="sideways">s</a>'.repeat(o.side ?? 3)}${'<a href="/y/" data-link-type="down">d</a>'.repeat(o.down ?? 0)}
-${o.unv ? '<span class="unverified">unverified</span>' : ''}</main></body></html>`;
+${o.unv ? '<span class="unverified">unverified</span>' : ''}<p>${'plenty of words '.repeat(o.words ?? 80)}</p></main></body></html>`;
   return pageFacts({ path, file: '', html })!;
 }
 const intro = (body: string, reviewed = true): IntroInfo => ({ body, words: countWords(body), reviewed });
@@ -57,6 +57,11 @@ describe('quality gates', () => {
     expect(evaluate(f, { a: intro(WORDS(60, 'a')) }, none)[0].failed[0].why).toMatch(/60 words/);
     expect(evaluate(f, { a: intro(WORDS(120, 'a'), false) }, none)[0].failed[0].why).toMatch(/not reviewed/);
     expect(evaluate(f, { a: intro(WORDS(120, 'a'), true) }, none)[0].indexed).toBe(true);
+  });
+
+  it('gate 3: needs 150 visible words on the page', () => {
+    const r = evaluate([page('/edo/a/', { id: 'a', words: 10 })], good, none)[0];
+    expect(r.failed.map((f) => f.why).join()).toMatch(/page shows \d+ words/);
   });
 
   it('gate 3: `reviewed: true` front matter is what flips it', () => {
