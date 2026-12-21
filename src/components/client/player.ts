@@ -9,8 +9,6 @@ class TuningPlayer extends HTMLElement {
     const notes: number[] = JSON.parse(this.dataset.notes ?? '[]');
     const mode = (this.dataset.mode ?? 'scale') as 'scale' | 'chord';
     const compare: number[] | null = this.dataset.compare ? JSON.parse(this.dataset.compare) : null;
-    // The page's side of Compare: a tuning page compares its major triad, not its whole scale.
-    const own: number[] = this.dataset.compareOwn ? JSON.parse(this.dataset.compareOwn) : notes;
     const compareMode = (this.dataset.compareMode ?? mode) as 'scale' | 'chord';
     const play = this.querySelector<HTMLButtonElement>('[data-play]');
     const cmp = this.querySelector<HTMLButtonElement>('[data-compare-btn]');
@@ -34,7 +32,7 @@ class TuningPlayer extends HTMLElement {
       const label = this.dataset.compareName ?? 'This tuning';
       synth().sequence(
         [
-          { freqs: own, mode: m },
+          { freqs: notes, mode: m },
           { freqs: compare, mode: m },
         ],
         (i) => say(i === 0 ? `1 of 2: ${label}` : i === 1 ? '2 of 2: 12-note equal tuning' : ''),

@@ -90,18 +90,29 @@ test('the last note does not ring on under the next one', async ({ page }) => {
   expect(voices).toEqual([269]); // only the new note (one step of 31 EDO above C4) is still sounding
 });
 
-test('compare plays the triad note by note, then together, then the 12-note one the same way', async ({ page }) => {
+test('compare is only offered where notes match one to one', async ({ page }) => {
   await page.goto('/edo/31/');
+  await expect(page.locator('tuning-player button[data-compare-btn]')).toHaveCount(0);
+  await page.goto('/historical/werckmeister-3/');
   await page.locator('tuning-player button[data-compare-btn]').click();
   const status = page.locator('tuning-player [data-status]');
-  await expect(status).toHaveText('1 of 2: 31 EDO');
-  // First the three notes one at a time: one held at once, never two.
+  await expect(status).toHaveText('1 of 2: Werckmeister III');
+  // The 12 notes go up one at a time: never two held at once.
+  await expect.poll(() => page.evaluate(() => (window as any).__notes.filter((n: any) => n.on).length)).toBe(3);
+  expect(await page.evaluate(() => (window as any).__taSynth.activeVoices)).toBe(1);
+  await expect(status).toHaveText('2 of 2: 12-note equal tuning', { timeout: 6000 });
+  await expect(status).toHaveText('', { timeout: 7000 });
+  const ons: number[] = await page.evaluate(() => (window as any).__notes.filter((n: any) => n.on).map((n: any) => n.freq));
+  expect(ons.length).toBe(26);
+  const root = ons[0];
+  ons.slice(13).forEach((f, i) => expect(f).toBeCloseTo(root * 2 ** (i / 12), 1)); // same keys, equal steps
+});
+
+test('chord pages compare the just chord note by note, then together, then the 12-note one', async ({ page }) => {
+  await page.goto('/chords/major-triad/');
+  await page.locator('tuning-player button[data-compare-btn]').click();
+  await expect(page.locator('tuning-player [data-status]')).toHaveText('1 of 2: Just version');
   await expect.poll(() => page.evaluate(() => (window as any).__notes.filter((n: any) => n.on).length)).toBe(2);
   expect(await page.evaluate(() => (window as any).__taSynth.activeVoices)).toBe(1);
-  // Then all three together.
   await expect.poll(() => page.evaluate(() => (window as any).__taSynth.activeVoices), { timeout: 3000 }).toBe(3);
-  await expect(status).toHaveText('2 of 2: 12-note equal tuning', { timeout: 4000 });
-  await expect(status).toHaveText('', { timeout: 6000 });
-  const ons = await page.evaluate(() => (window as any).__notes.filter((n: any) => n.on).map((n: any) => Math.round(n.freq)));
-  expect(ons).toEqual([263, 329, 393, 263, 329, 393, 263, 331, 394, 263, 331, 394]);
-});
+})

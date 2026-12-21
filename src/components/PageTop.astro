@@ -19,15 +19,13 @@ interface Props {
   appTuning?: string;
   /** What Compare calls the page's own notes; the page name if not given. */
   compareName?: string;
-  /** The page's side of Compare when it differs from what Play plays (a tuning page compares its triad). */
-  compareOwn?: number[];
 }
 const p = Astro.props;
 ---
 <h1>{p.name}</h1>
 <p class="lede">{p.sentence}</p>
 {p.aka.length > 0 && <p class="aka">Also called: {p.aka.join(', ')}</p>}
-<Player notes={p.notes} mode={p.mode} compare={p.compare} compareMode={p.compareMode} compareName={p.compareName ?? p.name} compareOwn={p.compareOwn} />
+<Player notes={p.notes} mode={p.mode} compare={p.compare} compareMode={p.compareMode} compareName={p.compareName ?? p.name} />
 <Keyboard tuning={p.kbTuning} lit={p.lit} ring={p.ring} />
 {p.kbNote && <p class="aka" set:html={p.kbNote} />}
 <AppCard tuningId={p.appTuning} />

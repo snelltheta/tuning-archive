@@ -8,9 +8,8 @@ interface Props {
   compareLabel?: string;
   playLabel?: string;
   compareName?: string;
-  compareOwn?: number[];
 }
-const { notes, mode, compare = null, compareMode, compareLabel = 'Compare with 12-note', playLabel, compareName, compareOwn } = Astro.props;
+const { notes, mode, compare = null, compareMode, compareLabel = 'Compare with 12-note', playLabel, compareName } = Astro.props;
 const label = playLabel ?? (mode === 'chord' ? 'Play chord' : 'Play');
 ---
 <tuning-player
@@ -20,7 +19,6 @@ const label = playLabel ?? (mode === 'chord' ? 'Play chord' : 'Play');
   data-compare={compare ? JSON.stringify(compare) : undefined}
   data-compare-mode={compareMode}
   data-compare-name={compareName}
-  data-compare-own={compareOwn ? JSON.stringify(compareOwn) : undefined}
 >
   <button type="button" class="btn btn-play" data-play disabled>
     <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path d="M4 2.5v11l9-5.5z" fill="currentColor"></path></svg>

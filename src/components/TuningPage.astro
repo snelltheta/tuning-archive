@@ -17,10 +17,9 @@ interface Props {
 }
 const { t } = Astro.props;
 const notes = [...t.steps.map((s) => s.freq), round2(t.rootHz * 2 ** (t.periodCents / 1200))];
-// Compare: this tuning's major triad (nearest fifth and third), then 12-note equal tuning's.
-const triad = [t.rootHz, t.rootHz * 2 ** (t.third.cents / 1200), t.rootHz * 2 ** (t.fifth.cents / 1200)].map(round2);
-const triad12 = [t.rootHz, t.rootHz * 2 ** (400 / 1200), t.rootHz * 2 ** (700 / 1200)].map(round2);
-const compare = t.id !== '12-edo' && Math.abs(t.third.cents - 386) < 60 && Math.abs(t.fifth.cents - 702) < 30 ? triad12 : null;
+// Compare: only a 12-note tuning has a note-for-note match in 12-note equal tuning.
+// It plays this tuning's 12 notes and octave going up, then the same keys in 12-note equal tuning.
+const compare = t.size === 12 && t.id !== '12-edo' ? Array.from({ length: 13 }, (_, i) => round2(t.rootHz * 2 ** (i / 12))) : null;
 const hasRatios = t.steps.every((s) => s.ratio);
 const hasNames = t.steps.some((s) => s.name);
 
@@ -51,8 +50,8 @@ const famLabel: Record<string, string> = { edo: 'EDO', 'just-intonation': 'just 
   contentId={t.id}
 
 >
-  <PageTop name={t.name} sentence={t.summary} aka={t.aka} notes={notes} mode="scale" compare={compare} compareOwn={triad} compareMode="chord" kbTuning={t} appTuning={t.id} />
-  {compare && <p class="aka">Compare plays this tuning's major triad one note at a time and then together, then does the same for the 12-note one.</p>}
+  <PageTop name={t.name} sentence={t.summary} aka={t.aka} notes={notes} mode="scale" compare={compare} compareMode="scale" kbTuning={t} appTuning={t.id} />
+  {compare && <p class="aka">Compare plays this tuning's 12 notes going up, then the same keys in 12-note equal tuning.</p>}
 
   <About id={t.id} heading="About this tuning" observations={t.observations} />
 
