@@ -205,3 +205,9 @@ Choices made where the build spec was silent or left an option open. One line ea
 - **Fixed: the Compare page's pickers** split their "Second tuning" label across two lines on a phone. Each picker now sits on its own line, full width.
 - **Phone held sideways, not in full screen: a slimmer page top,** so the whole keyboard fits on screen (Steve agreed). The header and nav share one row, the title and intro line are smaller, and the Full screen button sits at the right of the Play row instead of on a row of its own. The Keyboard tool puts its tuning picker on that row too. Only short landscape screens (500 pixels tall or less) change; upright phones and computers look as before.
 - **The intervals table is left as it is** until Steve decides.
+
+## Number tables lower down
+
+- **The Steps table on tuning pages and the Intervals table on scale pages now come near the bottom,** just before the downloads and references, at Steve's request. The numbers no longer greet a newcomer straight after the pitch circle. Every column is kept, on phones too; a wide table scrolls sideways.
+- **Both have lines between the columns,** a frame, and light banding on every other row.
+- **On scale pages, the "Scale, then its nearest 12-note version" button and the staff notation stay near the top,** under the step pattern. They are for hearing and reading the scale, not numbers.

@@ -57,21 +57,6 @@ const nameOf = (step: number) => t.steps[((step % t.size) + t.size) % t.size].na
   {s.generator && <p>Generator: {s.generator.steps} steps ({fmtCents((s.generator.steps * 1200) / t.size)} cents), stacked from {s.generator.from} to {s.generator.to}.</p>}
   {s.unverified && <p class="note"><span class="unverified">unverified</span> This scale follows a maqam version from one documented source.</p>}
 
-  <h2>Intervals</h2>
-  <div class="table-scroll">
-    <table>
-      <thead><tr><th class="num">Degree</th><th>Note</th><th class="num">Step</th><th class="num">Cents</th><th>Nearest ratio</th><th class="num">Error</th><th>Closest 12-note interval</th></tr></thead>
-      <tbody>
-        {s.intervals.map((x) => (
-          <tr>
-            <td class="num">{x.degree}</td><td>{x.name ?? '—'}</td><td class="num">{x.step}</td><td class="num">{fmtCents(x.cents, 2)}</td>
-            <td>{x.nearest?.ratio ?? '—'}</td><td class="num">{x.nearest ? fmtErr(x.nearest.error, 2) : ''}</td>
-            <td>{x.closest12.name} ({fmtErr(x.closest12.error)})</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  </div>
   {compare && <p><CompareButton a={notes} b={compare} name={s.name} mode="scale" label="▶ Scale, then its nearest 12-note version" /></p>}
   {svg && <><h3>On the staff</h3><div class="notation" set:html={svg} /><p class="aka">{t.size === 31 ? '‡ is a half-sharp and d a half-flat.' : t.size === 24 ? 'Quarter-tone sharps and flats mark the in-between notes.' : 'Arrows mark ups and downs: one step of the EDO above or below the written note.'}</p></>}
 
@@ -110,6 +95,21 @@ const nameOf = (step: number) => t.steps[((step % t.size) + t.size) % t.size].na
   {elsewhere.length ? <LinkList type="sideways" items={elsewhere} seeAll={{ url: '/scales/', label: 'See all scales' }} /> : <p>No other tuning on the site has this scale yet. <a href="/scales/" data-link-type="family">Browse all scales</a>.</p>}
   <p>Back to <a href={t.url} data-link-type="up">{t.name}</a> or see the <a href="/scales/tree/" data-link-type="family">scale family tree</a>.</p>
 
+  <h2>Intervals</h2>
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead><tr><th class="num">Degree</th><th>Note</th><th class="num">Step</th><th class="num">Cents</th><th>Nearest ratio</th><th class="num">Error</th><th>Closest 12-note interval</th></tr></thead>
+      <tbody>
+        {s.intervals.map((x) => (
+          <tr>
+            <td class="num">{x.degree}</td><td>{x.name ?? '—'}</td><td class="num">{x.step}</td><td class="num">{fmtCents(x.cents, 2)}</td>
+            <td>{x.nearest?.ratio ?? '—'}</td><td class="num">{x.nearest ? fmtErr(x.nearest.error, 2) : ''}</td>
+            <td>{x.closest12.name} ({fmtErr(x.closest12.error)})</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
   <Downloads file={fileName(s.id)} name={`${s.name} in ${t.name}`} />
   <References sources={s.sources} contentIds={[s.id, ...(nameNote ? [nameNote.id] : [])]} />
 </Base>

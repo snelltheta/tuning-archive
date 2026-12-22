@@ -205,3 +205,9 @@ input[type=range] { height: 40px; accent-color: var(--accent); touch-action: pan
   .kb-shell:not(.is-fs) .kb-fs { pointer-events: auto; }
   .kb-shell:not(.is-fs) .kb svg { max-height: 46vh; }
 }
+/* Number tables (a tuning's steps, a scale's intervals): lines between the columns, a frame and
+   light banding, so the rows and columns are easy to follow. */
+.data-table { border: 1px solid #d6d1c7; }
+.data-table th + th, .data-table td + td { border-left: 1px solid #d6d1c7; }
+.data-table th { border-bottom: 2px solid #cfc9bd; white-space: nowrap; }
+.data-table tbody tr:nth-child(even) td { background: #f8f6f1; }

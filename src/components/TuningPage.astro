@@ -58,45 +58,6 @@ const famLabel: Record<string, string> = { edo: 'EDO', 'just-intonation': 'just 
   <About id={t.id} heading="About this tuning" observations={t.observations} />
   <PitchCircle tuning={t} name={t.name} />
 
-  {t.unverified && (
-    <p class="note">
-      <span class="unverified">unverified</span> These notes come from one documented source and haven't been checked against a second.
-      {t.family === 'world' && ' Musicians and regions tune this differently; the table shows one documented version.'}
-    </p>
-  )}
-
-  <h2>Steps {t.unverified && <span class="unverified">unverified</span>}</h2>
-  <div class="table-scroll">
-    <table>
-      <thead>
-        <tr>
-          <th class="num">Step</th>
-          <th class="num">Cents</th>
-          {hasNames && <th>Note</th>}
-          {hasRatios && <th>Ratio</th>}
-          <th>Nearest simple ratio</th>
-          <th class="num">Error (cents)</th>
-          <th class="num">Hz</th>
-        </tr>
-      </thead>
-      <tbody>
-        {t.steps.map((s) => (
-          <tr>
-            <td class="num">{s.i}</td>
-            <td class="num">{fmtCents(s.cents, 2)}</td>
-            {hasNames && <td>{s.name ?? ''}</td>}
-            {hasRatios && <td>{s.ratio}</td>}
-            <td>{s.nearest?.ratio ?? '—'}</td>
-            <td class="num">{s.nearest ? fmtErr(s.nearest.error, 2) : ''}</td>
-            <td class="num">{s.freq.toFixed(2)}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  </div>
-  <p class="aka">Nearest ratios come from all ratios up to the 15-odd-limit and are shown only within 15 cents. Frequencies use A4 = 440 Hz; step 0 is {t.rootName} at {t.rootHz.toFixed(2)} Hz.</p>
-  {notation[t.id as keyof typeof notation] && <div class="notation" set:html={notation[t.id as keyof typeof notation]} />}
-
   <h2>How well it hits harmony</h2>
   <p>{harmonicReading(t.harmonics, t.fifth.cents)}</p>
   <Fragment set:html={harmonicChart(t.harmonics, `Errors of the 3rd, 5th, 7th, 11th and 13th harmonics in ${t.name}`)} />
@@ -163,6 +124,45 @@ const famLabel: Record<string, string> = { edo: 'EDO', 'just-intonation': 'just 
   {relatedTunings.length > 0 && <><h3>Related</h3><LinkList type="sideways" items={relatedTunings.map((x) => ({ name: x.name, url: x.url }))} /></>}
   <h3>Compare with</h3>
   <LinkList type="sideways" items={compareWith.map((x) => ({ name: `${t.name} and ${x.name}`, url: `/compare/?a=${t.id}&b=${x.id}` }))} />
+
+  {t.unverified && (
+    <p class="note">
+      <span class="unverified">unverified</span> These notes come from one documented source and haven't been checked against a second.
+      {t.family === 'world' && ' Musicians and regions tune this differently; the table shows one documented version.'}
+    </p>
+  )}
+
+  <h2>Steps {t.unverified && <span class="unverified">unverified</span>}</h2>
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th class="num">Step</th>
+          <th class="num">Cents</th>
+          {hasNames && <th>Note</th>}
+          {hasRatios && <th>Ratio</th>}
+          <th>Nearest simple ratio</th>
+          <th class="num">Error (cents)</th>
+          <th class="num">Hz</th>
+        </tr>
+      </thead>
+      <tbody>
+        {t.steps.map((s) => (
+          <tr>
+            <td class="num">{s.i}</td>
+            <td class="num">{fmtCents(s.cents, 2)}</td>
+            {hasNames && <td>{s.name ?? ''}</td>}
+            {hasRatios && <td>{s.ratio}</td>}
+            <td>{s.nearest?.ratio ?? '—'}</td>
+            <td class="num">{s.nearest ? fmtErr(s.nearest.error, 2) : ''}</td>
+            <td class="num">{s.freq.toFixed(2)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="aka">Nearest ratios come from all ratios up to the 15-odd-limit and are shown only within 15 cents. Frequencies use A4 = 440 Hz; step 0 is {t.rootName} at {t.rootHz.toFixed(2)} Hz.</p>
+  {notation[t.id as keyof typeof notation] && <div class="notation" set:html={notation[t.id as keyof typeof notation]} />}
 
   <Downloads file={fileName(t.id)} name={t.name} />
   <References sources={t.sources} contentIds={[t.id]} />
