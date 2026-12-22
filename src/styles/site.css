@@ -1,3 +1,6 @@
+/* Stop phone browsers enlarging text after the screen turns (leaving a sideways full screen
+   keyboard did this): the key names would no longer sit on their keys. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 :root {
   --bg: #fbfaf7;
   --fg: #1c1b19;

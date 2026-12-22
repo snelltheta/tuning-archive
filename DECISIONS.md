@@ -184,3 +184,9 @@ Choices made where the build spec was silent or left an option open. One line ea
 - **No single cause was found in the code.** A finger's note was released only when the browser reported that finger lifting. Some things on a phone stop that report: a system swipe, a notification, switching apps, or the keys being redrawn under the finger (changing tuning on the Keyboard page). When the report doesn't come, the note keeps sounding.
 - **Safety nets now cover each of those.** The keyboard lets go of everything when the page loses focus, is hidden or closed, or its keys are redrawn. On every touch anywhere on the page, it also lets go of any finger the browser no longer lists as down.
 - **Tests:** three of the four new tests fail on the old code and pass now. The fourth checks that a second finger still holds its own note.
+
+## Layout after full screen
+
+- **Likely cause: phone browsers enlarge text after the screen turns,** unless the page says not to with `text-size-adjust: 100%`. The site didn't say so (only the review page did). After a sideways full-screen keyboard turned back upright, enlarged key names no longer sat on their keys. I couldn't reproduce this on a real Android phone from here, so this is the likely cause rather than a confirmed one.
+- **Fix:** the whole site now sets `text-size-adjust: 100%`. After full screen closes and the page has settled, the keys are redrawn and the keyboard is scrolled back to where it was. It used to land about 70 pixels off.
+- **Test:** turns a phone-sized page sideways in full screen and back. It checks that the key names sit where they did on their keys, the keyboard is back in place, and text isn't enlarged.

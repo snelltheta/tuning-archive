@@ -46,3 +46,38 @@ test.describe('phone without element full screen', () => {
     await expect(shell).not.toHaveClass(/is-fs/);
   });
 });
+
+test.describe('after full screen', () => {
+  test.use({ viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true });
+
+  test('the page is laid out as before: text not enlarged, labels on their keys, keyboard back in place', async ({ page }) => {
+    await page.addInitScript(() => {
+      (Element.prototype as unknown as { requestFullscreen: undefined }).requestFullscreen = undefined;
+    });
+    await page.goto('/edo/31/');
+    await page.evaluate(() => document.querySelector('kb-shell')!.scrollIntoView({ block: 'center' }));
+    const where = () => page.evaluate(() => {
+      const kb = document.querySelector('tuning-keyboard')!;
+      const key = kb.querySelector('.key polygon')!.getBoundingClientRect();
+      const label = kb.querySelector('.key text')!.getBoundingClientRect();
+      return {
+        top: Math.round(document.querySelector('kb-shell')!.getBoundingClientRect().top),
+        // label centre relative to its key's centre
+        dx: Math.round(label.x + label.width / 2 - (key.x + key.width / 2)),
+        dy: Math.round(label.y + label.height / 2 - (key.y + key.height / 2)),
+      };
+    });
+    const before = await where();
+    const shell = page.locator('kb-shell').first();
+    await shell.locator('[data-fs]').click();
+    await page.setViewportSize({ width: 915, height: 412 }); // turned sideways
+    await page.waitForTimeout(200);
+    await shell.locator('[data-fs]').click();
+    await page.setViewportSize({ width: 412, height: 915 }); // upright again
+    await page.waitForTimeout(600);
+    const after = await where();
+    expect(Math.abs(after.top - before.top)).toBeLessThanOrEqual(2);
+    expect([after.dx, after.dy]).toEqual([before.dx, before.dy]);
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('text-size-adjust') || getComputedStyle(document.documentElement).getPropertyValue('-webkit-text-size-adjust'))).toBe('100%');
+  });
+});
