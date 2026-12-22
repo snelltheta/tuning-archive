@@ -10,7 +10,8 @@ import { track, pageContext } from './analytics';
 const KEY_ROWS = ['1234567890-=', 'qwertyuiop[]', 'asdfghjkl;\'', 'zxcvbnm,./'];
 
 class TuningKeyboard extends HTMLElement {
-  private pointers = new Map<number, Element>();
+  /** Mouse or pen buttons held down, and the key under each (null over a gap between keys). */
+  private pointers = new Map<number, Element | null>();
   private firstKeySent = false;
   private heldKeys = new Map<string, Element>();
 
@@ -90,7 +91,7 @@ class TuningKeyboard extends HTMLElement {
   /** Let go of every key this keyboard holds: fingers, mouse or pen, and computer keys. */
   releaseAll() {
     for (const [id, k] of this.touches) this.off(`t${id}`, k);
-    for (const [id, k] of this.pointers) this.off(String(id), k);
+    for (const [id, k] of this.pointers) if (k) this.off(String(id), k);
     for (const [ch, k] of this.heldKeys) this.off(`key-${ch}`, k);
     this.touches.clear();
     this.pointers.clear();
@@ -175,22 +176,22 @@ class TuningKeyboard extends HTMLElement {
   }
 
   private move(e: PointerEvent) {
-    const prev = this.pointers.get(e.pointerId);
-    if (!prev) return;
+    // Still held while crossing a gap between keys (hex keyboards have them): the next key
+    // reached plays. Forgetting the button there was why a mouse drag stopped after a note or two.
+    if (!this.pointers.has(e.pointerId)) return;
+    const prev = this.pointers.get(e.pointerId) ?? null;
     const key = this.keyAt(e.clientX, e.clientY);
     if (key === prev) return;
-    this.off(String(e.pointerId), prev);
-    if (key) {
-      this.pointers.set(e.pointerId, key);
-      this.on(String(e.pointerId), key, e.pointerType || 'mouse');
-    } else this.pointers.delete(e.pointerId);
+    if (prev) this.off(String(e.pointerId), prev);
+    this.pointers.set(e.pointerId, key);
+    if (key) this.on(String(e.pointerId), key, e.pointerType || 'mouse');
   }
 
   private up(e: PointerEvent) {
+    if (!this.pointers.has(e.pointerId)) return;
     const prev = this.pointers.get(e.pointerId);
-    if (!prev) return;
     this.pointers.delete(e.pointerId);
-    this.off(String(e.pointerId), prev);
+    if (prev) this.off(String(e.pointerId), prev);
   }
 
   private computerKey(e: KeyboardEvent): Element | null {

@@ -223,3 +223,9 @@ Choices made where the build spec was silent or left an option open. One line ea
 - **Crowded circles name every note in tiny type,** staggered in two rings past 53 notes. A sounding note's name grows on the ring, and also shows large in the middle of the circle, where a finger doesn't cover it. Steve suggested enlarging the name near the note; the middle is added because on a phone the finger sits over the note.
 - **Each side of a scale's shape shows how many steps it spans** (pitch view, scales up to 16 notes), and every corner has its note name. Steve asked for each part of the shape to be labelled; the corners were mostly named already, so the sides got step counts. The fifths view's star stays without side numbers, since its lines cross.
 - **"Play the circle" sits in the middle of the circle** (Steve's request). While playing it disappears, since the middle then shows the sounding note's name and a dragging finger crosses it. "Done playing" appears in the button row above the circle instead, out of the way of a finger. A swipe that starts on the middle button still scrolls the page.
+
+## Mouse drags across the keys
+
+- **Cause: a mouse drag forgot the button was down when it crossed a gap between keys.** The hex keyboards and the two-row step keyboards have small gaps between keys, so a drag stopped after the first note or two. The piano keyboard has no gaps, so it worked. Touch was not affected: a finger is picked up again on the next key.
+- **Fix: the button stays held across gaps,** and the next key reached plays. Releasing the button, or the safety nets, still let go as before.
+- **Test:** a real mouse drag across five keys on a hex, a piano and a step keyboard must sound every key in order. The hex and step cases failed on the old code. The pitch circle was checked with a mouse too and already worked.

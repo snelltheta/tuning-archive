@@ -498,3 +498,28 @@ test.describe('pitch circle plays like a keyboard on a phone', () => {
     expect(await voices(page)).toBe(0);
   });
 });
+
+for (const path of ['/edo/31/', '/historical/werckmeister-3/', '/world/maqam-rast/']) {
+  test(`a mouse dragged across the keys plays every key it reaches, gaps and all: ${path}`, async ({ page }) => {
+    await page.goto(path);
+    const steps = [0, 1, 2, 3, 4];
+    const { pts, want } = await page.evaluate((steps) => {
+      const kb = document.querySelector('tuning-keyboard')!;
+      kb.scrollIntoView({ block: 'center' });
+      const keys = steps.map((s) => kb.querySelector(`[data-step="${s}"]`)!);
+      return {
+        pts: keys.map((k) => { const r = k.querySelector('polygon')!.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }),
+        want: keys.map((k) => Math.round(Number(k.getAttribute('data-freq')))),
+      };
+    }, steps);
+    await page.mouse.move(pts[0].x, pts[0].y);
+    await page.mouse.down();
+    for (const p of pts.slice(1)) await page.mouse.move(p.x, p.y, { steps: 8 });
+    await page.mouse.up();
+    const ons: number[] = await page.evaluate(() => (window as any).__notes.filter((n: any) => n.on).map((n: any) => Math.round(n.freq)));
+    let i = 0;
+    for (const f of ons) if (f === want[i]) i++;
+    expect(i).toBe(want.length); // every key reached sounded, in order
+    expect(await page.evaluate(() => (window as any).__taSynth.activeVoices)).toBe(0);
+  });
+}
