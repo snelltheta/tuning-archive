@@ -569,3 +569,128 @@ test('Play on the Keyboard page plays the tuning picked, and picking another sto
   await page.selectOption('#tuning-pick', 'maqam-hijaz');
   await expect.poll(() => page.evaluate(() => (window as any).__taSynth.activeVoices + (window as any).__taSynth.timers.length)).toBe(0);
 });
+
+test.describe('typing keys play the keyboard, by physical position', () => {
+  /** Press and release a physical key (by its code), and return the step that sounded, or null. */
+  async function stepFor(page: any, code: string) {
+    await page.evaluate(() => ((window as any).__notes = []));
+    await page.keyboard.down(code);
+    await page.keyboard.up(code);
+    const f = await page.evaluate(() => (window as any).__notes.find((n: any) => n.on)?.freq ?? null);
+    if (f === null) return null;
+    return page.evaluate((f: number) => {
+      const k = [...document.querySelectorAll('tuning-keyboard .key')].find((k) => Math.abs(Number(k.getAttribute('data-freq')) - f) < 0.01);
+      return k ? Number(k.getAttribute('data-step')) : -999;
+    }, f);
+  }
+
+  test('piano: Z row white keys, S D G H J black keys, Q and the numbers an octave up', async ({ page }) => {
+    await page.goto('/historical/werckmeister-3/');
+    const got: Record<string, number | null> = {};
+    for (const c of ['KeyZ', 'KeyS', 'KeyX', 'KeyD', 'KeyC', 'KeyF', 'KeyV', 'KeyG', 'KeyM', 'KeyQ', 'Digit2', 'KeyW', 'KeyI', 'Digit1']) got[c] = await stepFor(page, c);
+    expect(got).toEqual({ KeyZ: 0, KeyS: 1, KeyX: 2, KeyD: 3, KeyC: 4, KeyF: null, KeyV: 5, KeyG: 6, KeyM: 11, KeyQ: 12, Digit2: 13, KeyW: 14, KeyI: 24, Digit1: null });
+  });
+
+  test('two-row keyboard: Z S X D zigzag up through the notes, then Q 2 W 3 carry on', async ({ page }) => {
+    await page.goto('/keyboard/?t=maqam-hijaz');
+    await page.waitForFunction(() => location.search.includes('hijaz') && document.querySelector('#kb-host title'));
+    const codes = ['KeyZ', 'KeyS', 'KeyX', 'KeyD', 'KeyC', 'KeyF', 'KeyV', 'KeyG', 'KeyB', 'KeyH', 'KeyN', 'KeyJ', 'KeyM', 'KeyK', 'Comma'];
+    const steps = [];
+    for (const c of codes) steps.push(await stepFor(page, c));
+    expect(steps).toEqual([...Array(15).keys()]); // two octaves of a 7-note scale: every key
+  });
+
+  test('two-row keyboard, long: after Z row and A row, Q 2 W 3 carry on up', async ({ page }) => {
+    await page.goto('/keyboard/?t=shruti-22');
+    await page.waitForFunction(() => location.search.includes('shruti') && document.querySelector('#kb-host title'));
+    const got = [];
+    for (const c of ['Slash', 'Quote', 'KeyQ', 'Digit2', 'KeyW', 'Digit3']) got.push(await stepFor(page, c));
+    expect(got).toEqual([18, 19, 20, 21, 22, null]); // 22 steps: the octave is the last key
+  });
+
+  test('hexagons: neighbouring typing keys play neighbouring hexagons, root on Q', async ({ page }) => {
+    await page.goto('/keyboard/');
+    const pos = async (code: string) => {
+      await page.evaluate(() => ((window as any).__notes = []));
+      await page.keyboard.down(code);
+      const p = await page.evaluate(() => {
+        const k = document.querySelector('#kb-host .key.down') as SVGGElement; // the key held down
+        const b = (k as SVGGElement).getBBox();
+        return { x: b.x + b.width / 2, y: b.y + b.height / 2, w: b.width, step: Number(k.getAttribute('data-step')) };
+      });
+      await page.keyboard.up(code);
+      return p;
+    };
+    const q = await pos('KeyQ');
+    expect(q.step).toBe(0);
+    const w = await pos('KeyW');
+    expect(Math.abs(w.x - q.x - q.w)).toBeLessThan(3); // right next door
+    expect(Math.abs(w.y - q.y)).toBeLessThan(1);
+    // As on a real keyboard: A below and to the right of Q, 1 and 2 above-left and above-right.
+    const a = await pos('KeyA');
+    expect(a.y).toBeGreaterThan(q.y + 10);
+    expect(Math.abs(a.x - (q.x + q.w / 2))).toBeLessThan(3);
+    const one = await pos('Digit1');
+    const two = await pos('Digit2');
+    expect(two.y).toBeLessThan(q.y - 10);
+    expect(Math.abs(one.x - (q.x - q.w / 2))).toBeLessThan(3);
+    expect(Math.abs(two.x - (q.x + q.w / 2))).toBeLessThan(3);
+    const z = await pos('KeyZ');
+    expect(Math.abs(z.x - (a.x + a.w / 2))).toBeLessThan(3); // Z below-right of A
+  });
+
+  test('works on any layout: the key position counts, not the letter; Shift on release leaves nothing on', async ({ page }) => {
+    await page.goto('/historical/werckmeister-3/');
+    // An AZERTY "A" is the key where QWERTY has Q: it must play what Q plays.
+    await page.evaluate(() => ((window as any).__notes = []));
+    await page.dispatchEvent('body', 'keydown', { code: 'KeyQ', key: 'a' });
+    await page.dispatchEvent('body', 'keyup', { code: 'KeyQ', key: 'a' });
+    const azerty = await page.evaluate(() => (window as any).__notes.find((n: any) => n.on)?.freq);
+    expect(await stepFor(page, 'KeyQ')).toBe(12);
+    const q12 = await page.evaluate(() => Number(document.querySelector('tuning-keyboard .key[data-step="12"]')!.getAttribute('data-freq')));
+    expect(Math.abs(azerty - q12)).toBeLessThan(0.01);
+    // Press 1... no: press Z, then Shift goes down and Z comes up as "Z": the note must stop.
+    await page.keyboard.down('KeyZ');
+    await page.keyboard.down('Shift');
+    await page.keyboard.up('KeyZ');
+    await page.keyboard.up('Shift');
+    expect(await page.evaluate(() => (window as any).__taSynth.activeVoices)).toBe(0);
+  });
+
+  test('typing in a box, browser shortcuts and Tab keep working', async ({ page }) => {
+    await page.goto('/keyboard/');
+    await page.evaluate(() => ((window as any).__notes = []));
+    await page.locator('#tuning-pick').focus();
+    await page.keyboard.press('KeyZ'); // the list has focus: no note
+    await page.keyboard.press('Control+KeyC');
+    expect(await page.evaluate(() => (window as any).__notes.length)).toBe(0);
+    await page.locator('h1').click();
+    await page.keyboard.press('Tab');
+    expect(await page.evaluate(() => document.activeElement?.tagName)).not.toBe('BODY');
+  });
+
+  test('"Show typing keys" puts letters on the keys, and they follow a new tuning', async ({ page }) => {
+    await page.goto('/keyboard/');
+    await expect(page.locator('[data-keys-toggle]').first()).toBeVisible();
+    await expect(page.locator('[data-keys-toggle]').first()).toHaveAttribute('aria-pressed', 'true'); // on by default here
+    await expect.poll(() => page.locator('#kb-host .kb-hint').count()).toBeGreaterThan(30);
+    const qHint = await page.evaluate(() => document.querySelector('#kb-host .key[data-step="0"][data-keys] .kb-hint')?.textContent);
+    expect(qHint).toBe('Q');
+    // Picking another tuning redraws the keys, letters and all.
+    await page.selectOption('#tuning-pick', 'werckmeister-3');
+    await expect.poll(() => page.evaluate(() => document.querySelector('#kb-host .key[data-step="1"] .kb-hint')?.textContent)).toBe('S');
+    // One letter per key; the second C shows Q (its own octave's row), not the comma.
+    expect(await page.evaluate(() => document.querySelector('#kb-host .key[data-step="12"] .kb-hint')?.textContent)).toBe('Q');
+    expect(await page.evaluate(() => document.querySelector('#kb-host .key[data-step="13"] .kb-hint')?.textContent)).toBe('2');
+    await page.locator('[data-keys-toggle]').first().click();
+    await expect(page.locator('#kb-host .kb-hint')).toHaveCount(0);
+  });
+});
+
+test('typing keys stay off on a phone: no "Show typing keys" button', async ({ browser }) => {
+  const ctx = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 412, height: 915 } });
+  const page = await ctx.newPage();
+  await page.goto('/keyboard/');
+  await expect(page.locator('[data-keys-toggle]').first()).toBeHidden();
+  await ctx.close();
+});

@@ -37,9 +37,33 @@ export function keyboardSvg(t: KeyboardTuning, opts: { lit?: number[]; ring?: nu
   const nameOf = (s: number) => t.names[mod(s, N)] ?? String(mod(s, N));
   const hue = (s: number) => Math.round((360 * mod(s, N)) / N);
   const maxRow = Math.max(...geo.keys.map((x) => x.row));
-  const kbRow = (k: (typeof keys)[number]) => {
-    if (geo.shape === 'hex') return maxRow - k.row <= 3 ? 3 - (maxRow - k.row) : -1;
-    return k.row === 1 ? 3 : 2;
+  // Typing keys for each on-screen key, by physical position (see client/keyboard.ts): "t:u",
+  // t the typing row (0 numbers, 1 QWERTY, 2 ASDF, 3 ZXCV) and u its place along the row in
+  // key widths, each row half a key left of the one below (Z is 0, A -0.5, Q -1, 1 -1.5).
+  const HEX_W = Math.sqrt(3) * 20;
+  const rootRow = large ? 4 : 3;
+  const root = geo.keys.find((k) => k.step === 0 && k.row === rootRow) ?? geo.keys[0];
+  const half = (u: number) => String(Math.round(u * 2) / 2);
+  const typing = (k: (typeof keys)[number]): string[] => {
+    if (geo.shape === 'hex') {
+      // The bottom four rows of hexes are the four typing rows, root on the first letter key
+      // of its row; neighbouring typing keys are neighbouring hexes.
+      const t = 3 - (maxRow - k.row);
+      const t0 = 3 - (maxRow - root.row);
+      if (t < 0) return [];
+      return [`${t}:${half((k.x - root.x) / HEX_W + (t0 - 3) / 2)}`];
+    }
+    if (geo.shape === 'piano') {
+      // Tracker layout: Z row white keys from the low C, S D G H J the black keys between;
+      // Q row white keys from the next C, 2 3 5 6 7 the black keys.
+      const lowRows = k.black ? `2:${k.col + 0.5}` : `3:${k.col}`;
+      const highRows = k.black ? `0:${half(k.col - 7.5)}` : `1:${k.col - 8}`;
+      return k.col >= 7 ? [highRows, lowRows] : [lowRows]; // upper rows from the second C up
+    }
+    // Two-row steps: the zigzag runs Z S X D C F..., then carries on Q 2 W 3 E 4...
+    const lowRows = k.row === 1 ? `3:${k.col}` : `2:${k.col + 0.5}`;
+    const highRows = k.row === 1 ? `1:${k.col - 11}` : `0:${half(k.col - 10.5)}`;
+    return k.col >= 10 ? [highRows, lowRows] : [lowRows];
   };
   const fontSize = geo.shape === 'hex' ? (N > 41 ? 7.5 : 9.5) : 10;
   const label = opts.label ?? `Keyboard for ${t.name}${opts.lit ? `, with ${litSet.size} notes lit` : ''}`;
@@ -47,7 +71,6 @@ export function keyboardSvg(t: KeyboardTuning, opts: { lit?: number[]; ring?: nu
   parts.push(`<svg viewBox="0 0 ${geo.width} ${geo.height}" role="img" aria-label="${esc(label)}" preserveAspectRatio="xMidYMid meet">`);
   for (const k of keys) {
     const isLit = litSet.has(mod(k.step, N));
-    const row = kbRow(k);
     const fill =
       geo.shape === 'piano'
         ? k.black
@@ -75,8 +98,9 @@ export function keyboardSvg(t: KeyboardTuning, opts: { lit?: number[]; ring?: nu
           ? `hsl(${hue(k.step)} 62% 54%)`
           : '#575757';
     const textFill = geo.shape === 'piano' && !k.black ? '#111' : isLit ? '#fff' : '#a3a3a3';
-    const cls = ['key', isLit ? 'lit' : '', ringSet.has(k.step) ? 'ring' : '', mod(k.step, N) === 0 ? 'root' : ''].filter(Boolean).join(' ');
-    const rowAttrs = row >= 0 ? ` data-kbrow="${row}" data-kbcol="${k.col}"` : '';
+    const cls = ['key', k.black ? 'black' : '', isLit ? 'lit' : '', ringSet.has(k.step) ? 'ring' : '', mod(k.step, N) === 0 ? 'root' : ''].filter(Boolean).join(' ');
+    const ty = typing(k);
+    const rowAttrs = ty.length ? ` data-keys="${ty.join(' ')}"` : '';
     parts.push(`<g class="${cls}" data-step="${k.step}" data-freq="${freqOf(t, k.step).toFixed(3)}"${rowAttrs}>`);
     parts.push(`<polygon points="${k.points}" style="--f:${fill};--fd:${downFill}"/>`);
     if (!(geo.shape === 'piano' && k.black && !isLit)) {

@@ -235,3 +235,13 @@ Choices made where the build spec was silent or left an option open. One line ea
 - **Long names now fit their keys.** The step keyboards drew every name at one size, so "B half-flat" spilled over the next keys. Half-flat is now written "½♭" (both characters are in the standard fonts on phones and computers), a two-word name such as "A koron" goes on two lines, and anything still too wide is drawn smaller. Hovering a key shows its full name. A test checks every key of every tuning.
 - **Play follows the tuning picked on the Keyboard page.** The Play button read its notes once, when the page loaded, so it kept playing the first tuning. It now reads them each time it's pressed, and picking another tuning stops anything still playing.
 - **Mouse drags, slow or fast:** a slow drag with pauses between keys plays every key too. Fast drags sometimes got further before the fix because the mouse could jump over a gap between keys without the browser reporting a position inside it.
+
+## Typing keys play the keyboard
+
+- **Every keyboard on the site now plays from the computer's keys,** not only the Keyboard page's. When a page has more than one, the last one played with the mouse listens; otherwise the first.
+- **Keys go by physical position, not the letter,** so the shape is the same on AZERTY, QWERTZ, Dvorak and others. The old version went by letter: wrong on those layouts, and Shift between press and release could leave a note on.
+- **Hexagon keyboards (EDOs): the four rows of typing keys are the bottom four rows of hexagons.** Typing rows are staggered much like hexagon rows, so neighbouring keys play neighbouring hexagons, the way isomorphic hex players such as Hexatone and the Terpstra web app do it. The root is on Q on the Keyboard page.
+- **Piano keyboards (12-note tunings): the tracker and DAW layout** most computer-keyboard players know. The Z row is the white keys and S D G H J the black keys; Q and the number row play the next octave the same way.
+- **Two-row keyboards (world scales and other small tunings): Z S X D C F… zigzag up through the notes,** matching the zigzag on screen, then Q 2 W 3 E… carry on. That reaches all 25 keys of a two-octave small scale, and 22-shruti's whole octave.
+- **"Show typing keys" puts each key's letter on the note it plays.** It's on by default on the Keyboard page, off elsewhere, and the choice is remembered. Chrome and Edge give the visitor's own letters; other browsers show US letters, which still mark the right positions. It appears only where there's a mouse, so phones don't get it.
+- Typing in the tuning list or a search box, browser shortcuts (Ctrl, Cmd, Alt) and Tab keep working.

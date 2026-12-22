@@ -28,7 +28,10 @@ const crumbs = [{ name: 'Home', url: '/' }, { name: 'Keyboard', url: '/keyboard/
   </div>
   <div id="kb-host"><Keyboard tuning={t} large /></div>
   <p>
-    On a computer, the four rows of letter and number keys play the top four rows of the keyboard.
+    On a computer, your typing keys play it too. <strong>Show typing keys</strong> puts each key's letter on the note it plays.
+    On a hexagon keyboard the four rows of typing keys are the bottom four rows of hexagons, so neighbouring keys play neighbouring notes.
+    On a piano keyboard the Z row plays the white keys and the row above it the black keys, with Q and the number row an octave up.
+    On a two-row keyboard, Z S X D C F… zigzag up through the notes, then Q 2 W 3 E… carry on.
     Several fingers play several notes at once. <a href="/learn/reading-the-keyboard/">How to read the keyboard</a>.
   </p>
   <HubIntro id="keyboard" />
@@ -49,7 +52,7 @@ const crumbs = [{ name: 'Home', url: '/' }, { name: 'Keyboard', url: '/keyboard/
     synth().allOff();
     const host = document.querySelector('#kb-host tuning-keyboard') as HTMLElement;
     const { svg, shape } = keyboardSvg(t, { large: true });
-    host.className = `kb kb-${shape} kb-large`;
+    host.className = `kb kb-${shape} kb-large${host.classList.contains('show-keys') ? ' show-keys' : ''}`;
     host.innerHTML = svg;
     link.href = t.url;
     link.textContent = `About ${t.name}`;

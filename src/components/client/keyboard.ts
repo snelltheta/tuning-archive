@@ -7,12 +7,32 @@
 import { synth, type NoteEventDetail } from './audio';
 import { track, pageContext } from './analytics';
 
-const KEY_ROWS = ['1234567890-=', 'qwertyuiop[]', 'asdfghjkl;\'', 'zxcvbnm,./'];
+// Typing keys by physical position (KeyboardEvent.code), so the shape holds on any layout
+// (AZERTY, QWERTZ, Dvorak...). Each row: its codes, and the place of its first key in key
+// widths, with each row half a key left of the one below. The SVG gives each on-screen key
+// the places that play it (data-keys, see lib/keyboard-svg.ts).
+const digits = [...'1234567890'].map((d) => `Digit${d}`);
+const letters = (s: string) => [...s].map((c) => `Key${c}`);
+const TYPING_ROWS: [string[], number][] = [
+  [['Backquote', ...digits, 'Minus', 'Equal'], -2.5],
+  [[...letters('QWERTYUIOP'), 'BracketLeft', 'BracketRight'], -1],
+  [[...letters('ASDFGHJKL'), 'Semicolon', 'Quote'], -0.5],
+  [['IntlBackslash', ...letters('ZXCVBNM'), 'Comma', 'Period', 'Slash'], -1],
+];
+const PLACE = new Map<string, string>();
+TYPING_ROWS.forEach(([codes, start], t) => codes.forEach((c, i) => PLACE.set(c, `${t}:${String(start + i)}`)));
+/** What each key shows on a US keyboard, used when the browser can't say (see hints). */
+const US: Record<string, string> = { Backquote: '`', Minus: '-', Equal: '=', BracketLeft: '[', BracketRight: ']', Semicolon: ';', Quote: "'", IntlBackslash: '\\', Comma: ',', Period: '.', Slash: '/' };
+const usLabel = (code: string) => US[code] ?? code.replace(/^(Key|Digit)/, '');
+let layoutMap: Promise<Map<string, string> | null> | null = null;
+const HINTS_KEY = 'ta-typing-keys';
 
 class TuningKeyboard extends HTMLElement {
   /** Mouse or pen buttons held down, and the key under each (null over a gap between keys). */
   private pointers = new Map<number, Element | null>();
   private firstKeySent = false;
+  /** The keyboard the typing keys play: the last one played by hand, else the first on the page. */
+  static active: TuningKeyboard | null = null;
   private heldKeys = new Map<string, Element>();
 
   connectedCallback() {
@@ -37,12 +57,34 @@ class TuningKeyboard extends HTMLElement {
     document.addEventListener('visibilitychange', () => document.hidden && this.releaseAll());
     for (const t of ['touchstart', 'touchend', 'touchcancel'] as const)
       document.addEventListener(t, (e) => this.dropLostTouches(e), { capture: true, passive: true });
-    new MutationObserver(() => this.releaseAll()).observe(this, { childList: true });
-    window.addEventListener('ta-note', (e) => this.showNote((e as CustomEvent<NoteEventDetail>).detail));
-    if (this.hasAttribute('data-computer-keys')) {
-      window.addEventListener('keydown', (e) => this.keyDown(e));
-      window.addEventListener('keyup', (e) => this.keyUp(e));
+    new MutationObserver(() => {
+      this.releaseAll();
+      void this.drawHints(); // a redrawn keyboard gets its letters back
+    }).observe(this, { childList: true });
+    const mine = () => (TuningKeyboard.active = this);
+    this.addEventListener('pointerdown', mine);
+    this.addEventListener('touchstart', mine, { passive: true });
+    // "Show typing keys": only where there's a mouse, so phones don't get the button.
+    const toggle = this.closest('kb-shell')?.querySelector<HTMLButtonElement>('[data-keys-toggle]');
+    if (toggle && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      toggle.hidden = false;
+      const saved = localStorage.getItem(HINTS_KEY);
+      const set = (on: boolean) => {
+        this.classList.toggle('show-keys', on);
+        toggle.setAttribute('aria-pressed', String(on));
+        void this.drawHints();
+      };
+      set(saved === null ? this.classList.contains('kb-large') : saved === '1');
+      toggle.addEventListener('click', () => {
+        const on = !this.classList.contains('show-keys');
+        localStorage.setItem(HINTS_KEY, on ? '1' : '0');
+        mine();
+        set(on);
+      });
     }
+    window.addEventListener('ta-note', (e) => this.showNote((e as CustomEvent<NoteEventDetail>).detail));
+    window.addEventListener('keydown', (e) => this.keyDown(e));
+    window.addEventListener('keyup', (e) => this.keyUp(e));
   }
 
   /** Keys lit by playback, by note key. */
@@ -92,7 +134,7 @@ class TuningKeyboard extends HTMLElement {
   releaseAll() {
     for (const [id, k] of this.touches) this.off(`t${id}`, k);
     for (const [id, k] of this.pointers) if (k) this.off(String(id), k);
-    for (const [ch, k] of this.heldKeys) this.off(`key-${ch}`, k);
+    for (const [code, k] of this.heldKeys) this.off(`key-${code}`, k);
     this.touches.clear();
     this.pointers.clear();
     this.heldKeys.clear();
@@ -198,27 +240,65 @@ class TuningKeyboard extends HTMLElement {
     if (e.metaKey || e.ctrlKey || e.altKey) return null;
     const t = e.target as HTMLElement;
     if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return null;
-    const ch = e.key.toLowerCase();
-    const row = KEY_ROWS.findIndex((r) => r.includes(ch));
-    if (row < 0) return null;
-    const col = KEY_ROWS[row].indexOf(ch);
-    return this.querySelector(`[data-kbrow="${row}"][data-kbcol="${col}"]`);
+    const a = TuningKeyboard.active?.isConnected ? TuningKeyboard.active : document.querySelector('tuning-keyboard');
+    if (a !== this) return null;
+    const place = PLACE.get(e.code);
+    if (!place) return null;
+    return [...this.querySelectorAll('[data-keys]')].find((k) => k.getAttribute('data-keys')!.split(' ').includes(place)) ?? null;
   }
 
   private keyDown(e: KeyboardEvent) {
+    if (this.heldKeys.has(e.code)) {
+      if (e.repeat) e.preventDefault(); // a held key repeating: no typing, no scrolling
+      return;
+    }
     if (e.repeat) return;
     const key = this.computerKey(e);
     if (!key) return;
     e.preventDefault();
-    this.heldKeys.set(e.key.toLowerCase(), key);
-    this.on(`key-${e.key.toLowerCase()}`, key, 'keyboard');
+    this.heldKeys.set(e.code, key);
+    this.on(`key-${e.code}`, key, 'keyboard');
   }
 
+  // Let go by physical key, so Shift or a layout's dead keys changing the character between
+  // press and release can't leave a note on.
   private keyUp(e: KeyboardEvent) {
-    const key = this.heldKeys.get(e.key.toLowerCase());
+    const key = this.heldKeys.get(e.code);
     if (!key) return;
-    this.heldKeys.delete(e.key.toLowerCase());
-    this.off(`key-${e.key.toLowerCase()}`, key);
+    this.heldKeys.delete(e.code);
+    this.off(`key-${e.code}`, key);
+  }
+
+  /** Letters on the keys, for "Show typing keys". The browser's layout map gives the user's own
+   *  letters where it can (Chrome, Edge); elsewhere the US letters stand in. */
+  async drawHints() {
+    const nav = navigator as Navigator & { keyboard?: { getLayoutMap?: () => Promise<Map<string, string>> } };
+    layoutMap ??= nav.keyboard?.getLayoutMap ? nav.keyboard.getLayoutMap().catch(() => null) : Promise.resolve(null);
+    const map = await layoutMap;
+    // Clear and draw only after the wait, so overlapping calls can't add letters twice or
+    // after the button was turned off.
+    for (const h of this.querySelectorAll('.kb-hint')) h.remove();
+    if (!this.classList.contains('show-keys')) return;
+    const byPlace = new Map<string, string>();
+    // No letter for the key left of Z: only ISO keyboards have it (it still plays there).
+    for (const [code, place] of PLACE) if (code !== 'IntlBackslash' && !byPlace.has(place)) byPlace.set(place, (map?.get(code) ?? usLabel(code)).toUpperCase());
+    const NS = 'http://www.w3.org/2000/svg';
+    for (const g of this.querySelectorAll<SVGGElement>('[data-keys]')) {
+      // One letter per key: the first listed (the upper rows, where a key has two).
+      const labels = g.getAttribute('data-keys')!.split(' ').map((p) => byPlace.get(p)).filter(Boolean).slice(0, 1);
+      if (!labels.length) continue;
+      const box = g.querySelector('polygon')!.getBBox();
+      const t = document.createElementNS(NS, 'text');
+      t.setAttribute('class', 'kb-hint');
+      t.setAttribute('x', String(box.x + box.width / 2));
+      // Below the name on hexes and steps; above it on piano keys, whose names sit low.
+      const at = this.classList.contains('kb-piano') ? (g.querySelector('polygon')!.getBBox().height < 100 ? 0.4 : 0.7) : this.classList.contains('kb-hex') ? 0.8 : 0.9;
+      t.setAttribute('y', String(box.y + box.height * at));
+      t.setAttribute('font-size', String(Math.min(9, box.width * 0.3)));
+      t.setAttribute('aria-hidden', 'true');
+      t.textContent = labels.join(' ');
+      g.appendChild(t);
+    }
   }
 }
 
