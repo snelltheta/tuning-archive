@@ -169,3 +169,11 @@ Choices made where the build spec was silent or left an option open. One line ea
 - **The tap area is a band around the ring,** from about a finger's width inside it to a finger's width outside. Taps in the middle of the circle do nothing, so scrolling past it is safe.
 - **"Nearest" means nearest by angle,** so it works the same in the pitch and chain views. Dots stay the size they were, so the drawing doesn't change.
 - **A scale's notes are joined by lines in pitch order in both views.** In the pitch view this is the polygon it had. In the fifths view it is a star: the path the scale takes through the circle of fifths. The full tuning gets no lines, since the ring itself is its path.
+
+## Loud notes when playing fast
+
+- **Cause: a note let go straight after it started faded out from the wrong level.** The release began from `env.gain.value`. Until the audio thread has run once, that still reads 1 (the default), not the 0.12 peak. So a quick tap faded out from about eight times too loud. Phones run the audio thread in larger chunks, so they hit it more often.
+- **Fix: the release now starts from a level worked out from the note's own attack and release ramps** (`envAt` in `src/components/client/audio.ts`), never read back from the browser.
+- **A limiter now sits after the volume control.** Ten notes held at once can add up past full scale. It only acts above about -3 dB, so normal playing sounds the same.
+- **Checked and ruled out: one tap firing two notes.** Fingers use touch events only, and the keyboard ignores pointer events from touch, so a tap plays one note.
+- **A test plays 40 very fast notes through the real audio engine and measures the output.** Before the fix the loudest moment was 1.77, which clips; a held note peaks at 0.12. After the fix fast notes peak at 0.12 too.

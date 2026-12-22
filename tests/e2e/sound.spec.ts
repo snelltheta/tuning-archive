@@ -234,3 +234,44 @@ test.describe('pitch circle on a phone', () => {
     await expect.poll(() => page.evaluate(() => (window as any).__notes.filter((n: any) => n.on).map((n: any) => n.freq).at(-1))).toBeCloseTo(freq, 1);
   });
 });
+
+test('very quick notes never come out louder than a held note', async ({ page }) => {
+  await page.goto('/keyboard/');
+  await pointer(page, 'pointerdown', 1, 0); // makes the AudioContext
+  await pointer(page, 'pointerup', 1, 0);
+  const peaks = await page.evaluate(async () => {
+    const s = (window as any).__taSynth;
+    const ctx: AudioContext = s.ctx;
+    await ctx.resume();
+    const an = ctx.createAnalyser();
+    an.fftSize = 2048;
+    s.master.connect(an);
+    const buf = new Float32Array(an.fftSize);
+    let peak = 0;
+    const watch = () => {
+      an.getFloatTimeDomainData(buf);
+      for (const x of buf) peak = Math.max(peak, Math.abs(x));
+    };
+    const id = setInterval(watch, 10);
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    // One held note: the normal loudness.
+    s.noteOn('t-held', 263);
+    await wait(300);
+    s.noteOff('t-held');
+    await wait(200);
+    const held = peak;
+    peak = 0;
+    // Fast taps: each note let go straight away, and the next one pressed at once.
+    for (let i = 0; i < 40; i++) {
+      s.noteOn(`t-${i % 3}`, 263 * 2 ** ((i % 7) / 31));
+      if (i % 2) s.noteOff(`t-${i % 3}`);
+      await wait(i % 3 === 0 ? 0 : 8);
+      s.noteOff(`t-${i % 3}`);
+    }
+    await wait(300);
+    clearInterval(id);
+    return { held, fast: peak };
+  });
+  expect(peaks.held).toBeGreaterThan(0.01); // the browser really rendered sound
+  expect(peaks.fast).toBeLessThan(peaks.held * 1.6);
+});

@@ -21,6 +21,9 @@ interface Voice {
   held: boolean;
   releasing: boolean;
   endsAt: number;
+  /** The release ramp, if one is set: from relFrom at relAt down to zero at endsAt. */
+  relAt: number;
+  relFrom: number;
 }
 
 export interface NoteEventDetail {
@@ -63,7 +66,15 @@ class Synth {
       this.ctx = new AC();
       this.master = this.ctx.createGain();
       this.master.gain.value = this.volume;
-      this.master.connect(this.ctx.destination);
+      // A limiter after the volume: ten notes held at once can add up past full scale, which
+      // would clip. Below about -3 dB it does nothing, so normal playing sounds the same.
+      const limit = this.ctx.createDynamicsCompressor();
+      limit.threshold.value = -3;
+      limit.knee.value = 0;
+      limit.ratio.value = 20;
+      limit.attack.value = 0.002;
+      limit.release.value = 0.1;
+      this.master.connect(limit).connect(this.ctx.destination);
     }
     // Safari reports 'interrupted' after a phone call or another app took the sound.
     const state = this.ctx.state as string;
@@ -110,7 +121,7 @@ class Synth {
     filter.connect(env).connect(this.master!);
     o1.start(t);
     o2.start(t);
-    const v: Voice = { key, freq, oscs: [o1, o2], env, started: t, held: false, releasing: false, endsAt: Infinity };
+    const v: Voice = { key, freq, oscs: [o1, o2], env, started: t, held: false, releasing: false, endsAt: Infinity, relAt: Infinity, relFrom: PEAK };
     o1.onended = () => {
       env.disconnect();
       this.voices = this.voices.filter((x) => x !== v);
@@ -169,9 +180,16 @@ class Synth {
     if (v.held || !v.releasing) v.key = `${v.key}#released${t}`;
     v.held = false;
     v.releasing = true;
+    // Start the fade from where the envelope is now, worked out from its own ramps. Reading
+    // env.gain.value is wrong here: until the audio thread has run, it still says 1 (the
+    // default), not the 0.12 peak, so a note let go straight after it started faded out
+    // from about eight times too loud.
+    const from = envAt(v, t);
+    v.relAt = t;
+    v.relFrom = from;
     v.endsAt = t + release;
     v.env.gain.cancelScheduledValues(t);
-    v.env.gain.setValueAtTime(v.env.gain.value, t);
+    v.env.gain.setValueAtTime(from, t);
     v.env.gain.linearRampToValueAtTime(0, t + release);
     for (const o of v.oscs) {
       try {
@@ -199,8 +217,10 @@ class Synth {
       const next = ons.find((o) => o >= n.off);
       const release = next === undefined ? RELEASE : Math.min(RELEASE, (next - n.off) / 1000 + CUT);
       const v = this.voice(n.key, n.freq, t0);
-      v.env.gain.setValueAtTime(PEAK, Math.max(t0 + ATTACK, t1));
-      v.env.gain.linearRampToValueAtTime(0, Math.max(t0 + ATTACK, t1) + release);
+      v.relAt = Math.max(t0 + ATTACK, t1);
+      v.endsAt = v.relAt + release;
+      v.env.gain.setValueAtTime(PEAK, v.relAt);
+      v.env.gain.linearRampToValueAtTime(0, v.endsAt);
       for (const o of v.oscs) o.stop(Math.max(t0 + ATTACK, t1) + release + 0.02);
       const ms = (t: number) => Math.max(0, (t - now) * 1000);
       this.timers.push(
@@ -215,7 +235,6 @@ class Synth {
           if (!v.held) return;
           v.held = false;
           v.releasing = true;
-          v.endsAt = t1 + release;
           this.emit(false, v.key, v.freq);
         }, ms(t1)),
       );
@@ -250,6 +269,14 @@ class Synth {
     this.run(notes, cues);
     return t - GROUP_GAP;
   }
+}
+
+/** The envelope's level at time t, from its attack and release ramps. */
+export function envAt(v: Pick<Voice, 'started' | 'relAt' | 'relFrom' | 'endsAt'>, t: number): number {
+  if (t <= v.started) return 0;
+  if (t < v.relAt) return PEAK * Math.min(1, (t - v.started) / ATTACK);
+  if (t >= v.endsAt) return 0;
+  return v.relFrom * (1 - (t - v.relAt) / (v.endsAt - v.relAt));
 }
 
 /** Lay out a scale, chord or broken chord as timed notes starting at `at` ms. Returns its length. */
