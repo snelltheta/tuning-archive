@@ -87,6 +87,20 @@ export function circleSvg(t: DTuning, o: CircleOptions): string {
     const order = [...lit].sort((p, q) => t.cents[p] - t.cents[q]);
     const pts = order.map((s) => { const q = at(angle(s), R); return `${q.x},${q.y}`; }).join(' ');
     parts.push(`<polygon class="pc-shape${o.view === 'chain' ? ' pc-star' : ''}" points="${pts}" />`);
+    // Pitch view: each side of the shape shows how many steps it spans, between its corners.
+    if (o.view === 'pitch' && lit.size <= 16) {
+      order.forEach((a, i) => {
+        const b = order[(i + 1) % order.length];
+        const steps = (b - a + n) % n;
+        const pa = at(angle(a), R);
+        const pb = at(angle(b), R);
+        const mx = (pa.x + pb.x) / 2 - C;
+        const my = (pa.y + pb.y) / 2 - C;
+        const len = Math.hypot(mx, my) || 1;
+        const k = Math.max(0, len - 13) / len; // just inside the side
+        parts.push(`<text class="pc-edge" x="${f2(C + mx * k)}" y="${f2(C + my * k)}">${steps}</text>`);
+      });
+    }
   }
 
   // Fifth labels for 12-note tunings: distance of each fifth from pure, between neighbours on the circle.
@@ -115,9 +129,17 @@ export function circleSvg(t: DTuning, o: CircleOptions): string {
     const name = s.name ?? String(s.i);
     parts.push(
       `<g class="pc-note${on ? ' lit' : ''}${s.i === 0 ? ' root' : ''}" data-step="${s.i}" data-freq="${s.freq}"><title>${esc(name)} · ${s.cents.toFixed(1)} cents</title><circle cx="${p.x}" cy="${p.y}" r="${r}" />` +
-        (on && showNames ? (() => { const q = at(angle(s.i), o.view === 'chain' && !o.fifthLabels ? R + 16 : R - (n > 41 ? 16 : small ? 17 : 20)); return `<text x="${q.x}" y="${q.y}"${small ? ' class="pc-small"' : ''}>${esc(name)}</text>`; })() : '') +
+        (on && showNames
+          ? (() => { const q = at(angle(s.i), o.view === 'chain' && !o.fifthLabels ? R + 16 : R - (n > 41 ? 16 : small ? 17 : 20)); return `<text x="${q.x}" y="${q.y}"${small ? ' class="pc-small"' : ''}>${esc(name)}</text>`; })()
+          : !showNames || (all && n > 31)
+            ? // Crowded circles: every note still gets a tiny name, staggered in two rings
+              // when very crowded; a sounding note's name grows (see site.css).
+              (() => { const q = at(angle(s.i), R - (n > 53 && s.i % 2 ? 21 : 12)); return `<text class="pc-tiny" x="${q.x}" y="${q.y}">${esc(name)}</text>`; })()
+            : '') +
         `</g>`,
     );
   }
+  // The note or notes sounding, large in the middle where a finger doesn't cover them.
+  parts.push(`<text class="pc-callout" x="${C}" y="${C}" aria-hidden="true"></text>`);
   return `<svg viewBox="0 0 ${W} ${W}" role="img" aria-label="${esc(o.label)}" class="pc-svg">${parts.join('')}</svg>`;
 }

@@ -162,6 +162,7 @@ test('pitch circle: a played key lights its dot, the view switches, and tapping 
   await expect(page.locator('pitch-circle [data-pane="chain"]')).toBeVisible();
   await expect(page.locator('pitch-circle [data-pane="pitch"]')).toBeHidden();
   const freq = Number(await page.locator('pitch-circle [data-pane="chain"] .pc-note[data-step="18"]').getAttribute('data-freq'));
+  await page.locator('pitch-circle [data-pc-play]').click(); // turn playing on
   await page.locator('pitch-circle [data-pane="chain"] .pc-note[data-step="18"] circle').click();
   await expect.poll(() => page.evaluate(() => (window as any).__notes.filter((n: any) => n.on).map((n: any) => n.freq).at(-1))).toBeCloseTo(freq, 1);
 });
@@ -211,7 +212,7 @@ for (const path of ['/edo/31/', '/edo/31/major/', '/keyboard/', '/', '/edo/', '/
 test.describe('pitch circle on a phone', () => {
   test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
 
-  test('a tap near a dot, not right on it, plays that note; a tap in the middle plays nothing', async ({ page }) => {
+  test('nothing plays until Play the circle is on; then a tap near a dot, not right on it, plays that note', async ({ page }) => {
     await page.goto('/edo/31/major/');
     const svg = page.locator('pitch-circle [data-pane="pitch"] svg');
     await svg.scrollIntoViewIfNeeded();
@@ -227,7 +228,12 @@ test.describe('pitch circle on a phone', () => {
       const mid = new DOMPoint(170, 170).matrixTransform(m);
       return { x: p.x, y: p.y, cx: mid.x, cy: mid.y, freq: Number(g.getAttribute('data-freq')) };
     });
-    await page.touchscreen.tap(cx, cy);
+    // Before "Play the circle" is on, a tap plays nothing (so a scroll starting here scrolls).
+    await page.touchscreen.tap(x, y);
+    await page.waitForTimeout(150);
+    expect(await page.evaluate(() => (window as any).__notes.length)).toBe(0);
+    await page.locator('pitch-circle [data-pc-play]').tap();
+    await page.touchscreen.tap(cx, cy); // the very centre has no direction: nothing
     await page.waitForTimeout(150);
     expect(await page.evaluate(() => (window as any).__notes.length)).toBe(0);
     await page.touchscreen.tap(x, y);
@@ -399,6 +405,7 @@ test.describe('pitch circle plays like a keyboard on a phone', () => {
   test('holding sustains, dragging moves note to note, two fingers play two notes, lifting stops', async ({ page }) => {
     await page.goto('/edo/31/major/');
     await page.locator('pitch-circle [data-pane="pitch"] svg').scrollIntoViewIfNeeded();
+    await page.locator('pitch-circle [data-pc-play]').tap();
     const cdp = await page.context().newCDPSession(page);
     const a = await ringPoint(page, 0);
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ ...a, id: 0 }] });
@@ -422,23 +429,59 @@ test.describe('pitch circle plays like a keyboard on a phone', () => {
     expect(await voices(page)).toBe(0);
   });
 
-  test('a touch in the middle of the circle plays nothing', async ({ page }) => {
-    await page.goto('/edo/31/major/');
-    await page.locator('pitch-circle [data-pane="pitch"] svg').scrollIntoViewIfNeeded();
-    const mid = await page.evaluate(() => {
-      const s = document.querySelector('pitch-circle [data-pane="pitch"] svg') as SVGSVGElement;
-      const p = new DOMPoint(170, 170).matrixTransform(s.getScreenCTM()!);
-      return { x: p.x, y: p.y };
+  /** Put a finger down at p and report whether the page kept the touch (no scrolling) and
+   *  what the browser may do with touches there. */
+  async function fingerAt(page: any, p: { x: number; y: number }) {
+    await page.evaluate(() => {
+      (window as any).__claimed = null;
+      document.addEventListener('touchstart', (e) => ((window as any).__claimed = e.defaultPrevented), { once: true });
     });
     const cdp = await page.context().newCDPSession(page);
-    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [mid] });
-    expect(await voices(page)).toBe(0);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [p] });
+    const r = await page.evaluate(() => ({ claimed: (window as any).__claimed, touchAction: getComputedStyle(document.querySelector('pitch-circle [data-pane="pitch"] svg')!).touchAction }));
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    return r;
+  }
+
+  test('with Play the circle off, a finger on the ring plays nothing and leaves scrolling to the page', async ({ page }) => {
+    await page.goto('/edo/31/major/');
+    await page.locator('pitch-circle [data-pane="pitch"] svg').scrollIntoViewIfNeeded();
+    const r = await fingerAt(page, await ringPoint(page, 10));
+    expect(r).toEqual({ claimed: false, touchAction: 'auto' });
+    expect(await voices(page)).toBe(0);
+    expect((await ons(page)).length).toBe(0);
+  });
+
+  test('with Play the circle on, the circle keeps the finger: it plays, and the page cannot scroll from it', async ({ page }) => {
+    await page.goto('/edo/31/major/');
+    await page.locator('pitch-circle [data-pane="pitch"] svg').scrollIntoViewIfNeeded();
+    await page.locator('pitch-circle [data-pc-play]').tap();
+    await expect(page.locator('pitch-circle')).toHaveClass(/is-playing/);
+    // Anywhere on the drawing counts while playing, even well inside the ring.
+    const r = await fingerAt(page, await ringPoint(page, 10, -60));
+    expect(r).toEqual({ claimed: true, touchAction: 'none' });
+    expect((await ons(page)).length).toBe(1);
+    await page.locator('pitch-circle [data-pc-play]').tap(); // Done playing
+    expect((await fingerAt(page, await ringPoint(page, 10))).touchAction).toBe('auto');
+  });
+
+  test('a sounding note shows its name large in the middle', async ({ page }) => {
+    await page.goto('/edo/72/');
+    await page.locator('pitch-circle [data-pane="pitch"] svg').scrollIntoViewIfNeeded();
+    expect(await page.locator('pitch-circle [data-pane="pitch"] .pc-tiny').count()).toBe(72); // every note named, if tiny
+    await page.locator('pitch-circle [data-pc-play]').tap();
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [await ringPoint(page, 5)] });
+    const name = await page.evaluate(() => document.querySelector('pitch-circle [data-pane="pitch"] .pc-note[data-step="5"] title')!.textContent!.split(' · ')[0]);
+    await expect(page.locator('pitch-circle [data-pane="pitch"] .pc-callout')).toHaveText(name);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await expect(page.locator('pitch-circle [data-pane="pitch"] .pc-callout')).toHaveText('');
   });
 
   test('switching away lets go of a held note', async ({ page }) => {
     await page.goto('/edo/31/major/');
     await page.locator('pitch-circle [data-pane="pitch"] svg').scrollIntoViewIfNeeded();
+    await page.locator('pitch-circle [data-pc-play]').tap();
     const cdp = await page.context().newCDPSession(page);
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [await ringPoint(page, 10)] });
     expect(await voices(page)).toBe(1);

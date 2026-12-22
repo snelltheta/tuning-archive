@@ -146,7 +146,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 /* Pitch circle (components/PitchCircle.astro) */
 .pc-views { display: flex; gap: .5rem; flex-wrap: wrap; margin: .25rem 0 .5rem; }
 .pc-views [aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
-.pc-svg { display: block; width: 100%; max-width: 380px; height: auto; margin: 0 auto; touch-action: manipulation; }
+.pc-svg { display: block; width: 100%; max-width: 380px; height: auto; margin: 0 auto; }
 .pc-ring { fill: none; stroke: var(--line); stroke-width: 2; }
 .pc-piano { stroke: #b9b4aa; stroke-width: 2; }
 .pc-arc { fill: none; stroke: var(--accent); stroke-width: 6; stroke-linecap: round; opacity: .35; }
@@ -215,3 +215,12 @@ input[type=range] { height: 40px; accent-color: var(--accent); touch-action: pan
    keyboard down when Play was pressed. The lit keys show what's playing. */
 .player-status[data-status] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 .player { position: relative; }
+/* Playing the circle: a frame shows it's on, and no scrolling or zooming starts from it. */
+pitch-circle { display: block; }
+pitch-circle.is-playing .pc-pane { outline: 2px solid var(--accent); border-radius: 12px; }
+pitch-circle.is-playing .pc-svg { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.pc-play[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.pc-note text.pc-tiny { font: 500 5.5px system-ui, sans-serif; fill: var(--muted); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.pc-note.sounding text { font-size: 15px; font-weight: 700; fill: #b0275a; }
+.pc-edge { font: 600 9px system-ui, sans-serif; fill: var(--accent); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.pc-callout { font: 700 26px system-ui, sans-serif; fill: #b0275a; text-anchor: middle; dominant-baseline: central; pointer-events: none; }

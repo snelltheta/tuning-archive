@@ -39,6 +39,10 @@ class PitchCircle extends HTMLElement {
     const paint = () => {
       const on = new Set(this.held.values());
       for (const g of this.querySelectorAll<SVGGElement>('.pc-note')) g.classList.toggle('sounding', on.has(Number(g.dataset.step)));
+      // The sounding notes' names, large in the middle of the circle.
+      const svg0 = this.querySelector('svg.pc-svg');
+      const names = [...on].slice(0, 3).map((st) => svg0?.querySelector(`.pc-note[data-step="${st}"] title`)?.textContent?.split(' · ')[0] ?? String(st));
+      for (const c of this.querySelectorAll('.pc-callout')) c.textContent = names.join(' ');
     };
     window.addEventListener('ta-note', (e) => {
       const d = (e as CustomEvent<NoteEventDetail>).detail;
@@ -48,6 +52,15 @@ class PitchCircle extends HTMLElement {
       } else this.held.delete(d.key);
       paint();
     });
+    // The circle plays only once "Play the circle" is on, so a page scroll that starts on it
+    // scrolls as usual. While on, the whole drawing is for playing: no scrolling from it.
+    const playBtn = this.querySelector<HTMLButtonElement>('[data-pc-play]');
+    if (playBtn) {
+      playBtn.disabled = false;
+      playBtn.addEventListener('click', () => this.setPlaying(!this.playing));
+    }
+    // Leaving the circle (scrolled well out of view) turns playing off again.
+    new IntersectionObserver((es) => es.forEach((x) => !x.isIntersecting && this.setPlaying(false))).observe(this);
     // Play it like a keyboard: a finger on the ring sounds the nearest note for as long as it
     // stays down, and dragging moves it from note to note, snapping to the nearest. Several
     // fingers play several notes. A touch that starts in the middle or outside the ring is left
@@ -70,6 +83,19 @@ class PitchCircle extends HTMLElement {
     for (const b of buttons) b.addEventListener('click', all);
     for (const t of ['touchstart', 'touchend', 'touchcancel'] as const)
       document.addEventListener(t, (e) => this.dropLostTouches(e), { capture: true, passive: true });
+  }
+
+  playing = false;
+
+  setPlaying(on: boolean) {
+    this.playing = on;
+    this.classList.toggle('is-playing', on);
+    const b = this.querySelector<HTMLButtonElement>('[data-pc-play]');
+    if (b) {
+      b.setAttribute('aria-pressed', String(on));
+      b.textContent = on ? 'Done playing' : 'Play the circle';
+    }
+    if (!on) this.releaseAll();
   }
 
   /** Finger or pointer id -> the note it holds and the drawing it started on. */
@@ -108,8 +134,9 @@ class PitchCircle extends HTMLElement {
           handled = true;
         }
       } else {
+        if (!this.playing) continue;
         const svg = (t.target as Element).closest?.<SVGSVGElement>('svg.pc-svg');
-        const g = svg && this.nearest(svg, t.clientX, t.clientY, true);
+        const g = svg && this.nearest(svg, t.clientX, t.clientY, false);
         if (svg && g) {
           this.on(id, g, svg);
           handled = true;
@@ -121,9 +148,9 @@ class PitchCircle extends HTMLElement {
   }
 
   private down(e: PointerEvent) {
-    if (e.button > 0) return;
+    if (e.button > 0 || !this.playing) return;
     const svg = (e.target as Element).closest<SVGSVGElement>('svg.pc-svg');
-    const g = svg && this.nearest(svg, e.clientX, e.clientY, true);
+    const g = svg && this.nearest(svg, e.clientX, e.clientY, false);
     if (!svg || !g) return;
     e.preventDefault();
     try {
