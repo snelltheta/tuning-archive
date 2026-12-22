@@ -197,3 +197,9 @@ Choices made where the build spec was silent or left an option open. One line ea
 ## No app notice
 
 - **The "A fuller app is coming" box and its email sign-up are gone from every page,** at Steve's request. The app slot shows nothing until `appLink` in `src/site.config.ts` is set; then it shows a link and store badge as before. The unused sign-up setting and event were removed.
+
+## Phone sweep (22 December)
+
+- **Every page was checked at phone size, upright and sideways,** with an automated pass and screenshots of each page type. No page is wider than the screen and there are no script errors.
+- **Fixed: controls too small for a finger.** The volume and cents sliders now have a 40-pixel touch area. The MIDI switch and its menu are bigger, and the empty MIDI menu is hidden. The table sort buttons are 40 pixels tall.
+- **Fixed: the Compare page's pickers** split their "Second tuning" label across two lines on a phone. Each picker now sits on its own line, full width.
