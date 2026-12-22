@@ -211,3 +211,7 @@ input[type=range] { height: 40px; accent-color: var(--accent); touch-action: pan
 .data-table th + th, .data-table td + td { border-left: 1px solid #d6d1c7; }
 .data-table th { border-bottom: 2px solid #cfc9bd; white-space: nowrap; }
 .data-table tbody tr:nth-child(even) td { background: #f8f6f1; }
+/* "Playing up and down" is for screen readers only: shown on screen it took a line and pushed the
+   keyboard down when Play was pressed. The lit keys show what's playing. */
+.player-status[data-status] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+.player { position: relative; }

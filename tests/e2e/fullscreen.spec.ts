@@ -145,3 +145,17 @@ test.describe('phone held sideways, not full screen', () => {
     });
   }
 });
+
+for (const vp of [{ width: 915, height: 412 }, { width: 412, height: 915 }, { width: 1280, height: 800 }]) {
+  test(`pressing Play moves nothing on the page (${vp.width}x${vp.height})`, async ({ page }) => {
+    await page.setViewportSize(vp);
+    for (const path of ['/edo/31/', '/keyboard/', '/']) {
+      await page.goto(path);
+      const top = () => page.evaluate(() => Math.round(document.querySelector('tuning-keyboard')!.getBoundingClientRect().top + scrollY));
+      const before = await top();
+      await page.locator('tuning-player button[data-play]').click();
+      await page.waitForTimeout(300);
+      expect(await top(), path).toBe(before);
+    }
+  });
+}
