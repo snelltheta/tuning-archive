@@ -123,3 +123,25 @@ test.describe('closing while the phone is still turning', () => {
     await expect(shell).not.toHaveClass(/is-fs|is-pseudo/);
   });
 });
+
+test.describe('phone held sideways, not full screen', () => {
+  test.use({ viewport: { width: 915, height: 412 }, isMobile: true, hasTouch: true });
+
+  for (const path of ['/keyboard/', '/edo/31/', '/edo/31/major/', '/historical/werckmeister-3/']) {
+    test(`the whole keyboard fits on screen, and Full screen covers no other control: ${path}`, async ({ page }) => {
+      await page.goto(path);
+      const r = await page.evaluate(() => {
+        const k = document.querySelector('tuning-keyboard')!.getBoundingClientRect();
+        const f = document.querySelector('[data-fs]')!.getBoundingClientRect();
+        const hit = [...document.querySelectorAll('button, input, select, a')].filter((e) => {
+          if (e.matches('[data-fs]') || e.closest('[data-fs]')) return false;
+          const b = e.getBoundingClientRect();
+          return b.width > 0 && f.left < b.right && b.left < f.right && f.top < b.bottom && b.top < f.bottom;
+        });
+        return { bottom: k.bottom, h: innerHeight, overlaps: hit.length };
+      });
+      expect(r.bottom).toBeLessThanOrEqual(r.h);
+      expect(r.overlaps).toBe(0);
+    });
+  }
+});

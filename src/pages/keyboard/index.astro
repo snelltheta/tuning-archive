@@ -12,6 +12,7 @@ const crumbs = [{ name: 'Home', url: '/' }, { name: 'Keyboard', url: '/keyboard/
 <Base title="Full-screen keyboard for any tuning · Tuning Archive" description="Play any tuning on a big keyboard: 68 EDOs, just intonation, historical and world tunings. Play it free in your browser." path="/keyboard/" crumbs={crumbs} pageId="hubs/keyboard" family="tools" pageType="hub" contentId="hubs/keyboard">
   <h1>Keyboard</h1>
   <p class="lede">Pick a tuning and play it with your fingers, mouse or computer keys.</p>
+  <div class="kb-tool-top">
   <form class="picker" action="/keyboard/" onsubmit="return false">
     <label for="tuning-pick">Tuning </label>
     <select id="tuning-pick" name="t">
@@ -24,6 +25,7 @@ const crumbs = [{ name: 'Home', url: '/' }, { name: 'Keyboard', url: '/keyboard/
     <a id="tuning-link" href={t.url}>About {t.name}</a>
   </form>
   <Player notes={t.steps.map((s) => s.freq)} mode="scale" />
+  </div>
   <div id="kb-host"><Keyboard tuning={t} large /></div>
   <p>
     On a computer, the four rows of letter and number keys play the top four rows of the keyboard.

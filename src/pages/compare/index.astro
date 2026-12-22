@@ -12,7 +12,7 @@ const groups = (['edo', 'just-intonation', 'historical', 'world'] as const).map(
 <Base title={withSuffix('Compare two tunings side by side')} description="Pick any two tunings and hear them side by side, with keyboards and harmonic error charts. Play it free in your browser." path="/compare/" crumbs={[HOME, { name: 'Compare', url: '/compare/' }]} pageId="hubs/compare" family="tools" pageType="hub" contentId="hubs/compare">
   <h1>Compare two tunings</h1>
   <HubIntro id="compare" />
-  <form class="picker" onsubmit="return false">
+  <form class="picker picker-pair" onsubmit="return false">
     {(['a', 'b'] as const).map((side) => (
       <label>{side === 'a' ? 'First' : 'Second'} tuning{' '}
         <select data-pick={side}>

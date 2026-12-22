@@ -203,3 +203,5 @@ Choices made where the build spec was silent or left an option open. One line ea
 - **Every page was checked at phone size, upright and sideways,** with an automated pass and screenshots of each page type. No page is wider than the screen and there are no script errors.
 - **Fixed: controls too small for a finger.** The volume and cents sliders now have a 40-pixel touch area. The MIDI switch and its menu are bigger, and the empty MIDI menu is hidden. The table sort buttons are 40 pixels tall.
 - **Fixed: the Compare page's pickers** split their "Second tuning" label across two lines on a phone. Each picker now sits on its own line, full width.
+- **Phone held sideways, not in full screen: a slimmer page top,** so the whole keyboard fits on screen (Steve agreed). The header and nav share one row, the title and intro line are smaller, and the Full screen button sits at the right of the Play row instead of on a row of its own. The Keyboard tool puts its tuning picker on that row too. Only short landscape screens (500 pixels tall or less) change; upright phones and computers look as before.
+- **The intervals table is left as it is** until Steve decides.
