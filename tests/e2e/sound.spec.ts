@@ -275,3 +275,40 @@ test('very quick notes never come out louder than a held note', async ({ page })
   expect(peaks.held).toBeGreaterThan(0.01); // the browser really rendered sound
   expect(peaks.fast).toBeLessThan(peaks.held * 1.6);
 });
+
+test('the first tap, while the audio engine is still starting, is not loud', async ({ page }) => {
+  await page.goto('/keyboard/');
+  await pointer(page, 'pointerdown', 1, 0); // makes the AudioContext
+  await pointer(page, 'pointerup', 1, 0);
+  const r = await page.evaluate(async () => {
+    const s = (window as any).__taSynth;
+    const ctx: AudioContext = s.ctx;
+    const wait = (ms: number) => new Promise((res) => setTimeout(res, ms));
+    await wait(300);
+    // Put the engine back to how a phone has it on the first tap: not yet running.
+    await ctx.suspend();
+    const an = ctx.createAnalyser();
+    an.fftSize = 2048;
+    s.master.connect(an);
+    const buf = new Float32Array(an.fftSize);
+    let peak = 0;
+    const id = setInterval(() => {
+      an.getFloatTimeDomainData(buf);
+      for (const x of buf) peak = Math.max(peak, Math.abs(x));
+    }, 5);
+    // A quick tap and a slide onto the next key, all before the engine is running.
+    s.noteOn('t-a', 263);
+    s.noteOn('t-b', 269);
+    s.noteOff('t-a');
+    s.noteOff('t-b');
+    s.noteOn('t-c', 275);
+    await ctx.resume();
+    await wait(300);
+    s.noteOff('t-c');
+    await wait(200);
+    clearInterval(id);
+    return peak;
+  });
+  expect(r).toBeGreaterThan(0.01);
+  expect(r).toBeLessThan(0.2); // a held note peaks at about 0.12
+});
