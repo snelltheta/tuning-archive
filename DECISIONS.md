@@ -245,3 +245,8 @@ Choices made where the build spec was silent or left an option open. One line ea
 - **Two-row keyboards (world scales and other small tunings): Z S X D C F… zigzag up through the notes,** matching the zigzag on screen, then Q 2 W 3 E… carry on. That reaches all 25 keys of a two-octave small scale, and 22-shruti's whole octave.
 - **"Show typing keys" puts each key's letter on the note it plays.** It's on by default on the Keyboard page, off elsewhere, and the choice is remembered. Chrome and Edge give the visitor's own letters; other browsers show US letters, which still mark the right positions. It appears only where there's a mouse, so phones don't get it.
 - Typing in the tuning list or a search box, browser shortcuts (Ctrl, Cmd, Alt) and Tab keep working.
+
+## Play turns into Stop; all four typing rows on small tunings
+
+- **While its notes play, a play button reads Stop,** and pressing it stops them partway. Pressing Play again starts from the beginning. It goes back to Play when the notes end, when another button starts, or when the Keyboard page's tuning changes. The Play bar's two words share one spot, so the button keeps its width and nothing moves; small ▶ buttons become ■ and keep their width. Compare buttons read "■ Stop · 1 of 2: …".
+- **Two-row tunings use all four typing rows** (Steve found only the bottom two did anything on Maqam Hijaz). On a small tuning, where two octaves are drawn, Q 2 W 3… play the second octave in the same zigzag as Z S X D, just as the piano's Q row does. The Keyboard page's sentence about typing keys now changes with the keyboard shown.

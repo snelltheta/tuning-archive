@@ -60,10 +60,15 @@ export function keyboardSvg(t: KeyboardTuning, opts: { lit?: number[]; ring?: nu
       const highRows = k.black ? `0:${half(k.col - 7.5)}` : `1:${k.col - 8}`;
       return k.col >= 7 ? [highRows, lowRows] : [lowRows]; // upper rows from the second C up
     }
-    // Two-row steps: the zigzag runs Z S X D C F..., then carries on Q 2 W 3 E 4...
-    const lowRows = k.row === 1 ? `3:${k.col}` : `2:${k.col + 0.5}`;
-    const highRows = k.row === 1 ? `1:${k.col - 11}` : `0:${half(k.col - 10.5)}`;
-    return k.col >= 10 ? [highRows, lowRows] : [lowRows];
+    // Two-row steps: the zigzag runs Z S X D C F... from the root. Q 2 W 3 E... run the same
+    // zigzag from the second octave on a small tuning (two octaves drawn), so all four typing
+    // rows play; on a long one (one octave drawn) they carry on where the Z and A rows end.
+    const s = k.step;
+    const lowRows = s % 2 === 0 ? `3:${s / 2}` : `2:${(s - 1) / 2 + 0.5}`;
+    const j = s - (N <= 12 ? N : 20);
+    if (j < 0) return [lowRows];
+    const highRows = j % 2 === 0 ? `1:${j / 2 - 1}` : `0:${half((j - 1) / 2 - 0.5)}`;
+    return [highRows, lowRows];
   };
   const fontSize = geo.shape === 'hex' ? (N > 41 ? 7.5 : 9.5) : 10;
   const label = opts.label ?? `Keyboard for ${t.name}${opts.lit ? `, with ${litSet.size} notes lit` : ''}`;

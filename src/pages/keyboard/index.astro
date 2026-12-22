@@ -29,9 +29,9 @@ const crumbs = [{ name: 'Home', url: '/' }, { name: 'Keyboard', url: '/keyboard/
   <div id="kb-host"><Keyboard tuning={t} large /></div>
   <p>
     On a computer, your typing keys play it too. <strong>Show typing keys</strong> puts each key's letter on the note it plays.
-    On a hexagon keyboard the four rows of typing keys are the bottom four rows of hexagons, so neighbouring keys play neighbouring notes.
-    On a piano keyboard the Z row plays the white keys and the row above it the black keys, with Q and the number row an octave up.
-    On a two-row keyboard, Z S X D C F… zigzag up through the notes, then Q 2 W 3 E… carry on.
+    <span data-for="hex">On this hexagon keyboard the four rows of typing keys are the bottom four rows of hexagons, so neighbouring keys play neighbouring notes.</span>
+    <span data-for="piano" hidden>On this piano keyboard the Z row plays the white keys and S D G H J the black keys; Q and the number row play the octave above the same way.</span>
+    <span data-for="steps" hidden>On this two-row keyboard Z S X D C F… zigzag up through the notes, the way the keys do on screen; Q 2 W 3 E… do the same from the octave above.</span>
     Several fingers play several notes at once. <a href="/learn/reading-the-keyboard/">How to read the keyboard</a>.
   </p>
   <HubIntro id="keyboard" />
@@ -54,6 +54,8 @@ const crumbs = [{ name: 'Home', url: '/' }, { name: 'Keyboard', url: '/keyboard/
     const { svg, shape } = keyboardSvg(t, { large: true });
     host.className = `kb kb-${shape} kb-large${host.classList.contains('show-keys') ? ' show-keys' : ''}`;
     host.innerHTML = svg;
+    // The typing-key sentence for this keyboard's shape.
+    for (const el of document.querySelectorAll<HTMLElement>('[data-for]')) el.hidden = el.dataset.for !== shape;
     link.href = t.url;
     link.textContent = `About ${t.name}`;
     const player = document.querySelector('tuning-player') as HTMLElement;

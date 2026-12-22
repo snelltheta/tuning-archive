@@ -101,8 +101,8 @@ test('no compare in the Play bar; each chord in the list compares with its 12-no
     window.addEventListener('ta-note', (e: any) => e.detail.on && (window as any).__held.push((window as any).__taSynth.activeVoices));
   });
   await btn.click();
-  await expect(btn).toHaveText('1 of 2: 31 EDO');
-  await expect(btn).toHaveText('2 of 2: 12-note', { timeout: 4000 });
+  await expect(btn).toHaveText('■ Stop · 1 of 2: 31 EDO');
+  await expect(btn).toHaveText('■ Stop · 2 of 2: 12-note', { timeout: 4000 });
   await expect(btn).toHaveText(label!, { timeout: 6000 });
   const ons = await page.evaluate(() => (window as any).__notes.filter((n: any) => n.on).map((n: any) => Math.round(n.freq)));
   expect(ons).toEqual([263, 329, 393, 263, 329, 393, 263, 331, 394, 263, 331, 394]);
@@ -123,7 +123,7 @@ test('scale pages compare the scale under the intervals table', async ({ page })
   await page.goto('/edo/31/major/');
   const btn = page.locator('button[data-compare-mode="scale"]');
   await btn.click();
-  await expect(btn).toHaveText('1 of 2: Major');
+  await expect(btn).toHaveText('■ Stop · 1 of 2: Major');
   // Playing something else puts the label back.
   await page.locator('tuning-player button[data-play]').click();
   await expect(btn).toHaveText('▶ Scale, then its nearest 12-note version');
@@ -598,6 +598,13 @@ test.describe('typing keys play the keyboard, by physical position', () => {
     const steps = [];
     for (const c of codes) steps.push(await stepFor(page, c));
     expect(steps).toEqual([...Array(15).keys()]); // two octaves of a 7-note scale: every key
+    // All four rows play: Q 2 W 3 run the same zigzag from the octave above (step 7 on).
+    const high = [];
+    for (const c of ['KeyQ', 'Digit2', 'KeyW', 'Digit3', 'KeyE', 'Digit4', 'KeyR', 'Digit5', 'KeyT']) high.push(await stepFor(page, c));
+    expect(high).toEqual([7, 8, 9, 10, 11, 12, 13, 14, null]);
+    // The page's sentence matches this keyboard.
+    await expect(page.locator('[data-for="steps"]')).toBeVisible();
+    await expect(page.locator('[data-for="hex"]')).toBeHidden();
   });
 
   test('two-row keyboard, long: after Z row and A row, Q 2 W 3 carry on up', async ({ page }) => {
@@ -693,4 +700,70 @@ test('typing keys stay off on a phone: no "Show typing keys" button', async ({ b
   await page.goto('/keyboard/');
   await expect(page.locator('[data-keys-toggle]').first()).toBeHidden();
   await ctx.close();
+});
+
+test.describe('Play turns into Stop while it plays', () => {
+  const sounding = (page: any) => page.evaluate(() => (window as any).__taSynth?.voices?.filter((v: any) => !v.releasing).length ?? 0);
+
+  test('the Play bar: Stop stops it partway, Play starts over, and it goes back by itself at the end', async ({ page }) => {
+    await page.goto('/edo/12/');
+    const btn = page.locator('tuning-player [data-play]');
+    const box0 = (await btn.boundingBox())!;
+    const vol0 = (await page.locator('tuning-player [data-volume]').boundingBox())!;
+    await btn.click();
+    await expect(btn).toHaveClass(/is-playing/);
+    await expect(btn).toHaveAccessibleName('Stop');
+    await expect(btn.locator('.w-stop')).toBeVisible();
+    // Nothing moves: the button keeps its size and the volume slider its place.
+    const box1 = (await btn.boundingBox())!;
+    expect(Math.abs(box1.width - box0.width)).toBeLessThan(0.5);
+    expect((await page.locator('tuning-player [data-volume]').boundingBox())!.x).toBeCloseTo(vol0.x, 0);
+    await page.waitForTimeout(600);
+    const before = await page.evaluate(() => (window as any).__notes.filter((n: any) => n.on).length);
+    await btn.click(); // Stop
+    await expect(btn).not.toHaveClass(/is-playing/);
+    await page.waitForTimeout(700);
+    expect(await page.evaluate(() => (window as any).__notes.filter((n: any) => n.on).length)).toBe(before); // no more notes
+    expect(await sounding(page)).toBe(0);
+    // Play again starts from the root.
+    await page.evaluate(() => ((window as any).__notes = []));
+    await btn.click();
+    await expect.poll(() => page.evaluate(() => (window as any).__notes.length)).toBeGreaterThan(0);
+    const first = await page.evaluate(() => (window as any).__notes[0].freq);
+    const root = await page.evaluate(() => JSON.parse((document.querySelector('tuning-player') as HTMLElement).dataset.notes!)[0]);
+    expect(Math.abs(first - root)).toBeLessThan(0.01);
+    // Left alone, it goes back to Play when the scale ends (12 EDO up and down: about 6 s).
+    await expect(btn).not.toHaveClass(/is-playing/, { timeout: 12000 });
+    await expect(btn).toHaveAccessibleName(/Play/);
+  });
+
+  test('small play buttons and compare buttons stop too, and starting another resets the first', async ({ page }) => {
+    await page.goto('/edo/31/major/');
+    const mode = page.locator('[data-play-label="play_mode"]').first();
+    await mode.click();
+    await expect(mode).toHaveText('■');
+    await expect(mode).toHaveAccessibleName('Stop');
+    const chord = page.locator('[data-play-label="play_chord"]').first();
+    await chord.click(); // another button: the first goes back
+    await expect(mode).toHaveText('▶');
+    await expect(chord).toHaveText('■');
+    await chord.click();
+    await expect(chord).toHaveText('▶');
+    const cmp = page.locator('[data-compare-a]').first();
+    const label = (await cmp.textContent())!;
+    await cmp.click();
+    await expect(cmp).toContainText('Stop');
+    await cmp.click();
+    await expect(cmp).toHaveText(label);
+    expect(await sounding(page)).toBe(0);
+  });
+
+  test('Keyboard page: picking another tuning while it plays puts the button back to Play', async ({ page }) => {
+    await page.goto('/keyboard/');
+    const btn = page.locator('tuning-player [data-play]');
+    await btn.click();
+    await expect(btn).toHaveClass(/is-playing/);
+    await page.selectOption('#tuning-pick', 'maqam-hijaz');
+    await expect(btn).not.toHaveClass(/is-playing/);
+  });
 });

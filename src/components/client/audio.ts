@@ -159,6 +159,8 @@ class Synth {
 
   /** Stop everything: sounding notes fade out, notes not yet started never sound. */
   allOff() {
+    // Tell play buttons showing "Stop" that playback is over.
+    window.dispatchEvent(new Event('ta-stop'));
     this.timers.forEach((t) => clearTimeout(t));
     this.timers = [];
     if (!this.ctx) return;

@@ -15,8 +15,8 @@ const label = playLabel ?? (mode === 'chord' ? 'Play chord' : 'Play');
   data-mode={mode}
 >
   <button type="button" class="btn btn-play" data-play disabled>
-    <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path d="M4 2.5v11l9-5.5z" fill="currentColor"></path></svg>
-    {label}
+    <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path class="i-play" d="M4 2.5v11l9-5.5z" fill="currentColor"></path><rect class="i-stop" x="3.5" y="3.5" width="9" height="9" rx="1" fill="currentColor"></rect></svg>
+    <span class="play-words"><span class="w-play">{label}</span><span class="w-stop">Stop</span></span>
   </button>
   <label class="vol">
     <span>Volume</span>

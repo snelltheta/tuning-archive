@@ -233,3 +233,10 @@ pitch-circle.is-playing .pc-svg { touch-action: none; -webkit-user-select: none;
 .kb-keys[hidden] { display: none; }
 .kb .kb-hint { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 600; fill: rgba(255, 255, 255, .62); text-anchor: middle; pointer-events: none; }
 .kb-piano .key:not(.black) .kb-hint { fill: rgba(0, 0, 0, .45); }
+/* Play turns into Stop while it plays. Both words share one spot, so the button keeps its width. */
+.play-words { display: inline-grid; }
+.play-words > span { grid-area: 1 / 1; text-align: center; }
+.btn-play .w-stop, .btn-play.is-playing .w-play { visibility: hidden; }
+.btn-play.is-playing .w-stop { visibility: visible; }
+.btn-play .i-stop, .btn-play.is-playing .i-play { display: none; }
+.btn-play.is-playing .i-stop { display: inline; }
