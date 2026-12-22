@@ -211,3 +211,10 @@ Choices made where the build spec was silent or left an option open. One line ea
 - **The Steps table on tuning pages and the Intervals table on scale pages now come near the bottom,** just before the downloads and references, at Steve's request. The numbers no longer greet a newcomer straight after the pitch circle. Every column is kept, on phones too; a wide table scrolls sideways.
 - **Both have lines between the columns,** a frame, and light banding on every other row.
 - **On scale pages, the "Scale, then its nearest 12-note version" button and the staff notation stay near the top,** under the step pattern. They are for hearing and reading the scale, not numbers.
+
+## Pitch circle plays like a keyboard
+
+- **A finger on the ring sounds the nearest note for as long as it stays down.** Dragging moves it from note to note, snapping to the nearest by angle. Several fingers play several notes. Mouse and pen work the same way. This replaces the short fixed-length note a tap used to play.
+- **A note starts only from the ring band** (about a finger's width either side of it). A touch that starts in the middle or outside is left alone, so the page still scrolls from there. Once a finger holds a note, it keeps snapping wherever it moves, until it lifts.
+- **The keyboard's safety nets apply here too:** everything is let go when the page loses focus or is hidden, or the view switches, and fingers the browser no longer lists as down are dropped. Notes go through the same synth, so the loud-note fixes cover it.
+- **Notes held on the circle also light the keyboard's keys,** like any other note that sounds.

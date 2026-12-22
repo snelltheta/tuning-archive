@@ -377,3 +377,72 @@ test.describe('no stuck notes', () => {
     expect(await voices(page)).toBe(0);
   });
 });
+
+test.describe('pitch circle plays like a keyboard on a phone', () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 412, height: 915 } });
+
+  /** Screen point on the pitch view's ring at a step's angle, `dr` drawing units off the ring. */
+  async function ringPoint(page: any, step: number, dr = 0) {
+    return page.evaluate(({ step, dr }: { step: number; dr: number }) => {
+      const s = document.querySelector('pitch-circle [data-pane="pitch"] svg') as SVGSVGElement;
+      const c = s.querySelector(`.pc-note[data-step="${step}"] circle`)!;
+      const px = Number(c.getAttribute('cx')) - 170, py = Number(c.getAttribute('cy')) - 170;
+      const k = (Math.hypot(px, py) + dr) / Math.hypot(px, py);
+      const p = new DOMPoint(170 + px * k, 170 + py * k).matrixTransform(s.getScreenCTM()!);
+      return { x: p.x, y: p.y };
+    }, { step, dr });
+  }
+  const voices = (page: any) => page.evaluate(() => (window as any).__taSynth?.activeVoices ?? 0);
+  const ons = (page: any) => page.evaluate(() => (window as any).__notes.filter((n: any) => n.on && n.key.startsWith('pc-')).map((n: any) => Math.round(n.freq)));
+  const freqOf = (page: any, step: number) => page.evaluate((s: number) => Math.round(Number(document.querySelector(`pitch-circle [data-pane="pitch"] .pc-note[data-step="${s}"]`)!.getAttribute('data-freq'))), step);
+
+  test('holding sustains, dragging moves note to note, two fingers play two notes, lifting stops', async ({ page }) => {
+    await page.goto('/edo/31/major/');
+    await page.locator('pitch-circle [data-pane="pitch"] svg').scrollIntoViewIfNeeded();
+    const cdp = await page.context().newCDPSession(page);
+    const a = await ringPoint(page, 0);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ ...a, id: 0 }] });
+    await page.waitForTimeout(400);
+    expect(await voices(page)).toBe(1); // still sounding while held
+    // Drag along the ring to step 3, a little inside it: each step on the way sounds in turn.
+    for (const s of [1, 2, 3]) {
+      const p = await ringPoint(page, s, -10);
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ ...p, id: 0 }] });
+    }
+    expect(await ons(page)).toEqual([await freqOf(page, 0), await freqOf(page, 1), await freqOf(page, 2), await freqOf(page, 3)]);
+    expect(await voices(page)).toBe(1);
+    // A second finger on step 18.
+    const b = await ringPoint(page, 18, 15);
+    const a3 = await ringPoint(page, 3, -10);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ ...a3, id: 0 }, { ...b, id: 1 }] });
+    expect(await voices(page)).toBe(2);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [{ ...a3, id: 0 }] });
+    expect(await voices(page)).toBe(1);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    expect(await voices(page)).toBe(0);
+  });
+
+  test('a touch in the middle of the circle plays nothing', async ({ page }) => {
+    await page.goto('/edo/31/major/');
+    await page.locator('pitch-circle [data-pane="pitch"] svg').scrollIntoViewIfNeeded();
+    const mid = await page.evaluate(() => {
+      const s = document.querySelector('pitch-circle [data-pane="pitch"] svg') as SVGSVGElement;
+      const p = new DOMPoint(170, 170).matrixTransform(s.getScreenCTM()!);
+      return { x: p.x, y: p.y };
+    });
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [mid] });
+    expect(await voices(page)).toBe(0);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  });
+
+  test('switching away lets go of a held note', async ({ page }) => {
+    await page.goto('/edo/31/major/');
+    await page.locator('pitch-circle [data-pane="pitch"] svg').scrollIntoViewIfNeeded();
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [await ringPoint(page, 10)] });
+    expect(await voices(page)).toBe(1);
+    await page.evaluate(() => window.dispatchEvent(new Event('blur')));
+    expect(await voices(page)).toBe(0);
+  });
+});

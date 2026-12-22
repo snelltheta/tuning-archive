@@ -1,5 +1,6 @@
 // <pitch-circle>: switches between the pitch and chain views, lights the dot of every note
-// that sounds (any keyboard, Play button or demo), and plays a note when its dot is tapped.
+// that sounds (any keyboard, Play button or demo), and plays like a keyboard: hold a finger on
+// the ring to sound the nearest note, drag to move between notes, several fingers at once.
 import { synth } from './audio';
 import type { NoteEventDetail } from './audio';
 import { CIRCLE_W, CIRCLE_R } from '../../lib/circle-svg';
@@ -47,25 +48,129 @@ class PitchCircle extends HTMLElement {
       } else this.held.delete(d.key);
       paint();
     });
-    // A tap anywhere on the ring plays the nearest note, not only a tap right on its dot:
-    // the dots are a few pixels across on a phone. Taps in the middle or far outside do nothing.
-    this.addEventListener('pointerdown', (e) => {
-      if (e.button > 0) return;
-      const g = this.nearest(e);
-      if (!g) return;
-      synth().play([Number(g.dataset.freq)], 'scale', 'pc');
-    });
+    // Play it like a keyboard: a finger on the ring sounds the nearest note for as long as it
+    // stays down, and dragging moves it from note to note, snapping to the nearest. Several
+    // fingers play several notes. A touch that starts in the middle or outside the ring is left
+    // alone, so the page still scrolls from there.
+    this.addEventListener('touchstart', (e) => this.touch(e, 'start'), { passive: false });
+    this.addEventListener('touchmove', (e) => this.touch(e, 'move'), { passive: false });
+    this.addEventListener('touchend', (e) => this.touch(e, 'end'), { passive: false });
+    this.addEventListener('touchcancel', (e) => this.touch(e, 'end'), { passive: false });
+    this.addEventListener('pointerdown', (e) => e.pointerType !== 'touch' && this.down(e));
+    this.addEventListener('pointermove', (e) => e.pointerType !== 'touch' && this.move(e));
+    for (const t of ['pointerup', 'pointercancel', 'lostpointercapture'] as const)
+      this.addEventListener(t, (e) => (e as PointerEvent).pointerType !== 'touch' && this.up(e as PointerEvent));
+    // The same safety nets as the keyboard against a stuck note: let go of everything when the
+    // page loses focus or is hidden, or the view switches, and drop fingers the browser no longer
+    // lists as down.
+    const all = () => this.releaseAll();
+    window.addEventListener('blur', all);
+    window.addEventListener('pagehide', all);
+    document.addEventListener('visibilitychange', () => document.hidden && all());
+    for (const b of buttons) b.addEventListener('click', all);
+    for (const t of ['touchstart', 'touchend', 'touchcancel'] as const)
+      document.addEventListener(t, (e) => this.dropLostTouches(e), { capture: true, passive: true });
   }
 
-  /** The note nearest a tap by angle around the ring, or null when the tap is off the ring. */
-  private nearest(e: PointerEvent): SVGGElement | null {
+  /** Finger or pointer id -> the note it holds and the drawing it started on. */
+  private fingers = new Map<string, { g: SVGGElement; svg: SVGSVGElement }>();
+
+  private on(id: string, g: SVGGElement, svg: SVGSVGElement) {
+    this.fingers.set(id, { g, svg });
+    synth().noteOn(`pc-${id}`, Number(g.dataset.freq));
+  }
+
+  private off(id: string) {
+    if (!this.fingers.delete(id)) return;
+    synth().noteOff(`pc-${id}`);
+  }
+
+  /** Move a held finger: a new note only when it reaches a different one. */
+  private slide(id: string, x: number, y: number) {
+    const f = this.fingers.get(id);
+    if (!f) return;
+    const g = this.nearest(f.svg, x, y, false);
+    if (g && g !== f.g) this.on(id, g, f.svg);
+  }
+
+  private touch(e: TouchEvent, phase: 'start' | 'move' | 'end') {
+    let handled = false;
+    for (const t of Array.from(e.changedTouches)) {
+      const id = `t${t.identifier}`;
+      if (phase === 'end') {
+        if (this.fingers.has(id)) {
+          this.off(id);
+          handled = true;
+        }
+      } else if (phase === 'move') {
+        if (this.fingers.has(id)) {
+          this.slide(id, t.clientX, t.clientY);
+          handled = true;
+        }
+      } else {
+        const svg = (t.target as Element).closest?.<SVGSVGElement>('svg.pc-svg');
+        const g = svg && this.nearest(svg, t.clientX, t.clientY, true);
+        if (svg && g) {
+          this.on(id, g, svg);
+          handled = true;
+        }
+      }
+    }
+    // A finger on the ring keeps the page from scrolling or zooming while it plays.
+    if (handled && e.cancelable) e.preventDefault();
+  }
+
+  private down(e: PointerEvent) {
+    if (e.button > 0) return;
     const svg = (e.target as Element).closest<SVGSVGElement>('svg.pc-svg');
-    const m = svg?.getScreenCTM();
-    if (!svg || !m) return null;
-    const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+    const g = svg && this.nearest(svg, e.clientX, e.clientY, true);
+    if (!svg || !g) return;
+    e.preventDefault();
+    try {
+      this.setPointerCapture(e.pointerId);
+    } catch {
+      /* the pointer may already be gone */
+    }
+    this.on(`p${e.pointerId}`, g, svg);
+  }
+
+  private move(e: PointerEvent) {
+    this.slide(`p${e.pointerId}`, e.clientX, e.clientY);
+  }
+
+  private up(e: PointerEvent) {
+    this.off(`p${e.pointerId}`);
+  }
+
+  releaseAll() {
+    for (const id of [...this.fingers.keys()]) this.off(id);
+  }
+
+  disconnectedCallback() {
+    this.releaseAll();
+  }
+
+  private dropLostTouches(e: TouchEvent) {
+    if (!this.fingers.size) return;
+    const down = new Set(Array.from(e.touches, (t) => `t${t.identifier}`));
+    const changed = new Set(Array.from(e.changedTouches, (t) => `t${t.identifier}`));
+    for (const id of [...this.fingers.keys()]) {
+      if (!id.startsWith('t') || down.has(id)) continue;
+      if (changed.has(id) && e.type !== 'touchstart' && this.contains(e.target as Node)) continue;
+      this.off(id);
+    }
+  }
+
+  /** The note nearest a point by angle around the ring. When starting a note (onRing), the
+   *  point must be on the ring band; a finger already holding a note snaps from anywhere. */
+  private nearest(svg: SVGSVGElement, x: number, y: number, onRing: boolean): SVGGElement | null {
+    const m = svg.getScreenCTM();
+    if (!m) return null;
+    const pt = new DOMPoint(x, y).matrixTransform(m.inverse());
     const [cx, cy] = [RING.c, RING.c];
     const r = Math.hypot(pt.x - cx, pt.y - cy);
-    if (r < RING.r - RING.inside || r > RING.r + RING.outside) return null;
+    if (onRing && (r < RING.r - RING.inside || r > RING.r + RING.outside)) return null;
+    if (r < 8) return null; // too near the centre to tell a direction
     const a = Math.atan2(pt.y - cy, pt.x - cx);
     let best: SVGGElement | null = null;
     let bestD = Infinity;
