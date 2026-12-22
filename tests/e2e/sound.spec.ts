@@ -312,3 +312,68 @@ test('the first tap, while the audio engine is still starting, is not loud', asy
   expect(r).toBeGreaterThan(0.01);
   expect(r).toBeLessThan(0.2); // a held note peaks at about 0.12
 });
+
+test.describe('no stuck notes', () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 412, height: 915 } });
+
+  /** Put one finger down on a key and keep it there. */
+  async function fingerDown(page: any) {
+    const p = await page.evaluate(() => {
+      const kb = document.querySelector('tuning-keyboard')!;
+      kb.scrollIntoView({ block: 'center' });
+      const r = kb.querySelector('[data-step="3"] polygon')!.getBoundingClientRect();
+      return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    });
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [p] });
+    expect(await page.evaluate(() => (window as any).__taSynth.activeVoices)).toBe(1);
+    return cdp;
+  }
+  const voices = (page: any) => page.evaluate(() => (window as any).__taSynth.activeVoices);
+
+  test('switching away from the page lets go of a held key', async ({ page }) => {
+    await page.goto('/keyboard/');
+    await fingerDown(page);
+    await page.evaluate(() => window.dispatchEvent(new Event('blur')));
+    expect(await voices(page)).toBe(0);
+  });
+
+  test('a lift the browser never reported is let go at the next touch', async ({ page }) => {
+    await page.goto('/keyboard/');
+    await fingerDown(page);
+    // Another finger lands somewhere else, and the browser lists no other finger as down.
+    await page.evaluate(() => {
+      const t = new Touch({ identifier: 99, target: document.body, clientX: 5, clientY: 5 });
+      document.body.dispatchEvent(new TouchEvent('touchstart', { touches: [t], changedTouches: [t], bubbles: true }));
+    });
+    expect(await voices(page)).toBe(0);
+  });
+
+  test('a held key is let go when the keys are redrawn under the finger', async ({ page }) => {
+    await page.goto('/keyboard/');
+    await fingerDown(page);
+    await page.selectOption('select', { index: 3 }).catch(async () => {
+      await page.evaluate(() => (document.querySelector('tuning-keyboard')!.innerHTML = document.querySelector('tuning-keyboard')!.innerHTML));
+    });
+    await expect.poll(() => voices(page)).toBe(0);
+  });
+
+  test('a normal lift still releases, and a second finger is not let go by the first', async ({ page }) => {
+    await page.goto('/keyboard/');
+    const cdp = await fingerDown(page);
+    const q = await page.evaluate(() => {
+      const r = document.querySelector('tuning-keyboard [data-step="10"] polygon')!.getBoundingClientRect();
+      return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    });
+    const p = await page.evaluate(() => {
+      const r = document.querySelector('tuning-keyboard [data-step="3"] polygon')!.getBoundingClientRect();
+      return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ ...p, id: 0 }, { ...q, id: 1 }] });
+    expect(await voices(page)).toBe(2);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [{ ...q, id: 1 }] });
+    expect(await voices(page)).toBe(1);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    expect(await voices(page)).toBe(0);
+  });
+});

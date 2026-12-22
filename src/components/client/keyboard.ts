@@ -26,6 +26,17 @@ class TuningKeyboard extends HTMLElement {
     for (const t of ['pointerup', 'pointercancel', 'lostpointercapture'] as const)
       this.addEventListener(t, (e) => (e as PointerEvent).pointerType !== 'touch' && this.up(e as PointerEvent));
     this.addEventListener('contextmenu', (e) => e.preventDefault());
+    // Safety nets against a stuck note: a lift the browser never reports (a system swipe, a
+    // notification, switching apps, the keys being redrawn under the finger) would leave it on.
+    // Let go of everything when the page loses focus or is hidden, or the keys are redrawn,
+    // and on any touch anywhere, let go of fingers the browser no longer lists as down.
+    this.releaseAll = this.releaseAll.bind(this);
+    window.addEventListener('blur', this.releaseAll);
+    window.addEventListener('pagehide', this.releaseAll);
+    document.addEventListener('visibilitychange', () => document.hidden && this.releaseAll());
+    for (const t of ['touchstart', 'touchend', 'touchcancel'] as const)
+      document.addEventListener(t, (e) => this.dropLostTouches(e), { capture: true, passive: true });
+    new MutationObserver(() => this.releaseAll()).observe(this, { childList: true });
     window.addEventListener('ta-note', (e) => this.showNote((e as CustomEvent<NoteEventDetail>).detail));
     if (this.hasAttribute('data-computer-keys')) {
       window.addEventListener('keydown', (e) => this.keyDown(e));
@@ -70,6 +81,34 @@ class TuningKeyboard extends HTMLElement {
     this.shown.set(d.key, key);
     this.lastShown = key;
     key.classList.add('sounding');
+  }
+
+  disconnectedCallback() {
+    this.releaseAll();
+  }
+
+  /** Let go of every key this keyboard holds: fingers, mouse or pen, and computer keys. */
+  releaseAll() {
+    for (const [id, k] of this.touches) this.off(`t${id}`, k);
+    for (const [id, k] of this.pointers) this.off(String(id), k);
+    for (const [ch, k] of this.heldKeys) this.off(`key-${ch}`, k);
+    this.touches.clear();
+    this.pointers.clear();
+    this.heldKeys.clear();
+  }
+
+  /** A touch event lists every finger on the screen; any finger we hold that isn't listed has
+   *  lifted without us hearing, so let it go. */
+  private dropLostTouches(e: TouchEvent) {
+    if (!this.touches.size) return;
+    const down = new Set(Array.from(e.touches, (t) => t.identifier));
+    for (const [id, k] of [...this.touches]) {
+      if (down.has(id)) continue;
+      // On touchend the lifted finger is in changedTouches, which our own handler deals with.
+      if (Array.from(e.changedTouches).some((t) => t.identifier === id) && e.type !== 'touchstart' && this.contains(e.target as Node)) continue;
+      this.touches.delete(id);
+      this.off(`t${id}`, k);
+    }
   }
 
   private keyAt(x: number, y: number): Element | null {

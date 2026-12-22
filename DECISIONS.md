@@ -178,3 +178,9 @@ Choices made where the build spec was silent or left an option open. One line ea
 - **Checked and ruled out: one tap firing two notes.** Fingers use touch events only, and the keyboard ignores pointer events from touch, so a tap plays one note.
 - **A test plays 40 very fast notes through the real audio engine and measures the output.** Before the fix the loudest moment was 1.77, which clips; a held note peaks at 0.12. After the fix fast notes peak at 0.12 too.
 - **The crack on the first tap had the same cause.** On a phone the audio engine is still starting during the first tap, so the browser reports every note's level as 1.0. A note let go or slid off in that moment faded out from there: a test measured 1.51 (clipping) on the old code. With the fix it stays at a held note's level, and a second test covers it.
+
+## Stuck notes
+
+- **No single cause was found in the code.** A finger's note was released only when the browser reported that finger lifting. Some things on a phone stop that report: a system swipe, a notification, switching apps, or the keys being redrawn under the finger (changing tuning on the Keyboard page). When the report doesn't come, the note keeps sounding.
+- **Safety nets now cover each of those.** The keyboard lets go of everything when the page loses focus, is hidden or closed, or its keys are redrawn. On every touch anywhere on the page, it also lets go of any finger the browser no longer lists as down.
+- **Tests:** three of the four new tests fail on the old code and pass now. The fourth checks that a second finger still holds its own note.
