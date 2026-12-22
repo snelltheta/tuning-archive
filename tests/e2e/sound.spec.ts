@@ -523,3 +523,49 @@ for (const path of ['/edo/31/', '/historical/werckmeister-3/', '/world/maqam-ras
     expect(await page.evaluate(() => (window as any).__taSynth.activeVoices)).toBe(0);
   });
 }
+
+test('every note name fits inside its key, on every tuning', async ({ page }) => {
+  await page.goto('/keyboard/');
+  const ids: string[] = await page.evaluate(() => [...document.querySelectorAll<HTMLOptionElement>('#tuning-pick option')].map((o) => o.value));
+  expect(ids.length).toBeGreaterThan(80);
+  const bad: string[] = [];
+  for (const id of ids) {
+    await page.selectOption('#tuning-pick', id);
+    await page.waitForFunction((id) => location.search === `?t=${id}`, id);
+    bad.push(
+      ...(await page.evaluate((id) => {
+        const out: string[] = [];
+        for (const g of document.querySelectorAll<SVGGElement>('#kb-host .key')) {
+          const t = g.querySelector('text');
+          if (!t) continue;
+          const k = g.querySelector('polygon')!.getBBox();
+          const b = t.getBBox();
+          if (b.x < k.x - 0.5 || b.x + b.width > k.x + k.width + 0.5 || b.y < k.y - 0.5 || b.y + b.height > k.y + k.height + 0.5) out.push(`${id}: ${g.querySelector('title')?.textContent}`);
+        }
+        return out;
+      }, id)),
+    );
+  }
+  expect(bad).toEqual([]);
+});
+
+test('Play on the Keyboard page plays the tuning picked, and picking another stops the old one', async ({ page }) => {
+  await page.goto('/keyboard/');
+  const first = async () => {
+    await expect.poll(() => page.evaluate(() => (window as any).__notes.filter((n: any) => n.on).length)).toBeGreaterThan(0);
+    return page.evaluate(() => (window as any).__notes.find((n: any) => n.on).freq as number);
+  };
+  for (const id of ['maqam-hijaz', 'werckmeister-3', '19-edo']) {
+    await page.selectOption('#tuning-pick', id);
+    await page.waitForFunction((id) => location.search === `?t=${id}`, id);
+    const want = await page.evaluate(() => JSON.parse((document.querySelector('tuning-player') as HTMLElement).dataset.notes!)[0]);
+    const rootKey = await page.evaluate(() => Number(document.querySelector('#kb-host .key[data-step="0"]')!.getAttribute('data-freq')));
+    expect(Math.abs(want - rootKey)).toBeLessThan(0.02); // the Play notes are this tuning's
+    await page.evaluate(() => ((window as any).__notes = []));
+    await page.locator('tuning-player [data-play]').click();
+    expect(Math.abs((await first()) - want)).toBeLessThan(0.02);
+  }
+  // Picking another tuning mid-play stops it.
+  await page.selectOption('#tuning-pick', 'maqam-hijaz');
+  await expect.poll(() => page.evaluate(() => (window as any).__taSynth.activeVoices + (window as any).__taSynth.timers.length)).toBe(0);
+});

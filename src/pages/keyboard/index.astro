@@ -37,6 +37,7 @@ const crumbs = [{ name: 'Home', url: '/' }, { name: 'Keyboard', url: '/keyboard/
 </Base>
 <script>
   import { keyboardSvg, freqOf, type KeyboardTuning } from '../../lib/keyboard-svg';
+  import { synth } from '../../components/client/audio';
   const pick = document.getElementById('tuning-pick') as HTMLSelectElement;
   const link = document.getElementById('tuning-link') as HTMLAnchorElement;
   let data: (KeyboardTuning & { url: string })[] | null = null;
@@ -44,6 +45,8 @@ const crumbs = [{ name: 'Home', url: '/' }, { name: 'Keyboard', url: '/keyboard/
     data ??= await (await fetch('/keyboard/tunings.json')).json();
     const t = data!.find((x) => x.id === id);
     if (!t) return;
+    // Stop the old tuning if it is still playing; Play then plays the new one.
+    synth().allOff();
     const host = document.querySelector('#kb-host tuning-keyboard') as HTMLElement;
     const { svg, shape } = keyboardSvg(t, { large: true });
     host.className = `kb kb-${shape} kb-large`;

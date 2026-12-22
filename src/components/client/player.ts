@@ -6,7 +6,8 @@ import { track, pageContext } from './analytics';
 
 class TuningPlayer extends HTMLElement {
   connectedCallback() {
-    const notes: number[] = JSON.parse(this.dataset.notes ?? '[]');
+    // Read the notes on each press: the Keyboard page swaps them when another tuning is picked.
+    const notesNow = (): number[] => JSON.parse(this.dataset.notes ?? '[]');
     const mode = (this.dataset.mode ?? 'scale') as 'scale' | 'chord';
     const play = this.querySelector<HTMLButtonElement>('[data-play]');
     const vol = this.querySelector<HTMLInputElement>('[data-volume]');
@@ -18,6 +19,7 @@ class TuningPlayer extends HTMLElement {
     vol?.removeAttribute('disabled');
     play?.addEventListener('click', () => {
       resetAll();
+      const notes = notesNow();
       synth().play(mode === 'chord' ? notes : upAndDown(notes), mode);
       say(mode === 'chord' ? 'Playing the chord' : 'Playing up and down');
       track('play', { ...pageContext(), button: mode === 'chord' ? 'play_chord' : 'play' });

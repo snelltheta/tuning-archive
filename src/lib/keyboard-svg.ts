@@ -81,10 +81,36 @@ export function keyboardSvg(t: KeyboardTuning, opts: { lit?: number[]; ring?: nu
     parts.push(`<polygon points="${k.points}" style="--f:${fill};--fd:${downFill}"/>`);
     if (!(geo.shape === 'piano' && k.black && !isLit)) {
       const y = geo.shape === 'piano' ? (k.black ? k.y + 22 : k.y + 42) : k.y + fontSize / 3;
-      parts.push(`<text x="${k.x}" y="${Math.round(y * 10) / 10}" font-size="${fontSize}" fill="${textFill}" text-anchor="middle">${esc(nameOf(k.step))}</text>`);
+      parts.push(`<title>${esc(nameOf(k.step))}</title>`);
+      parts.push(keyLabel(nameOf(k.step), k.x, y, keyWidth(k.points) - (geo.shape === 'hex' ? 3 : 4), fontSize, textFill));
     }
     parts.push('</g>');
   }
   parts.push('</svg>');
   return { svg: parts.join(''), shape: geo.shape };
+}
+
+/** Width of a key from its polygon points. */
+function keyWidth(points: string): number {
+  const xs = points.split(' ').map((p) => Number(p.split(',')[0]));
+  return Math.max(...xs) - Math.min(...xs);
+}
+
+/** Rough text width in SVG units: system sans-serif glyphs average a little over half the size. */
+const textWidth = (s: string, size: number) => [...s].length * size * 0.62;
+
+/** A note name drawn to fit its key: "half-flat" written as ½♭ (the full name is in the
+ *  key's title), a two-word name on two lines, and the size cut until it fits. */
+export function keyLabel(name: string, x: number, y: number, room: number, size: number, fill: string): string {
+  const short = name.replace(/ half-flat$/, '½♭').replace(/ half-sharp$/, '½♯');
+  const r = (v: number) => Math.round(v * 10) / 10;
+  const attrs = (fs: number) => `x="${x}" font-size="${r(fs)}" fill="${fill}" text-anchor="middle"`;
+  const fit = (lines: string[]) => Math.min(size, ...lines.map((l) => (size * room) / Math.max(textWidth(l, size), 1)));
+  const words = short.split(' ');
+  if (textWidth(short, size) <= room || words.length < 2) {
+    return `<text ${attrs(fit([short]))} y="${r(y)}">${esc(short)}</text>`;
+  }
+  const lines = [words[0], words.slice(1).join(' ')];
+  const fs = fit(lines);
+  return `<text ${attrs(fs)} y="${r(y - fs * 0.55)}"><tspan x="${x}">${esc(lines[0])}</tspan><tspan x="${x}" dy="${r(fs * 1.1)}">${esc(lines[1])}</tspan></text>`;
 }

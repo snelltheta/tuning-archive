@@ -229,3 +229,9 @@ Choices made where the build spec was silent or left an option open. One line ea
 - **Cause: a mouse drag forgot the button was down when it crossed a gap between keys.** The hex keyboards and the two-row step keyboards have small gaps between keys, so a drag stopped after the first note or two. The piano keyboard has no gaps, so it worked. Touch was not affected: a finger is picked up again on the next key.
 - **Fix: the button stays held across gaps,** and the next key reached plays. Releasing the button, or the safety nets, still let go as before.
 - **Test:** a real mouse drag across five keys on a hex, a piano and a step keyboard must sound every key in order. The hex and step cases failed on the old code. The pitch circle was checked with a mouse too and already worked.
+
+## Note names that didn't fit, and Play on the Keyboard page
+
+- **Long names now fit their keys.** The step keyboards drew every name at one size, so "B half-flat" spilled over the next keys. Half-flat is now written "½♭" (both characters are in the standard fonts on phones and computers), a two-word name such as "A koron" goes on two lines, and anything still too wide is drawn smaller. Hovering a key shows its full name. A test checks every key of every tuning.
+- **Play follows the tuning picked on the Keyboard page.** The Play button read its notes once, when the page loaded, so it kept playing the first tuning. It now reads them each time it's pressed, and picking another tuning stops anything still playing.
+- **Mouse drags, slow or fast:** a slow drag with pauses between keys plays every key too. Fast drags sometimes got further before the fix because the mouse could jump over a gap between keys without the browser reporting a position inside it.
