@@ -54,11 +54,13 @@ class PitchCircle extends HTMLElement {
     });
     // The circle plays only once "Play the circle" is on, so a page scroll that starts on it
     // scrolls as usual. While on, the whole drawing is for playing: no scrolling from it.
-    const playBtn = this.querySelector<HTMLButtonElement>('[data-pc-play]');
-    if (playBtn) {
-      playBtn.disabled = false;
-      playBtn.addEventListener('click', () => this.setPlaying(!this.playing));
+    // "Play the circle" sits in the middle of the circle; while playing it hides (the middle shows
+    // the sounding note) and "Done playing" appears in the button row above, out of a finger's way.
+    for (const b of this.querySelectorAll<HTMLButtonElement>('[data-pc-start]')) {
+      b.disabled = false;
+      b.addEventListener('click', () => this.setPlaying(true));
     }
+    this.querySelector('[data-pc-done]')?.addEventListener('click', () => this.setPlaying(false));
     // Leaving the circle (scrolled well out of view) turns playing off again.
     new IntersectionObserver((es) => es.forEach((x) => !x.isIntersecting && this.setPlaying(false))).observe(this);
     // Play it like a keyboard: a finger on the ring sounds the nearest note for as long as it
@@ -90,11 +92,9 @@ class PitchCircle extends HTMLElement {
   setPlaying(on: boolean) {
     this.playing = on;
     this.classList.toggle('is-playing', on);
-    const b = this.querySelector<HTMLButtonElement>('[data-pc-play]');
-    if (b) {
-      b.setAttribute('aria-pressed', String(on));
-      b.textContent = on ? 'Done playing' : 'Play the circle';
-    }
+    for (const b of this.querySelectorAll<HTMLElement>('[data-pc-start]')) b.hidden = on;
+    const done = this.querySelector<HTMLElement>('[data-pc-done]');
+    if (done) done.hidden = !on;
     if (!on) this.releaseAll();
   }
 

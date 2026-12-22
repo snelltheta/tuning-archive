@@ -30,16 +30,16 @@ const chain = gen !== null ? circleSvg(t, { lit, view: 'chain', generator: gen, 
       : fifthLabels
         ? ` The second view follows the circle of fifths and labels each tempered fifth's distance from pure, in cents (unlabelled fifths are pure); a large one in red is the wolf.`
         : ` The second view orders the notes by stacked fifths, the way meantone and Pythagorean scales are built.`)}
-    {' '}Notes light up as they play. To play it yourself, press <strong>Play the circle</strong>, then hold a finger on the ring and drag from note to note.
+    {' '}Notes light up as they play. To play it yourself, press <strong>Play the circle</strong> in its middle, then hold a finger on the ring and drag from note to note.
   </p>
   <pitch-circle data-root={t.rootHz} data-period={t.periodCents} data-cents={JSON.stringify(t.cents)}>
     <div class="pc-views" role="group" aria-label="Circle view">
       {chain && <button type="button" class="btn btn-small" data-view="pitch" aria-pressed="true" disabled>By pitch</button>}
       {chain && <button type="button" class="btn btn-small" data-view="chain" aria-pressed="false" disabled>{chainName}</button>}
-      <button type="button" class="btn btn-small pc-play" data-pc-play aria-pressed="false" disabled>Play the circle</button>
+      <button type="button" class="btn btn-small pc-done" data-pc-done hidden>Done playing</button>
     </div>
-    <div class="pc-pane" data-pane="pitch" set:html={pitch} />
-    {chain && <div class="pc-pane" data-pane="chain" hidden set:html={chain} />}
+    <div class="pc-pane" data-pane="pitch"><Fragment set:html={pitch} /><button type="button" class="pc-start" data-pc-start disabled>▶ Play the circle</button></div>
+    {chain && <div class="pc-pane" data-pane="chain" hidden><Fragment set:html={chain} /><button type="button" class="pc-start" data-pc-start disabled>▶ Play the circle</button></div>}
   </pitch-circle>
 </section>
 <script>

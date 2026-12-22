@@ -219,7 +219,10 @@ input[type=range] { height: 40px; accent-color: var(--accent); touch-action: pan
 pitch-circle { display: block; }
 pitch-circle.is-playing .pc-pane { outline: 2px solid var(--accent); border-radius: 12px; }
 pitch-circle.is-playing .pc-svg { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-.pc-play[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.pc-pane { position: relative; max-width: 380px; margin: 0 auto; }
+.pc-start { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font: inherit; font-weight: 600; font-size: .95rem; min-height: 44px; padding: .4rem 1rem; border: 0; border-radius: 999px; background: var(--accent); color: var(--accent-ink); cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.15); touch-action: manipulation; }
+.pc-start[hidden], .pc-done[hidden] { display: none; }
+.pc-done { background: var(--accent); color: var(--accent-ink); }
 .pc-note text.pc-tiny { font: 500 5.5px system-ui, sans-serif; fill: var(--muted); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
 .pc-note.sounding text { font-size: 15px; font-weight: 700; fill: #b0275a; }
 .pc-edge { font: 600 9px system-ui, sans-serif; fill: var(--accent); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
