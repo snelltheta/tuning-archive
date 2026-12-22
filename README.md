@@ -48,7 +48,7 @@ Run `npm run build` first. The built-site tests read `dist/` and `reports/qualit
 | `pipeline/` | TypeScript that turns data into `data/derived/*.json` (`run.ts`), and checks the built site (`postbuild.ts`) |
 | `content/` | Written text, one Markdown file per page (see below) |
 | `src/pages/`, `src/components/`, `src/layouts/` | Astro templates. Browser code is in `src/components/client/` |
-| `src/site.config.ts` | **The one settings file**: site address, analytics, app link, sign-up form |
+| `src/site.config.ts` | **The one settings file**: site address, analytics, app link |
 | `reports/quality.md` | Which pages fail which quality gate, and why (rewritten on every build) |
 | `DECISIONS.md` | Every choice made where the spec left room |
 
@@ -174,8 +174,8 @@ Counting is cookie-free and off until you turn it on in `src/site.config.ts`:
 - **GoatCounter**: create a site at goatcounter.com. Set `analytics.provider` to `'goatcounter'` and `goatcounterCode` to your code (the `CODE` in `CODE.goatcounter.com`).
 - **Plausible**: add `tuningarchive.com` at plausible.io, then set `analytics.provider` to `'plausible'`.
 
-Events: `play` (page, family, button), `key` (first key per page view: page, family, input type), `link_follow` (from, to, link type), `download` (page, file type), `midi_on` (page), `search` (query length only), `app_click` and `app_signup` (page). No email address or search text is ever sent.
+Events: `play` (page, family, button), `key` (first key per page view: page, family, input type), `link_follow` (from, to, link type), `download` (page, file type), `midi_on` (page), `search` (query length only), `app_click` (page, once an app link is set). No email address or search text is ever sent.
 
 ## The app card
 
-Each page shows "A fuller app is coming" with an email sign-up. Until `signupFormAction` in `src/site.config.ts` is set to a form service's address (for example a Buttondown or Formspree endpoint), the form sends nothing. It just says sign-up isn't open yet. When the app exists, fill in `appLink`, and a store badge appears on the pages of tunings it supports.
+Pages show nothing about an app for now (the "A fuller app is coming" sign-up notice was removed). When the app exists, fill in `appLink` in `src/site.config.ts`, and a link and store badge appear on the pages, saying "Open in the app" on tunings it supports.

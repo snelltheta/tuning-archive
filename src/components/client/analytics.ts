@@ -2,7 +2,7 @@
 // site.config.ts (the page then loads that counter's script); otherwise does nothing
 // except fire a `ta-event` DOM event, which tests listen for.
 
-export type EventName = 'play' | 'key' | 'link_follow' | 'download' | 'midi_on' | 'search' | 'app_click' | 'app_signup';
+export type EventName = 'play' | 'key' | 'link_follow' | 'download' | 'midi_on' | 'search' | 'app_click';
 
 declare global {
   interface Window {

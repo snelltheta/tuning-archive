@@ -98,9 +98,6 @@ html.kb-fs-open, html.kb-fs-open body { overflow: hidden; overscroll-behavior: n
 }
 
 .app-card { border: 1px solid var(--line); background: var(--card); border-radius: 10px; padding: .75rem 1rem; margin: 1rem 0; }
-.app-card summary { cursor: pointer; font-weight: 600; }
-.app-card form { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
-.app-card input[type=email] { font: inherit; padding: .45rem .6rem; border: 1px solid #9b968c; border-radius: 6px; min-width: 14rem; }
 
 table { border-collapse: collapse; width: 100%; font-size: .95rem; margin: .5rem 0 1rem; }
 th, td { text-align: left; padding: .35rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }

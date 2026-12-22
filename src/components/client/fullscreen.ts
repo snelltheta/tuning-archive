@@ -14,6 +14,9 @@ class KbShell extends HTMLElement {
   private btn!: HTMLButtonElement;
   private wake: WakeLock | null = null;
   private native = false;
+  /** Goes up on every open and close, so an open still waiting on the browser can tell it was
+   *  closed in the meantime and must not finish. */
+  private gen = 0;
   /** Where the keyboard sat in the window before full screen, to put it back afterwards. */
   private topBefore = 0;
 
@@ -25,6 +28,8 @@ class KbShell extends HTMLElement {
     document.addEventListener('fullscreenchange', () => {
       // Leaving native full screen by the system gesture or Escape: tidy up our side too.
       if (this.native && document.fullscreenElement !== this) this.close();
+      // Full screen with the keyboard closed (an open that lost a race): leave it.
+      else if (document.fullscreenElement === this && !this.classList.contains('is-fs')) void document.exitFullscreen().catch(() => {});
     });
     // Block page scroll and pull-to-refresh from the margins around the keys while open.
     this.addEventListener('touchmove', (e) => this.classList.contains('is-fs') && e.cancelable && e.preventDefault(), { passive: false });
@@ -33,23 +38,38 @@ class KbShell extends HTMLElement {
   private async open() {
     if (open && open !== this) open.close();
     open = this;
+    const gen = ++this.gen;
+    const stale = () => gen !== this.gen;
     this.topBefore = this.getBoundingClientRect().top;
     this.classList.add('is-fs');
     document.documentElement.classList.add('kb-fs-open');
     this.btn.setAttribute('aria-label', 'Close full screen');
     window.addEventListener('keydown', this.onKey);
+    let native = false;
     if (this.requestFullscreen && document.fullscreenEnabled !== false) {
       try {
         await this.requestFullscreen({ navigationUI: 'hide' });
-        this.native = true;
-        await (screen.orientation as LockableOrientation)?.lock?.('landscape').catch(() => {});
+        native = true;
       } catch {
-        this.native = false; // fall back to filling the window
+        native = false; // fall back to filling the window
       }
     }
-    this.classList.toggle('is-pseudo', !this.native);
+    // Closed while the browser was going full screen: undo it and stop.
+    if (stale()) {
+      if (native && document.fullscreenElement === this) void document.exitFullscreen().catch(() => {});
+      return;
+    }
+    this.native = native;
+    this.classList.toggle('is-pseudo', !native);
+    if (native) {
+      // Turning the phone sideways takes a moment; the keyboard may be closed before it ends.
+      await (screen.orientation as LockableOrientation)?.lock?.('landscape').catch(() => {});
+      if (stale()) return;
+    }
     try {
-      this.wake = await (navigator as Navigator & { wakeLock?: { request(t: 'screen'): Promise<WakeLock> } }).wakeLock?.request('screen') ?? null;
+      const wake = await (navigator as Navigator & { wakeLock?: { request(t: 'screen'): Promise<WakeLock> } }).wakeLock?.request('screen') ?? null;
+      if (stale()) void wake?.release().catch(() => {});
+      else this.wake = wake;
     } catch {
       this.wake = null;
     }
@@ -57,6 +77,7 @@ class KbShell extends HTMLElement {
 
   close() {
     if (!this.classList.contains('is-fs')) return;
+    this.gen++;
     this.classList.remove('is-fs', 'is-pseudo');
     document.documentElement.classList.remove('kb-fs-open');
     this.btn.setAttribute('aria-label', 'Full screen keyboard');
@@ -84,6 +105,7 @@ class KbShell extends HTMLElement {
     const done = () => {
       window.removeEventListener('resize', later);
       if (this.classList.contains('is-fs')) return;
+      this.classList.remove('is-pseudo');
       const svg = this.querySelector<SVGElement>('tuning-keyboard svg');
       if (svg) {
         svg.style.display = 'none';

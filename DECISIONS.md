@@ -190,3 +190,10 @@ Choices made where the build spec was silent or left an option open. One line ea
 - **Likely cause: phone browsers enlarge text after the screen turns,** unless the page says not to with `text-size-adjust: 100%`. The site didn't say so (only the review page did). After a sideways full-screen keyboard turned back upright, enlarged key names no longer sat on their keys. I couldn't reproduce this on a real Android phone from here, so this is the likely cause rather than a confirmed one.
 - **Fix:** the whole site now sets `text-size-adjust: 100%`. After full screen closes and the page has settled, the keys are redrawn and the keyboard is scrolled back to where it was. It used to land about 70 pixels off.
 - **Test:** turns a phone-sized page sideways in full screen and back. It checks that the key names sit where they did on their keys, the keyboard is back in place, and text isn't enlarged.
+- **The real cause of the screen-tall blank after full screen was a race.** Opening full screen waits for the browser, then for the phone to turn sideways. If the keyboard was closed during that wait (the Close button, or Android's back gesture), the rest of the opening still ran afterwards. Finding full screen off by then, it marked the closed keyboard as filling the window, a box a whole screen tall. That left the keyboard at the top and blank page below. Turning takes a moment, so it happened only sometimes.
+  - Fix: every open and close is counted, and an opening that was closed part-way stops and undoes what it did. A full screen left behind with the keyboard closed is exited, and no full-screen class survives closing.
+  - Two tests close part-way, once while the phone is turning and once before full screen began. Both failed on the old code ("kb-shell is-pseudo" left on, and the browser still in full screen) and pass now.
+
+## No app notice
+
+- **The "A fuller app is coming" box and its email sign-up are gone from every page,** at Steve's request. The app slot shows nothing until `appLink` in `src/site.config.ts` is set; then it shows a link and store badge as before. The unused sign-up setting and event were removed.

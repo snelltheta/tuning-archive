@@ -81,3 +81,45 @@ test.describe('after full screen', () => {
     expect(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('text-size-adjust') || getComputedStyle(document.documentElement).getPropertyValue('-webkit-text-size-adjust'))).toBe('100%');
   });
 });
+
+test.describe('closing while the phone is still turning', () => {
+  test.use({ viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true });
+
+  test('closing before the turn ends leaves the page as it was, not a screen-tall blank', async ({ page }) => {
+    // Turning sideways never finishes on its own here: the test decides when.
+    await page.addInitScript(() => {
+      const w = window as any;
+      Object.defineProperty(screen, 'orientation', { configurable: true, value: { lock: () => new Promise((res) => (w.__finishTurn = res)), unlock() {} } });
+    });
+    await page.goto('/edo/31/');
+    const shell = page.locator('kb-shell').first();
+    const h = () => shell.evaluate((e) => Math.round(e.getBoundingClientRect().height));
+    const before = await h();
+    await shell.locator('[data-fs]').click();
+    await expect.poll(() => page.evaluate(() => !!document.fullscreenElement)).toBe(true);
+    await shell.locator('[data-fs]').click(); // Close, while still turning
+    await page.evaluate(() => (window as any).__finishTurn?.());
+    await page.waitForTimeout(400);
+    await expect(shell).not.toHaveClass(/is-fs|is-pseudo/);
+    expect(await page.evaluate(() => !!document.fullscreenElement)).toBe(false);
+    expect(await h()).toBe(before);
+  });
+
+  test('closing before full screen has even begun leaves no full screen behind', async ({ page }) => {
+    await page.addInitScript(() => {
+      const orig = Element.prototype.requestFullscreen;
+      const w = window as any;
+      Element.prototype.requestFullscreen = function (this: Element, o?: FullscreenOptions) {
+        return new Promise<void>((res) => (w.__goFs = () => orig.call(this, o).then(res)));
+      };
+    });
+    await page.goto('/edo/31/');
+    const shell = page.locator('kb-shell').first();
+    await shell.locator('[data-fs]').click();
+    await shell.locator('[data-fs]').click(); // Close before the browser answered
+    await page.evaluate(() => (window as any).__goFs?.());
+    await page.waitForTimeout(400);
+    expect(await page.evaluate(() => !!document.fullscreenElement)).toBe(false);
+    await expect(shell).not.toHaveClass(/is-fs|is-pseudo/);
+  });
+});

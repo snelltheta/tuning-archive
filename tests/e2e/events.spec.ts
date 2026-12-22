@@ -21,7 +21,7 @@ test.beforeEach(async ({ page }) => {
   await stubCounter(page);
 });
 
-test('play, key, download, midi_on and app events', async ({ page }) => {
+test('play, key, download, midi_on events; no app notice', async ({ page }) => {
   await page.goto('/edo/31/');
   await page.locator('tuning-player button[data-play]').click();
   await expect.poll(async () => (await last(page, 'play'))?.path).toBe('play?page=31-edo&family=edo&button=play');
@@ -38,11 +38,8 @@ test('play, key, download, midi_on and app events', async ({ page }) => {
   await page.locator('[data-midi-switch]').check();
   await expect.poll(async () => (await last(page, 'midi_on'))?.path).toBe('midi_on?page=31-edo');
 
-  await page.locator('[data-app-card] summary').click();
-  await expect.poll(async () => (await last(page, 'app_click'))?.path).toBe('app_click?page=31-edo');
-  await page.locator('[data-signup] input[type=email]').fill('someone@example.com');
-  await page.locator('[data-signup] button[type=submit]').click();
-  await expect.poll(async () => (await last(page, 'app_signup'))?.path).toBe('app_signup?page=31-edo');
+  // No "A fuller app is coming" notice: the app slot stays empty until there is an app.
+  await expect(page.locator('.app-card')).toHaveCount(0);
   // The email address never reaches the counter.
   expect(JSON.stringify(await counted(page))).not.toContain('example.com');
 

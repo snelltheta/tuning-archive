@@ -5,8 +5,6 @@ export default {
   name: 'Tuning Archive',
   /** Store link for the fuller app. Leave null until the app exists. */
   appLink: null as null | { url: string; label: string; badge: string; supportedTunings: string[] },
-  /** Where the app sign-up form posts (a form service's address). Empty = form shows "not open yet". */
-  signupFormAction: '',
   /** Cookie-free counter. provider: null | 'goatcounter' | 'plausible' */
   analytics: {
     provider: null as null | 'goatcounter' | 'plausible',
