@@ -277,3 +277,4 @@ Choices made where the build spec was silent or left an option open. One line ea
 - **Neighbours no longer collide:** where lit notes sit close together (22-shruti, the generator view of big-EDO scales), a name that would hit the one before it steps a row further in, or out. As a last resort it moves to the other side of the ring.
 - **The big name in the middle stays,** and gets smaller only when several long names are held at once.
 - **Test:** on all 224 pages with a pitch circle, in both views, every name at normal and pressed size stays inside the drawing, off the ring and off every dot, and no two names overlap.
+- **Undone (Steve didn't like the slider; he chose the small keys).** On an upright phone the whole keyboard fits across the screen again, as before, and full screen is the way to get bigger keys. The Full screen fix and the pitch-circle name fix stay.
