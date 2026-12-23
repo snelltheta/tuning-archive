@@ -251,3 +251,9 @@ button, .btn, .sort-btn, summary { -webkit-tap-highlight-color: transparent; }
 .pc-start:active { filter: brightness(.9); transform: translate(-50%, -50%) scale(.97); }
 .btn:focus-visible, .pc-start:focus-visible, .sort-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .btn:focus:not(:focus-visible), .kb-fs:focus:not(:focus-visible), .pc-start:focus:not(:focus-visible) { outline: none; }
+/* Upright phones: keys drawn big enough for a finger, the keyboard wider than the screen,
+   and a slider underneath to move along it (client/keyboard.ts fitKeys). */
+.kb.is-panned { overflow-x: hidden; }
+.kb-pan { display: flex; align-items: center; gap: .5rem; padding: .25rem .75rem 0; color: var(--muted); font-size: .8rem; }
+.kb-pan[hidden] { display: none; }
+.kb-pan input { flex: 1; height: 40px; accent-color: var(--accent); }

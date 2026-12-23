@@ -60,7 +60,14 @@ class TuningKeyboard extends HTMLElement {
     new MutationObserver(() => {
       this.releaseAll();
       void this.drawHints(); // a redrawn keyboard gets its letters back
+      this.fitKeys();
     }).observe(this, { childList: true });
+    // Upright phones: big enough keys, with a slider to move along the keyboard (see fitKeys).
+    this.fitKeys = this.fitKeys.bind(this);
+    window.addEventListener('resize', this.fitKeys);
+    const shell = this.closest('kb-shell');
+    if (shell) new MutationObserver(this.fitKeys).observe(shell, { attributes: true, attributeFilter: ['class'] });
+    requestAnimationFrame(this.fitKeys);
     const mine = () => (TuningKeyboard.active = this);
     this.addEventListener('pointerdown', mine);
     this.addEventListener('touchstart', mine, { passive: true });
@@ -267,6 +274,51 @@ class TuningKeyboard extends HTMLElement {
     if (!key) return;
     this.heldKeys.delete(e.code);
     this.off(`key-${e.code}`, key);
+  }
+
+  private pan: HTMLElement | null = null;
+
+  /** On a narrow upright screen (outside full screen), draw the keys at least MIN_KEY px across,
+   *  wider than the screen if need be, with a slider below to move along them. Every note stays
+   *  reachable; fingers on the keys still play rather than scroll. */
+  fitKeys() {
+    const svg = this.querySelector('svg');
+    if (!svg) return;
+    const MIN_KEY = 36;
+    const narrow = window.innerWidth <= 600 && window.innerHeight > window.innerWidth && !this.closest('.is-fs');
+    svg.style.width = '';
+    svg.style.maxHeight = '';
+    this.classList.remove('is-panned');
+    if (narrow) {
+      const vb = svg.viewBox.baseVal;
+      let minKey = Infinity;
+      for (const poly of svg.querySelectorAll('polygon')) minKey = Math.min(minKey, (poly as SVGGraphicsElement).getBBox().width);
+      const need = (vb.width * MIN_KEY) / minKey;
+      const room = this.clientWidth - 6;
+      if (minKey < Infinity && need > room + 1) {
+        svg.style.width = `${Math.ceil(need)}px`;
+        svg.style.maxHeight = 'none';
+        this.classList.add('is-panned');
+      }
+    }
+    const panned = this.classList.contains('is-panned');
+    if (panned && !this.pan) {
+      const wrap = document.createElement('div');
+      wrap.className = 'kb-pan';
+      wrap.innerHTML = '<span aria-hidden="true">◀</span><input type="range" min="0" max="1000" value="0" aria-label="Move along the keyboard"><span aria-hidden="true">▶</span>';
+      const input = wrap.querySelector('input')!;
+      input.addEventListener('input', () => {
+        this.scrollLeft = ((this.scrollWidth - this.clientWidth) * Number(input.value)) / 1000;
+      });
+      this.after(wrap);
+      this.pan = wrap;
+    }
+    if (this.pan) {
+      this.pan.hidden = !panned;
+      const input = this.pan.querySelector('input')!;
+      if (!panned) this.scrollLeft = 0;
+      else this.scrollLeft = ((this.scrollWidth - this.clientWidth) * Number(input.value)) / 1000;
+    }
   }
 
   /** Letters on the keys, for "Show typing keys". The browser's layout map gives the user's own

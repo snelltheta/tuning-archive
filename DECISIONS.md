@@ -260,3 +260,11 @@ Choices made where the build spec was silent or left an option open. One line ea
 - **The Full screen button couldn't be tapped on a sideways phone** on tuning, scale, chord and family pages: the Play bar was drawn over it. That came from the change that stops Play pushing the keyboard down (the Play bar became a positioned box, which is drawn on top). The playability sweep found it.
 - **Fix:** on short sideways screens the button moves up beside Play only when a Play bar really sits right above the keyboard, and it's drawn on top there. Elsewhere (the Compare page) it keeps its own row instead of landing on text.
 - **Test:** on every kind of page with a keyboard, at three sideways sizes plus upright and desktop, a real tap on Full screen opens it, the button covers no text or control, and pressing Play moves nothing. The sideways cases fail on the old code.
+
+## Keys big enough for a finger on an upright phone
+
+- **On an upright phone (outside full screen), every keyboard is drawn so its smallest key is at least 36 px across,** about a fingertip. Before, the Keyboard page's hexagons were about 23 px and piano black keys 16 px.
+- **The trade-off: fewer keys show at once,** so the keyboard runs past the edge of the screen with a slider underneath (◀ ▶) to move along it. A piano shows about one octave at a time, the big hexagon keyboard about two thirds of its width. Every note stays reachable. A slider was chosen over swiping the keyboard sideways because a swipe on the keys has to play; the slider is a normal control, finger-sized and readable by screen readers.
+- **The page still scrolls past the keyboard,** from anywhere outside the keys, including the slider row. The page itself never gets wider than the screen.
+- **Unchanged:** desktop, sideways phones and full screen (sideways full screen already gives keys of 36–103 px). A keyboard whose keys already fit, like Maqam Hijaz's, gets no slider.
+- **Tests:** on eight pages of every kind, the smallest key is at least 35 px, moving the slider along brings every key into reach, and a tap on each plays its own note exactly once. Another test checks there's no slider on desktop, on sideways phones, in full screen, or where keys already fit.
