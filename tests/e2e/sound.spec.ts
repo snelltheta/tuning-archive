@@ -767,3 +767,20 @@ test.describe('Play turns into Stop while it plays', () => {
     await expect(btn).not.toHaveClass(/is-playing/);
   });
 });
+
+test('buttons show no rectangle when tapped on a phone, and Tab gets a ring that follows their shape', async ({ browser }) => {
+  const ctx = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 412, height: 915 } });
+  const page = await ctx.newPage();
+  await page.goto('/edo/31/major/');
+  const styles = await page.evaluate(() =>
+    [...document.querySelectorAll('button')].map((b) => getComputedStyle(b).webkitTapHighlightColor),
+  );
+  expect(styles.length).toBeGreaterThan(5);
+  expect(new Set(styles)).toEqual(new Set(['rgba(0, 0, 0, 0)']));
+  const play = page.locator('tuning-player [data-play]');
+  await play.focus();
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Tab');
+  expect(await play.evaluate((e) => [document.activeElement === e, getComputedStyle(e).outlineStyle, getComputedStyle(e).borderRadius])).toEqual([true, 'solid', '999px']);
+  await ctx.close();
+});

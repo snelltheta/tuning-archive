@@ -250,3 +250,7 @@ Choices made where the build spec was silent or left an option open. One line ea
 
 - **While its notes play, a play button reads Stop,** and pressing it stops them partway. Pressing Play again starts from the beginning. It goes back to Play when the notes end, when another button starts, or when the Keyboard page's tuning changes. The Play bar's two words share one spot, so the button keeps its width and nothing moves; small ▶ buttons become ■ and keep their width. Compare buttons read "■ Stop · 1 of 2: …".
 - **Two-row tunings use all four typing rows** (Steve found only the bottom two did anything on Maqam Hijaz). On a small tuning, where two octaves are drawn, Q 2 W 3… play the second octave in the same zigzag as Z S X D, just as the piano's Q row does. The Keyboard page's sentence about typing keys now changes with the keyboard shown.
+
+## Touch feedback on buttons
+
+- **The rectangle Steve saw on Play/Stop was the phone browser's default tap highlight,** a translucent box over the button's bounds that ignores its rounded corners. It's now off for every button. Instead a pressed button darkens a little and presses in slightly, keeping its own shape. Keyboard (Tab) users still get a clear purple ring, which follows the button's rounded shape; a mouse or finger press doesn't show the ring.

@@ -240,3 +240,13 @@ pitch-circle.is-playing .pc-svg { touch-action: none; -webkit-user-select: none;
 .btn-play.is-playing .w-stop { visibility: visible; }
 .btn-play .i-stop, .btn-play.is-playing .i-play { display: none; }
 .btn-play.is-playing .i-stop { display: inline; }
+/* Touch feedback: phones' default tap highlight is a plain rectangle over a rounded button.
+   Buttons darken and press in slightly instead, keeping their own shape. Tab users get a ring
+   that follows the button's rounded corners. */
+button, .btn, .sort-btn, summary { -webkit-tap-highlight-color: transparent; }
+.btn, .kb-fs, .pc-start { transition: filter .08s, transform .08s, background-color .08s; }
+.btn:active, .kb-fs:active { filter: brightness(.9); transform: scale(.97); }
+.sort-btn:active { opacity: .7; }
+.pc-start:active { filter: brightness(.9); transform: translate(-50%, -50%) scale(.97); }
+.btn:focus-visible, .pc-start:focus-visible, .sort-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.btn:focus:not(:focus-visible), .kb-fs:focus:not(:focus-visible), .pc-start:focus:not(:focus-visible) { outline: none; }
