@@ -24,6 +24,16 @@ class KbShell extends HTMLElement {
     this.btn = this.querySelector('[data-fs]') as HTMLButtonElement;
     if (!this.btn) return;
     this.btn.hidden = false;
+    // On a short sideways screen the Full screen button moves up beside Play (site.css), but only
+    // when a Play bar is right above the keyboard; elsewhere it would sit on top of text.
+    let e: Element = this;
+    let prev = e.previousElementSibling;
+    while (!prev || prev.tagName === 'SCRIPT') {
+      if (prev) prev = prev.previousElementSibling;
+      else if (e.parentElement && e.parentElement.id === 'kb-host') (e = e.parentElement), (prev = e.previousElementSibling);
+      else break;
+    }
+    this.classList.toggle('after-player', !!prev?.matches('tuning-player, .kb-tool-top'));
     this.btn.addEventListener('click', () => (this.classList.contains('is-fs') ? this.close() : void this.open()));
     document.addEventListener('fullscreenchange', () => {
       // Leaving native full screen by the system gesture or Escape: tidy up our side too.

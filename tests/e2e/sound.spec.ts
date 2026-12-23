@@ -685,6 +685,7 @@ test.describe('typing keys play the keyboard, by physical position', () => {
     expect(qHint).toBe('Q');
     // Picking another tuning redraws the keys, letters and all.
     await page.selectOption('#tuning-pick', 'werckmeister-3');
+    await expect(page.locator('#kb-host tuning-keyboard.kb-piano')).toHaveCount(1); // the piano is drawn
     await expect.poll(() => page.evaluate(() => document.querySelector('#kb-host .key[data-step="1"] .kb-hint')?.textContent)).toBe('S');
     // One letter per key; the second C shows Q (its own octave's row), not the comma.
     expect(await page.evaluate(() => document.querySelector('#kb-host .key[data-step="12"] .kb-hint')?.textContent)).toBe('Q');

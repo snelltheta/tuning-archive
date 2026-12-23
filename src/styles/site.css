@@ -200,10 +200,11 @@ input[type=range] { height: 40px; accent-color: var(--accent); touch-action: pan
   .kb-tool-top select { max-width: 12rem; }
   .kb-tool-top .picker { display: flex; align-items: center; gap: .5rem; }
   /* The Full screen button moves up beside Play, instead of taking a row of its own. */
-  .kb-shell:not(.is-fs) { margin-top: 0; }
-  .kb-shell:not(.is-fs) .kb-bar { margin: -48px 0 4px; height: 44px; pointer-events: none; }
-  .kb-shell:not(.is-fs) .kb-fs { pointer-events: auto; }
-  .kb-shell:not(.is-fs) .kb-keys { display: none; }
+  .kb-shell.after-player:not(.is-fs) { margin-top: 0; }
+  /* Drawn above the Play bar (which is positioned), so the button gets the tap. */
+  .kb-shell.after-player:not(.is-fs) .kb-bar { margin: -48px 0 4px; height: 44px; pointer-events: none; position: relative; z-index: 2; }
+  .kb-shell.after-player:not(.is-fs) .kb-fs { pointer-events: auto; }
+  .kb-shell.after-player:not(.is-fs) .kb-keys { display: none; }
   .kb-shell:not(.is-fs) .kb svg { max-height: 46vh; }
 }
 /* Number tables (a tuning's steps, a scale's intervals): lines between the columns, a frame and

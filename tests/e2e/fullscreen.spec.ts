@@ -159,3 +159,51 @@ for (const vp of [{ width: 915, height: 412 }, { width: 412, height: 915 }, { wi
     }
   });
 }
+
+// Every kind of page with a keyboard, at sideways, upright and desktop sizes.
+const FS_PAGES = ['/edo/31/', '/edo/31/major/', '/historical/werckmeister-3/', '/world/maqam-hijaz/', '/chords/major-triad/', '/edo/', '/keyboard/', '/compare/'];
+for (const vp of [{ width: 915, height: 412 }, { width: 844, height: 390 }, { width: 740, height: 360 }, { width: 412, height: 915 }, { width: 1280, height: 800 }]) {
+  test(`Full screen can be tapped and covers nothing, on every kind of page, at ${vp.width}x${vp.height}`, async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: vp, hasTouch: vp.width < 1000, isMobile: vp.width < 1000 });
+    const page = await ctx.newPage();
+    for (const url of FS_PAGES) {
+      await page.goto(url);
+      const btn = page.locator('[data-fs]').first();
+      await btn.scrollIntoViewIfNeeded();
+      await expect(btn).toBeVisible();
+      // Whatever is drawn at the button's middle is the button, and it covers no text or control.
+      const r = await page.evaluate(() => {
+        const b = document.querySelector('[data-fs]')!;
+        const box = b.getBoundingClientRect();
+        const top = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+        const hits: string[] = [];
+        for (const el of document.querySelectorAll('p, h1, h2, h3, li, a, button, input, select, label')) {
+          if (el === b || b.contains(el) || el.contains(b) || el.closest('kb-shell') === b.closest('kb-shell')) continue;
+          for (const q of el.getClientRects()) if (q.width && q.left < box.right && q.right > box.left && q.top < box.bottom && q.bottom > box.top) hits.push(`${el.tagName.toLowerCase()} "${(el.textContent ?? '').trim().slice(0, 30)}"`);
+        }
+        return { onTop: !!top && (top === b || b.contains(top)), hits };
+      });
+      expect(r, url).toEqual({ onTop: true, hits: [] });
+      if (vp.width < 1000) await btn.tap();
+      else await btn.click();
+      await expect(page.locator('kb-shell.is-fs'), url).toHaveCount(1);
+      await page.locator('kb-shell.is-fs [data-fs]').click();
+      await expect(page.locator('kb-shell.is-fs')).toHaveCount(0);
+      // Pressing Play still moves nothing.
+      const play = page.locator('tuning-player [data-play]').first();
+      if (await play.count()) {
+        await play.scrollIntoViewIfNeeded();
+        // Positions on the page (not the screen), so a scroll doesn't count as movement.
+        const at = () => page.evaluate(() => [document.querySelector('tuning-keyboard')!.getBoundingClientRect().top + scrollY, document.querySelector('[data-fs]')!.getBoundingClientRect().top + scrollY]);
+        const [k0, b0] = await at();
+        await play.click();
+        await page.waitForTimeout(150);
+        const [k1, b1] = await at();
+        expect(Math.abs(k1 - k0), url).toBeLessThan(1);
+        expect(Math.abs(b1 - b0), url).toBeLessThan(1);
+        await play.click();
+      }
+    }
+    await ctx.close();
+  });
+}

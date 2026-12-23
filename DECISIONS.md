@@ -254,3 +254,9 @@ Choices made where the build spec was silent or left an option open. One line ea
 ## Touch feedback on buttons
 
 - **The rectangle Steve saw on Play/Stop was the phone browser's default tap highlight,** a translucent box over the button's bounds that ignores its rounded corners. It's now off for every button. Instead a pressed button darkens a little and presses in slightly, keeping its own shape. Keyboard (Tab) users still get a clear purple ring, which follows the button's rounded shape; a mouse or finger press doesn't show the ring.
+
+## Full screen on a sideways phone
+
+- **The Full screen button couldn't be tapped on a sideways phone** on tuning, scale, chord and family pages: the Play bar was drawn over it. That came from the change that stops Play pushing the keyboard down (the Play bar became a positioned box, which is drawn on top). The playability sweep found it.
+- **Fix:** on short sideways screens the button moves up beside Play only when a Play bar really sits right above the keyboard, and it's drawn on top there. Elsewhere (the Compare page) it keeps its own row instead of landing on text.
+- **Test:** on every kind of page with a keyboard, at three sideways sizes plus upright and desktop, a real tap on Full screen opens it, the button covers no text or control, and pressing Play moves nothing. The sideways cases fail on the old code.
