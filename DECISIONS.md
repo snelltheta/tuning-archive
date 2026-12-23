@@ -278,3 +278,8 @@ Choices made where the build spec was silent or left an option open. One line ea
 - **The big name in the middle stays,** and gets smaller only when several long names are held at once.
 - **Test:** on all 224 pages with a pitch circle, in both views, every name at normal and pressed size stays inside the drawing, off the ring and off every dot, and no two names overlap.
 - **Undone (Steve didn't like the slider; he chose the small keys).** On an upright phone the whole keyboard fits across the screen again, as before, and full screen is the way to get bigger keys. The Full screen fix and the pitch-circle name fix stay.
+
+## Key labels that seemed to move while playing
+
+- **Steve saw labels on some keys shift slightly while other keys were played** (Android). I couldn't reproduce it here: pixel comparisons of every unpressed label before, during and after presses, at an Android phone's pixel density and on desktop, showed no change in the piano, hexagon or two-row keyboards. The browser here draws in software; phones draw with the graphics chip, which is where this kind of shimmer comes from.
+- **Likely cause and fix:** while part of an SVG animates a transform (pressed hexagons shrank over 60 ms), phone Chrome moves the drawing onto a separate graphics layer and back, and text gets snapped to pixels a little differently on each. Now key shapes change size instantly (the colour still fades), the keyboard drawing keeps one steady layer, and labels are drawn at exact positions instead of snapped to pixels. Needs a check on Steve's phone.
