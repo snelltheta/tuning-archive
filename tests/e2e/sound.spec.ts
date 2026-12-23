@@ -622,8 +622,11 @@ test.describe('typing keys play the keyboard, by physical position', () => {
       await page.keyboard.down(code);
       const p = await page.evaluate(() => {
         const k = document.querySelector('#kb-host .key.down') as SVGGElement; // the key held down
-        const b = (k as SVGGElement).getBBox();
-        return { x: b.x + b.width / 2, y: b.y + b.height / 2, w: b.width, step: Number(k.getAttribute('data-step')) };
+        // From the outline's points: a held hexagon is drawn slightly smaller, its points aren't.
+        const pts = k.querySelector('polygon')!.getAttribute('points')!.split(' ').map((q) => q.split(',').map(Number));
+        const xs = pts.map((q) => q[0]), ys = pts.map((q) => q[1]);
+        const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+        return { x: (x0 + x1) / 2, y: (y0 + y1) / 2, w: x1 - x0 + 2, step: Number(k.getAttribute('data-step')) };
       });
       await page.keyboard.up(code);
       return p;
