@@ -4,6 +4,7 @@
 //   chain  - notes ordered by a generator (the fifth, or a MOS scale's generator), so a MOS scale
 //            shows as one unbroken arc; 12-note tunings label each fifth's distance from pure
 // Drawn at build time so it shows without scripts; client/circle.ts lights notes as they sound.
+import { shortNoteName, nameWidth } from './note-names';
 import type { DTuning } from './types';
 
 export interface CircleOptions {
@@ -122,15 +123,53 @@ export function circleSvg(t: DTuning, o: CircleOptions): string {
   // Names: always for up to 31 steps (smaller type past 24), otherwise only for a small lit scale.
   const showNames = n <= 31 || (!all && lit.size <= 16);
   const small = all && n > 24;
+  // Name positions for lit notes, worked out together so neighbours don't collide: each name
+  // sits by its own width and direction clear of the ring and its dot (sized for the enlarged,
+  // sounding look), and steps one row further in (or out) if it would hit the one before it.
+  const labelAt = new Map<number, { x: number; y: number }>();
+  if (showNames) {
+    const BIG = 15;
+    const size = small ? 8.5 : 11;
+    const outside = o.view === 'chain' && !o.fifthLabels;
+    const placed: { x0: number; x1: number; y0: number; y1: number }[] = [];
+    const order = t.steps.filter((s) => lit.has(s.i)).sort((a, b) => angle(a.i) - angle(b.i));
+    for (const s of order) {
+      const name = shortNoteName(s.name ?? String(s.i));
+      const dot = n > 41 ? 5 : 7;
+      const a = (angle(s.i) * Math.PI) / 180;
+      const reach = (fs: number) => (Math.abs(Math.sin(a)) * nameWidth(name, fs, true)) / 2 + (Math.abs(Math.cos(a)) * fs * 1.25) / 2;
+      const w = nameWidth(name, size), h = size * 1.25;
+      // Candidate spots: the usual side of the ring, a row further each time, then the other side.
+      const spots: number[] = [];
+      for (const side of outside ? [1, -1] : [-1]) for (let level = 0; level < 4; level++) spots.push(side > 0 ? R + dot + 4 + reach(BIG) + level * (h + 1) : R - dot - 4 - reach(BIG) - level * (h + 1));
+      let best: { x: number; y: number } | null = null;
+      for (const rr of spots) {
+        const q = at(angle(s.i), rr);
+        const box = { x0: q.x - w / 2, x1: q.x + w / 2, y0: q.y - h / 2, y1: q.y + h / 2 };
+        const inDrawing = box.x0 >= 1 && box.y0 >= 1 && box.x1 <= W - 1 && box.y1 <= W - 1;
+        if (inDrawing && !placed.some((b) => b.x0 < box.x1 && box.x0 < b.x1 && b.y0 < box.y1 && box.y0 < b.y1)) {
+          best = q;
+          placed.push(box);
+          break;
+        }
+      }
+      if (!best) {
+        best = at(angle(s.i), spots[0]);
+        placed.push({ x0: best.x - w / 2, x1: best.x + w / 2, y0: best.y - h / 2, y1: best.y + h / 2 });
+      }
+      labelAt.set(s.i, best!);
+    }
+  }
   for (const s of t.steps) {
     const on = lit.has(s.i);
     const p = at(angle(s.i), R);
     const r = on ? (n > 41 ? 5 : 7) : n > 41 ? 1.6 : 2.6;
-    const name = s.name ?? String(s.i);
+    const full = s.name ?? String(s.i);
+    const name = shortNoteName(full);
     parts.push(
-      `<g class="pc-note${on ? ' lit' : ''}${s.i === 0 ? ' root' : ''}" data-step="${s.i}" data-freq="${s.freq}"><title>${esc(name)} · ${s.cents.toFixed(1)} cents</title><circle cx="${p.x}" cy="${p.y}" r="${r}" />` +
+      `<g class="pc-note${on ? ' lit' : ''}${s.i === 0 ? ' root' : ''}" data-step="${s.i}" data-freq="${s.freq}" data-name="${esc(name)}"><title>${esc(full)} · ${s.cents.toFixed(1)} cents</title><circle cx="${p.x}" cy="${p.y}" r="${r}" />` +
         (on && showNames
-          ? (() => { const q = at(angle(s.i), o.view === 'chain' && !o.fifthLabels ? R + 16 : R - (n > 41 ? 16 : small ? 17 : 20)); return `<text x="${q.x}" y="${q.y}"${small ? ' class="pc-small"' : ''}>${esc(name)}</text>`; })()
+          ? (() => { const q = labelAt.get(s.i)!; return `<text x="${q.x}" y="${q.y}"${small ? ' class="pc-small"' : ''}>${esc(name)}</text>`; })()
           : !showNames || (all && n > 31)
             ? // Crowded circles: every note still gets a tiny name, staggered in two rings
               // when very crowded; a sounding note's name grows (see site.css).

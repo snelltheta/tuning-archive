@@ -268,3 +268,12 @@ Choices made where the build spec was silent or left an option open. One line ea
 - **The page still scrolls past the keyboard,** from anywhere outside the keys, including the slider row. The page itself never gets wider than the screen.
 - **Unchanged:** desktop, sideways phones and full screen (sideways full screen already gives keys of 36–103 px). A keyboard whose keys already fit, like Maqam Hijaz's, gets no slider.
 - **Tests:** on eight pages of every kind, the smallest key is at least 35 px, moving the slider along brings every key into reach, and a tap on each plays its own note exactly once. Another test checks there's no slider on desktop, on sideways phones, in full screen, or where keys already fit.
+
+## Note names on the pitch circle
+
+- **Names now fit on the circle.** Long names like "E half-flat" ran across the ring and over their dot, because every name was centred at the same distance from the ring whatever its length.
+- **Short forms, as on the keys:** half-flat is "½♭" and half-sharp "½♯", in every place the circle shows a name: around the ring, the tiny names on crowded circles, a pressed note's enlarged name and the big name in the middle. The full name stays in each dot's tooltip and for screen readers.
+- **Each name is placed by its own width and direction,** so its edge clears the ring and its dot. The spacing allows for the enlarged pressed size, so a pressed name doesn't grow onto the ring either.
+- **Neighbours no longer collide:** where lit notes sit close together (22-shruti, the generator view of big-EDO scales), a name that would hit the one before it steps a row further in, or out. As a last resort it moves to the other side of the ring.
+- **The big name in the middle stays,** and gets smaller only when several long names are held at once.
+- **Test:** on all 224 pages with a pitch circle, in both views, every name at normal and pressed size stays inside the drawing, off the ring and off every dot, and no two names overlap.

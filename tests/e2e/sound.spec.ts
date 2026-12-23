@@ -863,3 +863,60 @@ test.describe('upright phone: keys big enough for a finger, every one reachable'
     await ctx.close();
   });
 });
+
+test('pitch circle names fit: clear of the ring and dots, inside the drawing, not overlapping — every page, both views', async ({ page }) => {
+  test.setTimeout(240_000);
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const files: string[] = [];
+  const walk = (d: string) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) walk(f); else if (e.name === 'index.html' && fs.readFileSync(f, 'utf8').includes('<pitch-circle')) files.push(f); } };
+  walk('dist');
+  expect(files.length).toBeGreaterThan(50);
+  const bad: string[] = [];
+  for (const f of files) {
+    const url = '/' + path.relative('dist', path.dirname(f)).split(path.sep).join('/') + '/';
+    await page.goto(url.replace('//', '/'));
+    bad.push(...(await page.evaluate((url) => {
+      const out: string[] = [];
+      for (const pane of document.querySelectorAll<HTMLElement>('pitch-circle .pc-pane')) {
+        pane.hidden = false;
+        const svg = pane.querySelector('svg')!;
+        const ring = svg.querySelector('.pc-ring')!;
+        const C = Number(ring.getAttribute('cx')), R = Number(ring.getAttribute('r'));
+        const W = svg.viewBox.baseVal.width;
+        const dots = [...svg.querySelectorAll('.pc-note.lit circle')].map((c) => ({ x: +c.getAttribute('cx')!, y: +c.getAttribute('cy')!, r: +c.getAttribute('r')! }));
+        const hitsCircle = (b: DOMRect, x: number, y: number, r: number) => {
+          const nx = Math.max(b.x, Math.min(x, b.x + b.width)), ny = Math.max(b.y, Math.min(y, b.y + b.height));
+          return Math.hypot(nx - x, ny - y) < r;
+        };
+        const crossesRing = (b: DOMRect) => {
+          const corners = [[b.x, b.y], [b.x + b.width, b.y], [b.x, b.y + b.height], [b.x + b.width, b.y + b.height]].map(([x, y]) => Math.hypot(x - C, y - C));
+          const nx = Math.max(b.x, Math.min(C, b.x + b.width)), ny = Math.max(b.y, Math.min(C, b.y + b.height));
+          const near = Math.hypot(nx - C, ny - C);
+          return near < R - 1 === false ? Math.min(...corners) < R + 1 && near < R + 1 : Math.max(...corners) > R - 1;
+        };
+        const labels = [...svg.querySelectorAll<SVGTextElement>('.pc-note text:not(.pc-tiny)')];
+        const boxes: { b: DOMRect; t: string }[] = [];
+        for (const t of labels) {
+          const g = t.closest('g')!;
+          for (const big of [false, true]) {
+            g.classList.toggle('sounding', big);
+            const b = t.getBBox();
+            const name = `${url} ${pane.dataset.pane} "${t.textContent}"${big ? ' (pressed)' : ''}`;
+            if (b.x < 0 || b.y < 0 || b.x + b.width > W || b.y + b.height > W) out.push(`${name}: outside the drawing`);
+            if (crossesRing(b)) out.push(`${name}: crosses the ring`);
+            if (dots.some((d) => hitsCircle(b, d.x, d.y, d.r))) out.push(`${name}: covers a dot`);
+            if (!big) boxes.push({ b, t: t.textContent! });
+          }
+          g.classList.remove('sounding');
+        }
+        for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
+          const a = boxes[i].b, c = boxes[j].b;
+          if (a.x < c.x + c.width - 0.5 && c.x < a.x + a.width - 0.5 && a.y < c.y + c.height - 0.5 && c.y < a.y + a.height - 0.5) out.push(`${url} ${pane.dataset.pane}: "${boxes[i].t}" overlaps "${boxes[j].t}"`);
+        }
+      }
+      return out;
+    }, url)));
+  }
+  expect(bad.slice(0, 40)).toEqual([]);
+});

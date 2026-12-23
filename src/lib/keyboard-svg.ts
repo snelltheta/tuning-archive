@@ -1,4 +1,5 @@
 // One function draws every keyboard, at build time and in the keyboard tool's picker.
+import { shortNoteName } from './note-names';
 import { hexKeyboard, pianoKeyboard, stepKeyboard } from '../music/keyboard';
 
 export interface KeyboardTuning {
@@ -131,7 +132,7 @@ const textWidth = (s: string, size: number) => [...s].length * size * 0.62;
 /** A note name drawn to fit its key: "half-flat" written as ½♭ (the full name is in the
  *  key's title), a two-word name on two lines, and the size cut until it fits. */
 export function keyLabel(name: string, x: number, y: number, room: number, size: number, fill: string): string {
-  const short = name.replace(/ half-flat$/, '½♭').replace(/ half-sharp$/, '½♯');
+  const short = shortNoteName(name);
   const r = (v: number) => Math.round(v * 10) / 10;
   const attrs = (fs: number) => `x="${x}" font-size="${r(fs)}" fill="${fill}" text-anchor="middle"`;
   const fit = (lines: string[]) => Math.min(size, ...lines.map((l) => (size * room) / Math.max(textWidth(l, size), 1)));

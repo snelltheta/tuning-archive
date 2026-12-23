@@ -41,8 +41,14 @@ class PitchCircle extends HTMLElement {
       for (const g of this.querySelectorAll<SVGGElement>('.pc-note')) g.classList.toggle('sounding', on.has(Number(g.dataset.step)));
       // The sounding notes' names, large in the middle of the circle.
       const svg0 = this.querySelector('svg.pc-svg');
-      const names = [...on].slice(0, 3).map((st) => svg0?.querySelector(`.pc-note[data-step="${st}"] title`)?.textContent?.split(' · ')[0] ?? String(st));
-      for (const c of this.querySelectorAll('.pc-callout')) c.textContent = names.join(' ');
+      const names = [...on].slice(0, 3).map((st) => svg0?.querySelector<SVGGElement>(`.pc-note[data-step="${st}"]`)?.dataset.name ?? String(st));
+      const text = names.join(' ');
+      // Large in the middle, smaller when several long names would run past the ring.
+      const size = Math.min(26, 150 / Math.max(1, [...text].length * 0.62));
+      for (const c of this.querySelectorAll<SVGTextElement>('.pc-callout')) {
+        c.textContent = text;
+        c.style.fontSize = `${size.toFixed(1)}px`;
+      }
     };
     window.addEventListener('ta-note', (e) => {
       const d = (e as CustomEvent<NoteEventDetail>).detail;
