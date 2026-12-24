@@ -59,6 +59,9 @@ class TuningKeyboard extends HTMLElement {
       document.addEventListener(t, (e) => this.dropLostTouches(e), { capture: true, passive: true });
     new MutationObserver(() => {
       this.releaseAll();
+      this.shift = 0; // a new keyboard starts at its home octave
+      this.map = null;
+      this.showShift();
       void this.drawHints(); // a redrawn keyboard gets its letters back
     }).observe(this, { childList: true });
     const mine = () => (TuningKeyboard.active = this);
@@ -81,6 +84,17 @@ class TuningKeyboard extends HTMLElement {
         mine();
         set(on);
       });
+    }
+    // Octave buttons for the typing keys, beside "Show typing keys" (computers only too).
+    const oct = this.closest('kb-shell')?.querySelector<HTMLElement>('[data-oct-box]');
+    if (oct && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      oct.hidden = false;
+      for (const b of oct.querySelectorAll<HTMLButtonElement>('[data-oct]'))
+        b.addEventListener('click', () => {
+          mine();
+          this.moveOctave(Number(b.dataset.oct));
+        });
+      this.showShift();
     }
     window.addEventListener('ta-note', (e) => this.showNote((e as CustomEvent<NoteEventDetail>).detail));
     window.addEventListener('keydown', (e) => this.keyDown(e));
@@ -236,15 +250,81 @@ class TuningKeyboard extends HTMLElement {
     if (prev) this.off(String(e.pointerId), prev);
   }
 
-  private computerKey(e: KeyboardEvent): Element | null {
-    if (e.metaKey || e.ctrlKey || e.altKey) return null;
+  /** Typing keys go to this keyboard: no modifier, not typing in a box, and it's the one listening. */
+  private computerKeyAllowed(e: KeyboardEvent): boolean {
+    if (e.metaKey || e.ctrlKey || e.altKey) return false;
     const t = e.target as HTMLElement;
-    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return null;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return false;
     const a = TuningKeyboard.active?.isConnected ? TuningKeyboard.active : document.querySelector('tuning-keyboard');
-    if (a !== this) return null;
+    return a === this;
+  }
+
+  private computerKey(e: KeyboardEvent): Element | null {
+    if (!this.computerKeyAllowed(e)) return null;
     const place = PLACE.get(e.code);
     if (!place) return null;
-    return [...this.querySelectorAll('[data-keys]')].find((k) => k.getAttribute('data-keys')!.split(' ').includes(place)) ?? null;
+    return this.targets().get(place) ?? null;
+  }
+
+  /** Octaves the typing keys are moved by (periods, for tunings that don't repeat at 2/1). */
+  private shift = 0;
+  private map: Map<string, Element> | null = null;
+
+  /** Which on-screen key each typing-key place plays now: its home key, moved by `shift`
+   *  periods to the key with that step nearest the home key. */
+  private targets(shift = this.shift): Map<string, Element> {
+    if (shift === this.shift && this.map) return this.map;
+    const m = new Map<string, Element>();
+    const n = Number(this.querySelector('svg[data-n]')?.getAttribute('data-n')) || 12;
+    const keys = [...this.querySelectorAll<SVGGElement>('.key')];
+    const centre = new Map<Element, { x: number; y: number }>();
+    const at = (k: SVGGElement) => {
+      let c = centre.get(k);
+      if (!c) {
+        const b = k.querySelector('polygon')!.getBBox();
+        c = { x: b.x + b.width / 2, y: b.y + b.height / 2 };
+        centre.set(k, c);
+      }
+      return c;
+    };
+    for (const home of this.querySelectorAll<SVGGElement>('[data-keys]')) {
+      let target: Element | undefined = home;
+      if (shift) {
+        const want = Number(home.dataset.step) + shift * n;
+        const h = at(home);
+        target = keys.filter((k) => Number(k.dataset.step) === want).sort((a, b) => Math.hypot(at(a).x - h.x, at(a).y - h.y) - Math.hypot(at(b).x - h.x, at(b).y - h.y))[0];
+      }
+      if (!target) continue;
+      for (const place of home.dataset.keys!.split(' ')) if (!m.has(place)) m.set(place, target);
+    }
+    if (shift === this.shift) this.map = m;
+    return m;
+  }
+
+  /** A move is allowed while at least half the typing keys' notes would still land on a key. */
+  private canShift(shift: number): boolean {
+    const home = new Set(this.targets(0).values()).size;
+    return new Set(this.targets(shift).values()).size >= Math.ceil(home / 2);
+  }
+
+  /** Move the typing keys up or down an octave (the tuning's period). */
+  moveOctave(by: number) {
+    const next = this.shift + by;
+    if (!this.canShift(next)) return this.showShift(true);
+    this.shift = next;
+    this.map = null;
+    this.showShift();
+    void this.drawHints();
+  }
+
+  private showShift(refused = false) {
+    const box = this.closest('kb-shell')?.querySelector<HTMLElement>('[data-oct-box]');
+    const out = box?.querySelector('[data-oct-label]');
+    if (!out) return;
+    out.textContent = `Octave ${this.shift > 0 ? '+' : this.shift < 0 ? '−' : ''}${Math.abs(this.shift) || 0}`;
+    box!.classList.toggle('refused', refused);
+    if (refused) setTimeout(() => box!.classList.remove('refused'), 400);
+    for (const b of box!.querySelectorAll<HTMLButtonElement>('[data-oct]')) b.disabled = !this.canShift(this.shift + Number(b.dataset.oct));
   }
 
   private keyDown(e: KeyboardEvent) {
@@ -253,6 +333,13 @@ class TuningKeyboard extends HTMLElement {
       return;
     }
     if (e.repeat) return;
+    // ← and → move the typing keys down and up an octave (a held note keeps sounding until
+    // its key comes up: it remembers which on-screen key it pressed).
+    if ((e.code === 'ArrowLeft' || e.code === 'ArrowRight') && !e.shiftKey && this.computerKeyAllowed(e)) {
+      e.preventDefault();
+      this.moveOctave(e.code === 'ArrowRight' ? 1 : -1);
+      return;
+    }
     const key = this.computerKey(e);
     if (!key) return;
     e.preventDefault();
@@ -283,10 +370,15 @@ class TuningKeyboard extends HTMLElement {
     // No letter for the key left of Z: only ISO keyboards have it (it still plays there).
     for (const [code, place] of PLACE) if (code !== 'IntlBackslash' && !byPlace.has(place)) byPlace.set(place, (map?.get(code) ?? usLabel(code)).toUpperCase());
     const NS = 'http://www.w3.org/2000/svg';
-    for (const g of this.querySelectorAll<SVGGElement>('[data-keys]')) {
-      // One letter per key: the first listed (the upper rows, where a key has two).
-      const labels = g.getAttribute('data-keys')!.split(' ').map((p) => byPlace.get(p)).filter(Boolean).slice(0, 1);
-      if (!labels.length) continue;
+    // One letter per key: where two typing keys play the same key, the upper row's.
+    const best = new Map<SVGGElement, string>();
+    for (const [place, el] of this.targets()) {
+      const label = byPlace.get(place);
+      const prev = best.get(el as SVGGElement);
+      if (label && (!prev || Number(place.split(':')[0]) < Number(prev.split('|')[0]))) best.set(el as SVGGElement, `${place.split(':')[0]}|${label}`);
+    }
+    for (const [g, v] of best) {
+      const labels = [v.split('|')[1]];
       const box = g.querySelector('polygon')!.getBBox();
       const t = document.createElementNS(NS, 'text');
       t.setAttribute('class', 'kb-hint');

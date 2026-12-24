@@ -19,6 +19,11 @@ const { svg, shape } = keyboardSvg(kbTuning(tuning), { lit, ring, large, label }
 <kb-shell class="kb-shell">
   <div class="kb-bar">
     <p class="kb-turn" aria-hidden="true">Hold your phone sideways to play</p>
+    <span class="kb-oct" data-oct-box hidden>
+      <button type="button" class="kb-fs" data-oct="-1" aria-label="Typing keys down an octave (←)" title="Typing keys down an octave (←)">−</button>
+      <output data-oct-label aria-live="polite">Octave 0</output>
+      <button type="button" class="kb-fs" data-oct="1" aria-label="Typing keys up an octave (→)" title="Typing keys up an octave (→)">+</button>
+    </span>
     <button type="button" class="kb-fs kb-keys" data-keys-toggle aria-pressed="false" hidden>Show typing keys</button>
     <button type="button" class="kb-fs" data-fs aria-label="Full screen keyboard" hidden>
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="i-open" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" /><path class="i-close" d="M6 6l12 12M18 6L6 18" /></svg>

@@ -209,7 +209,7 @@ input[type=range] { height: 40px; accent-color: var(--accent); touch-action: pan
   /* Drawn above the Play bar (which is positioned), so the button gets the tap. */
   .kb-shell.after-player:not(.is-fs) .kb-bar { margin: -48px 0 4px; height: 44px; pointer-events: none; position: relative; z-index: 2; }
   .kb-shell.after-player:not(.is-fs) .kb-fs { pointer-events: auto; }
-  .kb-shell.after-player:not(.is-fs) .kb-keys { display: none; }
+  .kb-shell.after-player:not(.is-fs) .kb-keys, .kb-shell.after-player:not(.is-fs) .kb-oct { display: none; }
   .kb-shell:not(.is-fs) .kb svg { max-height: 46vh; }
 }
 /* Number tables (a tuning's steps, a scale's intervals): lines between the columns, a frame and
@@ -256,3 +256,11 @@ button, .btn, .sort-btn, summary { -webkit-tap-highlight-color: transparent; }
 .pc-start:active { filter: brightness(.9); transform: translate(-50%, -50%) scale(.97); }
 .btn:focus-visible, .pc-start:focus-visible, .sort-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .btn:focus:not(:focus-visible), .kb-fs:focus:not(:focus-visible), .pc-start:focus:not(:focus-visible) { outline: none; }
+/* Octave buttons for the typing keys (computers only). */
+.kb-oct { display: inline-flex; align-items: center; gap: .3rem; font-size: .9rem; }
+.kb-oct[hidden] { display: none; }
+.kb-oct .kb-fs { min-width: 40px; justify-content: center; font-weight: 700; padding: .25rem .6rem; }
+.kb-oct .kb-fs:disabled { opacity: .4; cursor: default; }
+.kb-oct output { min-width: 5.5em; text-align: center; font-variant-numeric: tabular-nums; }
+.kb-oct.refused output { color: #b3261e; }
+.kb-shell.is-fs .kb-oct output { color: #ddd; }

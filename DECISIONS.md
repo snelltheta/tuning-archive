@@ -283,3 +283,13 @@ Choices made where the build spec was silent or left an option open. One line ea
 
 - **Steve saw labels on some keys shift slightly while other keys were played** (Android). I couldn't reproduce it here: pixel comparisons of every unpressed label before, during and after presses, at an Android phone's pixel density and on desktop, showed no change in the piano, hexagon or two-row keyboards. The browser here draws in software; phones draw with the graphics chip, which is where this kind of shimmer comes from.
 - **Likely cause and fix:** while part of an SVG animates a transform (pressed hexagons shrank over 60 ms), phone Chrome moves the drawing onto a separate graphics layer and back, and text gets snapped to pixels a little differently on each. Now key shapes change size instantly (the colour still fades), the keyboard drawing keeps one steady layer, and labels are drawn at exact positions instead of snapped to pixels. Needs a check on Steve's phone.
+
+## Octave switching for the typing keys
+
+- **← and → move the typing keys down and up an octave,** on every keyboard type. The − and + buttons beside "Show typing keys" do the same and show where you are ("Octave +1"). Like "Show typing keys", they appear only where there's a mouse.
+- **Arrow keys** don't clash with any note key and have an obvious direction. Shift+arrow, and arrows while typing in a box, are left alone.
+- **How a move works:** each typing key plays the key with the same note one octave (the tuning's own number of steps) up or down, the nearest such key on screen to where it was. Letters move with it. A typing key with nothing to land on stays silent.
+- **Limit:** a move is allowed while at least half the notes the typing keys play would still be on screen; at the end the button greys out. The on-screen keyboards cover two or three octaves, so there's usually one move each way.
+- **A note held during a move** lets go of the key it pressed, not the new one, so nothing gets stuck.
+- **A new tuning** starts back at octave 0.
+- Every tuning on the site repeats at the octave. If one with another repeat is added, the move follows its period, as the steps already do.

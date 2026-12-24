@@ -74,7 +74,7 @@ export function keyboardSvg(t: KeyboardTuning, opts: { lit?: number[]; ring?: nu
   const fontSize = geo.shape === 'hex' ? (N > 41 ? 7.5 : 9.5) : 10;
   const label = opts.label ?? `Keyboard for ${t.name}${opts.lit ? `, with ${litSet.size} notes lit` : ''}`;
   const parts: string[] = [];
-  parts.push(`<svg viewBox="0 0 ${geo.width} ${geo.height}" role="img" aria-label="${esc(label)}" preserveAspectRatio="xMidYMid meet">`);
+  parts.push(`<svg viewBox="0 0 ${geo.width} ${geo.height}" role="img" aria-label="${esc(label)}" preserveAspectRatio="xMidYMid meet" data-n="${N}">`);
   for (const k of keys) {
     const isLit = litSet.has(mod(k.step, N));
     const fill =

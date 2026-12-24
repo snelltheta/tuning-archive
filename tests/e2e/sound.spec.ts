@@ -679,6 +679,72 @@ test.describe('typing keys play the keyboard, by physical position', () => {
     expect(await page.evaluate(() => document.activeElement?.tagName)).not.toBe('BODY');
   });
 
+  test('octaves: → and ← move the typing keys, the letters follow, a held note lets go cleanly', async ({ page }) => {
+    await page.goto('/keyboard/?t=werckmeister-3');
+    await expect(page.locator('#kb-host tuning-keyboard.kb-piano')).toHaveCount(1);
+    await expect.poll(() => page.evaluate(() => document.querySelector('#kb-host .key[data-step="0"] .kb-hint')?.textContent)).toBe('Z');
+    const label = page.locator('[data-oct-label]').first();
+    await expect(label).toHaveText('Octave 0');
+    // Down an octave: the Q row now plays the bottom octave, and the Z row has nothing below it.
+    await page.keyboard.press('ArrowLeft');
+    await expect(label).toHaveText('Octave −1');
+    expect(await stepFor(page, 'KeyQ')).toBe(0);
+    expect(await stepFor(page, 'KeyZ')).toBe(null);
+    await expect(page.locator('[data-oct="-1"]').first()).toBeDisabled(); // nothing would land lower
+    await page.keyboard.press('ArrowRight');
+    await expect(label).toHaveText('Octave 0');
+    // Hold Z, move up while it's down: it lets go of the note it started, not the new one.
+    await page.evaluate(() => ((window as any).__notes = []));
+    await page.keyboard.down('KeyZ');
+    await page.keyboard.press('ArrowRight');
+    await expect(label).toHaveText('Octave +1');
+    await page.keyboard.up('KeyZ');
+    const notes = await page.evaluate(() => (window as any).__notes);
+    expect(notes.filter((n: any) => n.on).length).toBe(1);
+    expect(notes.filter((n: any) => !n.on).map((n: any) => n.key)).toEqual(notes.filter((n: any) => n.on).map((n: any) => n.key));
+    expect(await page.evaluate(() => document.querySelectorAll('#kb-host .key.down, #kb-host .key.sounding').length)).toBe(0);
+    await expect.poll(() => page.evaluate(() => { const v = (window as any).__taSynth?.activeVoices; return typeof v === 'function' ? v() : v instanceof Map || v instanceof Set ? v.size : Number(v ?? 0); })).toBe(0);
+    // Now Z plays the second C, Q the top C, and the letters moved with them.
+    expect(await stepFor(page, 'KeyZ')).toBe(12);
+    expect(await stepFor(page, 'KeyS')).toBe(13);
+    expect(await stepFor(page, 'KeyQ')).toBe(24);
+    expect(await stepFor(page, 'KeyW')).toBe(null); // past the top of the keyboard
+    await expect.poll(() => page.evaluate(() => document.querySelector('#kb-host .key[data-step="12"] .kb-hint')?.textContent)).toBe('Z');
+    expect(await page.evaluate(() => document.querySelector('#kb-host .key[data-step="0"] .kb-hint'))).toBeNull();
+    await expect(page.locator('[data-oct="1"]').first()).toBeDisabled();
+    await page.keyboard.press('ArrowRight'); // no further: stays put
+    await expect(label).toHaveText('Octave +1');
+    // The − button comes back down.
+    await page.locator('[data-oct="-1"]').first().click();
+    await expect(label).toHaveText('Octave 0');
+    expect(await stepFor(page, 'KeyZ')).toBe(0);
+    // A new tuning starts at its home octave.
+    await page.keyboard.press('ArrowRight');
+    await page.selectOption('#tuning-pick', 'maqam-hijaz');
+    await expect(label).toHaveText('Octave 0');
+  });
+
+  test('octaves on hexagons and two-row keyboards move by a whole octave of the tuning', async ({ page }) => {
+    for (const t of ['31-edo', 'maqam-hijaz']) {
+      await page.goto('/keyboard/?t=' + t);
+      await page.waitForFunction((n) => document.querySelector(`#kb-host tuning-keyboard svg[data-n="${n}"]`), t === '31-edo' ? 31 : 7);
+      const n = await page.evaluate(() => Number(document.querySelector('#kb-host tuning-keyboard svg[data-n]')!.getAttribute('data-n')));
+      const codes = ['KeyZ', 'KeyX', 'KeyC', 'KeyV', 'KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyQ', 'KeyW', 'KeyE', 'KeyR', 'Digit2', 'Digit3', 'Digit4'];
+      const before = [];
+      for (const c of codes) before.push(await stepFor(page, c));
+      const up = !(await page.locator('[data-oct="1"]').first().isDisabled());
+      await page.keyboard.press(up ? 'ArrowRight' : 'ArrowLeft');
+      let landed = 0;
+      for (const [i, c] of codes.entries()) {
+        const after = await stepFor(page, c);
+        if (after === null || before[i] === null) continue;
+        landed++;
+        expect(after, `${t} ${c}`).toBe((before[i] as number) + (up ? n : -n)); // the same key's note, an octave away
+      }
+      expect(landed, t).toBeGreaterThan(5);
+    }
+  });
+
   test('"Show typing keys" puts letters on the keys, and they follow a new tuning', async ({ page }) => {
     await page.goto('/keyboard/');
     await expect(page.locator('[data-keys-toggle]').first()).toBeVisible();
