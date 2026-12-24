@@ -911,3 +911,84 @@ test('pitch circle names fit: clear of the ring and dots, inside the drawing, no
   }
   expect(bad.slice(0, 40)).toEqual([]);
 });
+
+test.describe('MIDI keyboard in', () => {
+  /** A stand-in for the browser's MIDI access: one input, which the test can play. */
+  const fakeMidi = () => {
+    const listeners: ((e: { data: Uint8Array }) => void)[] = [];
+    const input = { id: 'fake', name: 'Test Keys', addEventListener: (_t: string, f: any) => listeners.push(f), removeEventListener() {} };
+    (window as any).__midiAsked = 0;
+    (navigator as any).requestMIDIAccess = async () => {
+      (window as any).__midiAsked++;
+      return { inputs: new Map([['fake', input]]), addEventListener() {} };
+    };
+    (window as any).__midiSend = (...bytes: number[]) => listeners.forEach((f) => f({ data: new Uint8Array(bytes) }));
+  };
+  const send = (page: any, ...bytes: number[]) => page.evaluate((b: number[]) => (window as any).__midiSend(...b), bytes);
+  const voices = (page: any) => page.evaluate(() => { const v = (window as any).__taSynth?.activeVoices; return typeof v === 'function' ? v() : v instanceof Map || v instanceof Set ? v.size : Number(v ?? 0); });
+
+  test('asks only when turned on; middle C plays the root, each key one step; lights keys; sustain pedal; off stops', async ({ page }) => {
+    await page.addInitScript(fakeMidi);
+    await page.goto('/keyboard/?t=31-edo');
+    await page.waitForFunction(() => document.querySelector('#kb-host tuning-keyboard svg[data-n="31"]'));
+    const btn = page.locator('#kb-host [data-midi-in] button');
+    await expect(btn).toBeVisible();
+    expect(await page.evaluate(() => (window as any).__midiAsked)).toBe(0); // nothing asked until pressed
+    await send(page, 0x90, 60, 100);
+    expect(await voices(page)).toBe(0); // and nothing plays while it's off
+    await btn.click();
+    await expect(btn).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#kb-host [data-midi-in-status]')).toHaveText(/Test Keys/);
+    await page.evaluate(() => ((window as any).__notes = []));
+    const freqOf = (step: number) => page.evaluate((s: number) => Number(document.querySelector(`#kb-host .key[data-step="${s}"]`)!.getAttribute('data-freq')), step);
+    // 60 → step 0, 61 → step 1, 65 → step 5 (consecutive steps of 31 EDO, not 12-note semitones).
+    for (const [note, step] of [[60, 0], [61, 1], [65, 5]]) {
+      await send(page, 0x90, note, 90);
+      const n = await page.evaluate(() => (window as any).__notes.filter((n: any) => n.on).at(-1));
+      expect(n.freq).toBeCloseTo(await freqOf(step), 3);
+      expect(await page.evaluate((s: number) => document.querySelector(`#kb-host .key[data-step="${s}"]`)!.classList.contains('down'), step)).toBe(true);
+    }
+    // Note off, and note on at velocity 0, both let go.
+    await send(page, 0x80, 60, 0);
+    await send(page, 0x90, 61, 0);
+    expect(await page.evaluate(() => document.querySelector('#kb-host .key[data-step="0"]')!.classList.contains('down'))).toBe(false);
+    // Sustain pedal holds 65 after its key comes up, until the pedal lifts.
+    await send(page, 0xb0, 64, 127);
+    await send(page, 0x80, 65, 0);
+    await page.waitForTimeout(100);
+    expect(await page.evaluate(() => document.querySelector('#kb-host .key[data-step="5"]')!.classList.contains('down'))).toBe(true);
+    await send(page, 0xb0, 64, 0);
+    expect(await page.evaluate(() => document.querySelector('#kb-host .key[data-step="5"]')!.classList.contains('down'))).toBe(false);
+    await expect.poll(() => voices(page)).toBe(0);
+    // Far past the drawn keys it still sounds: two octaves of 31 above the top key's step, an exact octave relation.
+    await send(page, 0x90, 60 + 62, 100);
+    const far = await page.evaluate(() => (window as any).__notes.filter((n: any) => n.on).at(-1).freq);
+    expect(far / (await freqOf(0))).toBeCloseTo(4, 3);
+    // Turning it off stops what's held and ignores later notes.
+    await btn.click();
+    await expect(btn).toHaveAttribute('aria-pressed', 'false');
+    await expect.poll(() => voices(page)).toBe(0);
+    await send(page, 0x90, 60, 100);
+    expect(await voices(page)).toBe(0);
+  });
+
+  test('a 12-note piano plays like a piano; a new tuning lets go of held notes', async ({ page }) => {
+    await page.addInitScript(fakeMidi);
+    await page.goto('/keyboard/?t=werckmeister-3');
+    await expect(page.locator('#kb-host tuning-keyboard.kb-piano')).toHaveCount(1);
+    await page.locator('#kb-host [data-midi-in] button').click();
+    await send(page, 0x90, 64, 100); // E above middle C
+    expect(await page.evaluate(() => document.querySelector('#kb-host .key[data-step="4"]')!.classList.contains('down'))).toBe(true);
+    await page.selectOption('#tuning-pick', 'maqam-hijaz');
+    await expect.poll(() => voices(page)).toBe(0);
+  });
+
+  test('where the browser has no MIDI, the button says so plainly', async ({ page }) => {
+    await page.addInitScript(() => delete (Navigator.prototype as any).requestMIDIAccess);
+    await page.goto('/edo/31/');
+    const box = page.locator('[data-midi-in]').first();
+    await box.locator('button').click();
+    await expect(box.locator('[data-midi-in-status]')).toHaveText(/can't use a MIDI keyboard/);
+    await expect(box.locator('button')).toHaveAttribute('aria-pressed', 'false');
+  });
+});

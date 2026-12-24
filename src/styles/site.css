@@ -209,7 +209,7 @@ input[type=range] { height: 40px; accent-color: var(--accent); touch-action: pan
   /* Drawn above the Play bar (which is positioned), so the button gets the tap. */
   .kb-shell.after-player:not(.is-fs) .kb-bar { margin: -48px 0 4px; height: 44px; pointer-events: none; position: relative; z-index: 2; }
   .kb-shell.after-player:not(.is-fs) .kb-fs { pointer-events: auto; }
-  .kb-shell.after-player:not(.is-fs) .kb-keys, .kb-shell.after-player:not(.is-fs) .kb-oct { display: none; }
+  .kb-shell.after-player:not(.is-fs) .kb-keys, .kb-shell.after-player:not(.is-fs) .kb-oct, .kb-shell.after-player:not(.is-fs) .kb-midi { display: none; }
   .kb-shell:not(.is-fs) .kb svg { max-height: 46vh; }
 }
 /* Number tables (a tuning's steps, a scale's intervals): lines between the columns, a frame and
@@ -264,3 +264,10 @@ button, .btn, .sort-btn, summary { -webkit-tap-highlight-color: transparent; }
 .kb-oct output { min-width: 5.5em; text-align: center; font-variant-numeric: tabular-nums; }
 .kb-oct.refused output { color: #b3261e; }
 .kb-shell.is-fs .kb-oct output { color: #ddd; }
+/* MIDI keyboard in. */
+.kb-midi { display: inline-flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.kb-midi[hidden] { display: none; }
+.kb-midi .kb-fs[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.kb-midi-status { font-size: .85rem; max-width: 22em; line-height: 1.3; }
+.kb-midi-status:empty { display: none; }
+.kb-shell.is-fs .kb-midi-status { color: #ddd; }

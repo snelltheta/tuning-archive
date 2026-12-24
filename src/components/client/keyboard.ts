@@ -6,6 +6,7 @@
 // their key as they sound, so a scale played up and down can be watched.
 import { synth, type NoteEventDetail } from './audio';
 import { track, pageContext } from './analytics';
+import { setupMidiIn, type MidiInDetail } from './midi-in';
 
 // Typing keys by physical position (KeyboardEvent.code), so the shape holds on any layout
 // (AZERTY, QWERTZ, Dvorak...). Each row: its codes, and the place of its first key in key
@@ -96,6 +97,12 @@ class TuningKeyboard extends HTMLElement {
         });
       this.showShift();
     }
+    const midiBox = this.closest('kb-shell')?.querySelector<HTMLElement>('[data-midi-in]');
+    if (midiBox) {
+      setupMidiIn(midiBox);
+      midiBox.querySelector('button')!.addEventListener('click', mine);
+    }
+    window.addEventListener('ta-midi', (e) => this.midi((e as CustomEvent<MidiInDetail>).detail));
     window.addEventListener('ta-note', (e) => this.showNote((e as CustomEvent<NoteEventDetail>).detail));
     window.addEventListener('keydown', (e) => this.keyDown(e));
     window.addEventListener('keyup', (e) => this.keyUp(e));
@@ -149,9 +156,70 @@ class TuningKeyboard extends HTMLElement {
     for (const [id, k] of this.touches) this.off(`t${id}`, k);
     for (const [id, k] of this.pointers) if (k) this.off(String(id), k);
     for (const [code, k] of this.heldKeys) this.off(`key-${code}`, k);
+    for (const note of [...this.midiHeld.keys()]) this.midiOff(note);
     this.touches.clear();
     this.pointers.clear();
     this.heldKeys.clear();
+    this.sustained.clear();
+  }
+
+  /** MIDI notes sounding, by note number: the on-screen key lit for it, if there is one. */
+  private midiHeld = new Map<number, Element | null>();
+  private sustain = false;
+  private sustained = new Set<number>();
+
+  /** MIDI in: middle C (note 60) plays the tuning's root, and each MIDI key up or down is one
+   *  step of the tuning. Notes past the drawn keys still sound, worked out from the same step
+   *  an octave nearer. */
+  private midi(d: MidiInDetail) {
+    const a = TuningKeyboard.active?.isConnected ? TuningKeyboard.active : document.querySelector('tuning-keyboard');
+    if (a !== this) return;
+    if (d.type === 'alloff') {
+      this.sustain = false;
+      for (const note of [...this.midiHeld.keys()]) this.midiOff(note);
+      this.sustained.clear();
+      return;
+    }
+    if (d.type === 'sustain') {
+      this.sustain = (d.value ?? 0) >= 64;
+      if (!this.sustain) for (const note of [...this.sustained]) this.midiOff(note);
+      if (!this.sustain) this.sustained.clear();
+      return;
+    }
+    const note = d.note!;
+    if (d.type === 'off') {
+      if (this.sustain && this.midiHeld.has(note)) this.sustained.add(note);
+      else this.midiOff(note);
+      return;
+    }
+    if (this.midiHeld.has(note)) this.midiOff(note);
+    this.sustained.delete(note);
+    const step = note - 60;
+    const keys = [...this.querySelectorAll<SVGGElement>('.key')];
+    const key = keys.find((k) => Number(k.dataset.step) === step) ?? null;
+    let freq = key ? Number(key.getAttribute('data-freq')) : NaN;
+    if (!key) {
+      const n = Number(this.querySelector('svg[data-n]')?.getAttribute('data-n')) || 12;
+      const same = keys.filter((k) => (((Number(k.dataset.step) - step) % n) + n) % n === 0).sort((p, q) => Math.abs(Number(p.dataset.step) - step) - Math.abs(Number(q.dataset.step) - step))[0];
+      if (!same) return;
+      freq = Number(same.getAttribute('data-freq')) * 2 ** ((step - Number(same.dataset.step)) / n);
+      if (freq < 16 || freq > 12000) return;
+    }
+    synth().noteOn(`kb-midi-${note}`, freq);
+    key?.classList.add('down');
+    this.midiHeld.set(note, key);
+    if (!this.firstKeySent) {
+      this.firstKeySent = true;
+      track('key', { ...pageContext(), input: 'midi' });
+    }
+  }
+
+  private midiOff(note: number) {
+    if (!this.midiHeld.has(note)) return;
+    const key = this.midiHeld.get(note);
+    this.midiHeld.delete(note);
+    synth().noteOff(`kb-midi-${note}`);
+    key?.classList.remove('down');
   }
 
   /** A touch event lists every finger on the screen; any finger we hold that isn't listed has

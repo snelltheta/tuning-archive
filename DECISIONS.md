@@ -293,3 +293,13 @@ Choices made where the build spec was silent or left an option open. One line ea
 - **A note held during a move** lets go of the key it pressed, not the new one, so nothing gets stuck.
 - **A new tuning** starts back at octave 0.
 - Every tuning on the site repeats at the octave. If one with another repeat is added, the move follows its period, as the steps already do.
+
+## MIDI keyboard in
+
+- **A "MIDI keyboard" button on every keyboard** lets a connected MIDI keyboard play it. The browser is asked for MIDI access only when someone presses it. Every input is listened to, and a keyboard plugged in later starts working without another press. Pressing it again turns it off and lets go of any held notes.
+- **The button shows on every device,** phones included, because Chrome on Android supports USB MIDI. Where the browser has no Web MIDI (Safari, iPhone), pressing it says so plainly and names the browsers that work. If access is refused, it says how to allow it.
+- **Mapping: middle C (MIDI 60) plays the tuning's first note, and each MIDI key is one step of the tuning.** On 12-note tunings that's an ordinary piano. On bigger tunings (31 EDO, 22 shruti) it takes as many keys as the tuning has notes to climb an octave, but every note is reachable without menus, and it's the usual way microtonal software maps a plain MIDI keyboard. On 5- or 7-note scales the black keys are scale notes too rather than gaps; each key is still the next note up.
+- Notes beyond the keys drawn on screen still sound, an exact octave from the same step on screen. Notes on screen light up as they play.
+- **Sustain pedal** (CC 64) holds notes until it lifts. All-notes-off and all-sound-off messages let go of everything. Any MIDI channel plays. Velocity isn't used yet: the synth plays every note at one level.
+- **The keyboard last played** (by mouse, touch or this button) gets the notes, as with typing keys. A new tuning lets go of held notes.
+- **Tested** with a stand-in MIDI device in the browser tests: no access asked until pressed, the mapping on 31 EDO and a 12-note piano, lit keys, note off and velocity-0 off, sustain, far notes, turning off, a new tuning, and the no-MIDI message. Not tested with a real MIDI keyboard.
