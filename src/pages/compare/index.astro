@@ -31,6 +31,7 @@ const groups = (['edo', 'just-intonation', 'historical', 'world'] as const).map(
   import { keyboardSvg, freqOf, type KeyboardTuning } from '../../lib/keyboard-svg';
   import { harmonicChart } from '../../lib/chart-svg';
   import { synth, upAndDown } from '../../components/client/audio';
+  import { showStop } from '../../components/client/player';
   import { track, pageContext } from '../../components/client/analytics';
   type T = KeyboardTuning & { url: string; harmonics: { h: number; error: number }[]; fifth: { cents: number }; third: { cents: number } };
   let data: T[] | null = null;
@@ -67,12 +68,13 @@ const groups = (['edo', 'just-intonation', 'historical', 'world'] as const).map(
     }
   }
   // "Play both": override the player's Play button
-  const playBoth = document.querySelector('tuning-player [data-play]')!;
+  const playBoth = document.querySelector<HTMLElement>('tuning-player [data-play]')!;
   playBoth.addEventListener('click', async (e) => {
     e.stopImmediatePropagation();
+    if (playBoth.classList.contains('is-playing')) return synth().allOff(); // Stop
     data ??= await (await fetch('/keyboard/tunings.json')).json();
     const [ta, tb] = [...picks].map((p) => data!.find((x) => x.id === p.value)!);
-    synth().sequence([{ freqs: upAndDown(notesOf(ta)), mode: 'scale' }, { freqs: upAndDown(notesOf(tb)), mode: 'scale' }]);
+    showStop(playBoth, synth().sequence([{ freqs: upAndDown(notesOf(ta)), mode: 'scale' }, { freqs: upAndDown(notesOf(tb)), mode: 'scale' }]));
     track('play', { ...pageContext(), button: 'compare' });
   }, { capture: true });
 </script>

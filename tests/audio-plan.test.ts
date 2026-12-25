@@ -15,13 +15,6 @@ describe('audio plan', () => {
     plan([100, 200, 300], 'chord', 'c', 500, out);
     expect(new Set(out.map((n) => n.on))).toEqual(new Set([500]));
   });
-
-  it('plays a broken chord one note at a time, then together', () => {
-    const out: Planned[] = [];
-    const len = plan([100, 200, 300], 'broken', 'b', 0, out);
-    expect(out.map((n) => n.on)).toEqual([0, 380, 760, 1290, 1290, 1290]);
-    expect(len).toBe(1290 + 1500);
-  });
 });
 
 describe('envelope level', () => {

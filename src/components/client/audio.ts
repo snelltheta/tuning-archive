@@ -244,8 +244,8 @@ class Synth {
     for (const c of cues) this.timers.push(window.setTimeout(c.f, Math.max(0, (base + c.at / 1000 - now) * 1000)));
   }
 
-  /** Play notes one after another (a scale), together (a chord), or one at a time and
-   *  then together (a broken chord). Returns how long it takes in ms. */
+  /** Play notes one after another (a scale) or together (a chord).
+   *  Returns how long it takes in ms. */
   play(freqs: number[], mode: PlayMode, prefix = 'play') {
     this.ensure();
     this.allOff();
@@ -281,7 +281,7 @@ export function envAt(v: Pick<Voice, 'started' | 'relAt' | 'relFrom' | 'endsAt'>
   return v.relFrom * (1 - (t - v.relAt) / (v.endsAt - v.relAt));
 }
 
-/** Lay out a scale, chord or broken chord as timed notes starting at `at` ms. Returns its length. */
+/** Lay out a scale or chord as timed notes starting at `at` ms. Returns its length. */
 export function plan(freqs: number[], mode: PlayMode, prefix: string, at: number, out: Planned[]): number {
   const chordAt = (ms: number) => {
     freqs.forEach((f, i) => out.push({ key: `${prefix}-c${i}`, freq: f, on: at + ms, off: at + ms + CHORD_MS }));
@@ -292,13 +292,11 @@ export function plan(freqs: number[], mode: PlayMode, prefix: string, at: number
     return freqs.length * dur;
   };
   if (mode === 'chord') return chordAt(0);
-  if (mode === 'broken') return chordAt(notesAt(BROKEN_NOTE_MS) + 150);
   return notesAt(scaleNoteMs(freqs.length));
 }
 
-export type PlayMode = 'scale' | 'chord' | 'broken';
+export type PlayMode = 'scale' | 'chord';
 const CHORD_MS = 1500;
-const BROKEN_NOTE_MS = 380;
 const GROUP_GAP = 700;
 /** Each scale note lasts 6 s ÷ number of notes, kept between 80 and 300 ms. */
 export const scaleNoteMs = (n: number) => Math.max(80, Math.min(300, 6000 / n));

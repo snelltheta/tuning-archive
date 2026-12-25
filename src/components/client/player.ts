@@ -19,7 +19,6 @@ class TuningPlayer extends HTMLElement {
     vol?.removeAttribute('disabled');
     play?.addEventListener('click', () => {
       if (play.classList.contains('is-playing')) return synth().allOff(); // Stop
-      resetAll();
       const notes = notesNow();
       showStop(play, synth().play(mode === 'chord' ? notes : upAndDown(notes), mode));
       say(mode === 'chord' ? 'Playing the chord' : 'Playing up and down');
@@ -35,7 +34,6 @@ class TuningPlayer extends HTMLElement {
         const b = (e.target as Element).closest<HTMLElement>('[data-play-notes]');
         if (!b) return;
         if (b.classList.contains('is-playing')) return synth().allOff(); // Stop
-        resetAll();
         const f: number[] = JSON.parse(b.dataset.playNotes!);
         const m = (b.dataset.playMode ?? 'chord') as 'scale' | 'chord';
         showStop(b, synth().play(m === 'scale' ? upAndDown(f) : f, m));
@@ -45,37 +43,33 @@ class TuningPlayer extends HTMLElement {
   }
 }
 
-/** Play a chord or scale, then its 12-note version. The button itself says which one is sounding. */
+/** Play a chord (all its notes at once) or a scale, then its 12-note version. The button works
+ *  as Stop meanwhile, and says which of the two is sounding. */
 function compare(btn: HTMLElement) {
-  if (btn.dataset.label !== undefined) return synth().allOff(); // pressed while playing: Stop
+  if (btn.classList.contains('is-playing')) return synth().allOff(); // Stop
   const a: number[] = JSON.parse(btn.dataset.compareA!);
   const b: number[] = JSON.parse(btn.dataset.compareB!);
-  const mode = (btn.dataset.compareMode ?? 'broken') as PlayMode;
-  const name = btn.dataset.compareName ?? 'This tuning';
-  resetAll();
-  const label = btn.textContent ?? '';
-  synth().sequence(
+  const mode = (btn.dataset.compareMode ?? 'chord') as PlayMode;
+  const labels = [btn.dataset.compareName ?? 'This tuning', '12-note'].map((n) => `■ Stop · ${n}`);
+  const ms = synth().sequence(
     [
       { freqs: a, mode },
       { freqs: b, mode },
     ],
     (i) => {
-      if (i === 0) btn.textContent = `■ Stop · 1 of 2: ${name}`;
-      else if (i === 1) btn.textContent = '■ Stop · 2 of 2: 12-note';
-      else reset(btn);
+      if (labels[i] && btn.classList.contains('is-playing')) btn.textContent = labels[i];
     },
   );
-  btn.dataset.label = label; // after starting: the start's own stop signal resets labels
+  showStop(btn, ms, labels);
   track('play', { ...pageContext(), button: 'compare' });
 }
 
-/** Another play stops a comparison: put its button's label back. */
 /** While a button's notes play it reads Stop, and pressing it stops them; it goes back when
  *  they end, when anything else stops playback (ta-stop), or another button starts. Its width
- *  is held so nothing beside it moves. */
+ *  is held so nothing beside it moves; given several labels, it's wide enough for each. */
 let playing: { btn: HTMLElement; html: string; aria: string | null; timer: number } | null = null;
 
-function showStop(btn: HTMLElement, ms: number) {
+export function showStop(btn: HTMLElement, ms: number, labels: string[] = []) {
   clearStop();
   const html = btn.innerHTML;
   const aria = btn.getAttribute('aria-label');
@@ -85,6 +79,11 @@ function showStop(btn: HTMLElement, ms: number) {
     // Small buttons: "▶ Hear it" becomes "■ Stop"; an icon-only ▶ becomes ■.
     btn.textContent = btn.textContent!.trim() === '▶' ? '■' : '■ Stop';
     btn.style.justifyContent = 'center';
+    const widths = labels.map((l) => ((btn.textContent = l), btn.getBoundingClientRect().width));
+    if (labels.length) {
+      btn.style.minWidth = `${Math.max(...widths)}px`;
+      btn.textContent = labels[0];
+    }
   }
   btn.setAttribute('aria-label', 'Stop');
   playing = { btn, html, aria, timer: window.setTimeout(clearStop, ms + 150) };
@@ -103,19 +102,6 @@ function clearStop() {
   btn.style.justifyContent = '';
 }
 
-window.addEventListener('ta-stop', () => {
-  clearStop();
-  resetAll();
-});
-
-function resetAll() {
-  document.querySelectorAll<HTMLElement>('[data-compare-a][data-label]').forEach(reset);
-}
-
-function reset(btn: HTMLElement) {
-  if (btn.dataset.label === undefined) return;
-  btn.textContent = btn.dataset.label;
-  delete btn.dataset.label;
-}
+window.addEventListener('ta-stop', clearStop);
 
 if (!customElements.get('tuning-player')) customElements.define('tuning-player', TuningPlayer);

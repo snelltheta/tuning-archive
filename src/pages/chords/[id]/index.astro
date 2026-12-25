@@ -49,7 +49,7 @@ const scaleItems = c.scales.map((x) => scale(x.id)).sort((a, b) => tuning(a.tuni
   <p>
     <button type="button" class="btn btn-small" data-play-notes={JSON.stringify(c.justFreqs)} data-play-label="play_chord">▶ Just version</button>{' '}
     <button type="button" class="btn btn-small" data-play-notes={JSON.stringify(c.twelveFreqs)} data-play-label="play_chord">▶ 12-note version</button>{' '}
-    <CompareButton a={c.justFreqs} b={c.twelveFreqs} name="Just" label="▶ One then the other" ariaLabel="Play the just version, then the 12-note version, each one note at a time and then together" />
+    <CompareButton a={c.justFreqs} b={c.twelveFreqs} name="Just" label="▶ One then the other" ariaLabel="Play the just version, then the 12-note version" />
   </p>
 
   <About id={c.id} heading="How it sounds and where it's used" observations={c.observations} />

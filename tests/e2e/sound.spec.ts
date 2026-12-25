@@ -93,7 +93,9 @@ test('the last note does not ring on under the next one', async ({ page }) => {
 test('no compare in the Play bar; each chord in the list compares with its 12-note version', async ({ page }) => {
   await page.goto('/edo/31/');
   await expect(page.locator('tuning-player button')).toHaveCount(1); // Play only
-  const btn = page.getByRole('button', { name: 'Compare Major triad in 31 EDO with 12-note' });
+  // Its spoken name becomes Stop while it plays, so it gets an id to be found by.
+  await page.getByRole('button', { name: 'Compare Major triad in 31 EDO with 12-note' }).evaluate((b) => (b.id = 'cmp'));
+  const btn = page.locator('#cmp');
   const label = await btn.textContent();
   // Note how many notes are held each time one starts.
   await page.evaluate(() => {
@@ -101,13 +103,15 @@ test('no compare in the Play bar; each chord in the list compares with its 12-no
     window.addEventListener('ta-note', (e: any) => e.detail.on && (window as any).__held.push((window as any).__taSynth.activeVoices));
   });
   await btn.click();
-  await expect(btn).toHaveText('■ Stop · 1 of 2: 31 EDO');
-  await expect(btn).toHaveText('■ Stop · 2 of 2: 12-note', { timeout: 4000 });
+  await expect(btn).toHaveText('■ Stop · 31 EDO');
+  const wide = (await btn.boundingBox())!.width;
+  await expect(btn).toHaveText('■ Stop · 12-note', { timeout: 4000 });
+  expect((await btn.boundingBox())!.width).toBeCloseTo(wide, 0); // same width for both
   await expect(btn).toHaveText(label!, { timeout: 6000 });
   const ons = await page.evaluate(() => (window as any).__notes.filter((n: any) => n.on).map((n: any) => Math.round(n.freq)));
-  expect(ons).toEqual([263, 329, 393, 263, 329, 393, 263, 331, 394, 263, 331, 394]);
-  // Each chord one note at a time (one held), then together (up to three held).
-  expect(await page.evaluate(() => (window as any).__held)).toEqual([1, 1, 1, 1, 2, 3, 1, 1, 1, 1, 2, 3]);
+  expect(ons).toEqual([263, 329, 393, 263, 331, 394]);
+  // Each chord all at once: three held, let go, then three held.
+  expect(await page.evaluate(() => (window as any).__held)).toEqual([1, 2, 3, 1, 2, 3]);
 });
 
 test('every chord a tuning lists can be compared, not just the major triad', async ({ page }) => {
@@ -123,7 +127,7 @@ test('scale pages compare the scale under the intervals table', async ({ page })
   await page.goto('/edo/31/major/');
   const btn = page.locator('button[data-compare-mode="scale"]');
   await btn.click();
-  await expect(btn).toHaveText('■ Stop · 1 of 2: Major');
+  await expect(btn).toHaveText('■ Stop · Major');
   // Playing something else puts the label back.
   await page.locator('tuning-player button[data-play]').click();
   await expect(btn).toHaveText('▶ Scale, then its nearest 12-note version');
@@ -823,8 +827,26 @@ test.describe('Play turns into Stop while it plays', () => {
     const label = (await cmp.textContent())!;
     await cmp.click();
     await expect(cmp).toContainText('Stop');
+    await expect(cmp).toHaveAccessibleName('Stop');
     await cmp.click();
     await expect(cmp).toHaveText(label);
+    await expect(cmp).toHaveAccessibleName(/Compare|12-note/);
+    expect(await sounding(page)).toBe(0);
+    // Stopped during the first chord, the second never comes.
+    const played = await page.evaluate(() => (window as any).__notes.filter((n: any) => n.on).length);
+    await page.waitForTimeout(2600);
+    expect(await page.evaluate(() => (window as any).__notes.filter((n: any) => n.on).length)).toBe(played);
+    await expect(cmp).toHaveText(label);
+  });
+
+  test('Compare page: Play both turns into Stop, and Stop stops it', async ({ page }) => {
+    await page.goto('/compare/');
+    const btn = page.locator('tuning-player [data-play]');
+    await btn.click();
+    await expect(btn).toHaveClass(/is-playing/);
+    await expect.poll(() => sounding(page)).toBeGreaterThan(0);
+    await btn.click();
+    await expect(btn).not.toHaveClass(/is-playing/);
     expect(await sounding(page)).toBe(0);
   });
 
