@@ -76,6 +76,6 @@ test('demo plays count as play events', async ({ page }) => {
 
 test('compare event', async ({ page }) => {
   await page.goto('/edo/31/');
-  await page.locator('button[data-compare-a]').first().click();
+  await page.locator('button[data-play-label="compare"]').first().click();
   await expect.poll(async () => (await last(page, 'play'))?.path).toBe('play?page=31-edo&family=edo&button=compare');
 });

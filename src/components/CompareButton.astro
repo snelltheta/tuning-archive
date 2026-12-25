@@ -1,15 +1,13 @@
 ---
-// A small button that plays one set of notes, then their 12-note version (wired in client/player.ts).
-// mode "chord" plays all the notes at once; "scale" plays them going up.
+// A small button that plays a scale going up, then its 12-note version (wired in client/player.ts).
+// Chords use ChordButtons instead: one button each.
 interface Props {
   a: number[];
   b: number[];
   name: string;
-  mode?: 'chord' | 'scale';
-  label?: string;
-  ariaLabel?: string;
+  label: string;
 }
-const { a, b, name, mode = 'chord', label = '▶ vs 12-note', ariaLabel } = Astro.props;
+const { a, b, name, label } = Astro.props;
 ---
 <button
   type="button"
@@ -17,6 +15,4 @@ const { a, b, name, mode = 'chord', label = '▶ vs 12-note', ariaLabel } = Astr
   data-compare-a={JSON.stringify(a)}
   data-compare-b={JSON.stringify(b)}
   data-compare-name={name}
-  data-compare-mode={mode}
-  aria-label={ariaLabel}
 >{label}</button>

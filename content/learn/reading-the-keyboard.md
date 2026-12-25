@@ -45,4 +45,4 @@ Tap or click to play. Hold several fingers to play chords: up to ten notes sound
 <p>With scripts on, a slider here plays one keyboard step in several EDOs.</p>
 </interval-demo>
 
-The Play button above each keyboard plays the lit notes up and down. Next to each chord, the "vs 12-note" button plays the chord in this tuning and then on a piano, for contrast.
+The Play button above each keyboard plays the lit notes up and down. Each chord has two buttons side by side: one plays it in this tuning, and "12-note" plays it as a piano would, for contrast.

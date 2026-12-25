@@ -1,7 +1,7 @@
 // <tuning-player>: the Play bar. Play (scale up and down, or chord) and volume. It also wires
-// every other play button on the page, and the CompareButtons (this, then 12-note).
+// every other play button on the page, and the CompareButtons (a scale, then its 12-note version).
 // Notes come from data attributes written at build time, so the page's own notes are what plays.
-import { synth, upAndDown, type PlayMode } from './audio';
+import { synth, upAndDown } from './audio';
 import { track, pageContext } from './analytics';
 
 class TuningPlayer extends HTMLElement {
@@ -43,18 +43,17 @@ class TuningPlayer extends HTMLElement {
   }
 }
 
-/** Play a chord (all its notes at once) or a scale, then its 12-note version. The button works
- *  as Stop meanwhile, and says which of the two is sounding. */
+/** Play a scale, then its 12-note version. The button works as Stop meanwhile, and says which of
+ *  the two is sounding. (A chord and its 12-note version have a button each.) */
 function compare(btn: HTMLElement) {
   if (btn.classList.contains('is-playing')) return synth().allOff(); // Stop
   const a: number[] = JSON.parse(btn.dataset.compareA!);
   const b: number[] = JSON.parse(btn.dataset.compareB!);
-  const mode = (btn.dataset.compareMode ?? 'chord') as PlayMode;
   const labels = [btn.dataset.compareName ?? 'This tuning', '12-note'].map((n) => `■ Stop · ${n}`);
   const ms = synth().sequence(
     [
-      { freqs: a, mode },
-      { freqs: b, mode },
+      { freqs: a, mode: 'scale' },
+      { freqs: b, mode: 'scale' },
     ],
     (i) => {
       if (labels[i] && btn.classList.contains('is-playing')) btn.textContent = labels[i];

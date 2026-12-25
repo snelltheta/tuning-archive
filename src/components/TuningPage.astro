@@ -5,7 +5,7 @@ import About from './About.astro';
 import LinkList from './LinkList.astro';
 import References from './References.astro';
 import Downloads from './Downloads.astro';
-import CompareButton from './CompareButton.astro';
+import ChordButtons from './ChordButtons.astro';
 import PitchCircle from './PitchCircle.astro';
 import type { DTuning } from '../lib/types';
 import { tuning, scale, chord, tunings, scales as allScales } from '../lib/data';
@@ -28,7 +28,7 @@ const mosScales = own.filter((s) => s.isMosPage).sort((a, b) => a.degrees.length
 const named = own.filter((s) => !s.isMosPage).sort((a, b) => a.degrees.length - b.degrees.length || a.name.localeCompare(b.name));
 const versions = allScales.filter((s) => s.approximates === t.id);
 
-// Each chord can be compared with its 12-note version, built on the same root.
+// Each chord can also be heard in 12-note, built on the same root.
 const chordItems = t.chords.map((m) => {
   const c = chord(m.id);
   return { m, c, twelve: c.semitones.map((x) => round2(m.freqs[0] * 2 ** (x / 12))) };
@@ -97,12 +97,11 @@ const famLabel: Record<string, string> = { edo: 'EDO', 'just-intonation': 'just 
   <h2>Chords in this tuning</h2>
   {chordItems.length ? (
     <>
-      <p>Chords from the site's list that fit {t.name}, every note within the chord's tolerance. Press ▶ to hear a chord{t.id !== '12-edo' && <>, or ▶ vs 12-note to hear it and then the same chord in 12-note equal tuning</>}.</p>
+      <p>Chords from the site's list that fit {t.name}, every note within the chord's tolerance. {t.id === '12-edo' ? 'Press ▶ to hear a chord.' : `The first button plays a chord in ${t.name}; ▶ 12-note plays the same chord in 12-note equal tuning.`}</p>
       <ul class="links">
         {chordItems.slice(0, 12).map(({ m, c, twelve }) => (
           <li>
-            <button type="button" class="btn btn-small" data-play-notes={JSON.stringify(m.freqs)} data-play-label="play_chord" aria-label={`Play ${c.name}`}>▶</button>{' '}
-            {t.id !== '12-edo' && <><CompareButton a={m.freqs} b={twelve} name={t.name} ariaLabel={`Compare ${c.name} in ${t.name} with 12-note`} />{' '}</>}
+            <ChordButtons chord={c.name} tuning={t.name} freqs={m.freqs} twelve={t.id === '12-edo' ? null : twelve} />{' '}
             <a href={c.url} data-link-type="chord">{c.name}</a> · worst error {m.maxError.toFixed(1)} cents
           </li>
         ))}

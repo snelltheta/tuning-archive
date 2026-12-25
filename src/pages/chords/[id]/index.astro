@@ -4,7 +4,6 @@ import PageTop from '../../../components/PageTop.astro';
 import About from '../../../components/About.astro';
 import LinkList from '../../../components/LinkList.astro';
 import References from '../../../components/References.astro';
-import CompareButton from '../../../components/CompareButton.astro';
 import { chords, tuning, scale } from '../../../lib/data';
 import { chordTitle, describe, HOME, familyCrumb } from '../../../lib/pages';
 import { fmtCents, fmtErr } from '../../../lib/format';
@@ -48,8 +47,7 @@ const scaleItems = c.scales.map((x) => scale(x.id)).sort((a, b) => tuning(a.tuni
   </div>
   <p>
     <button type="button" class="btn btn-small" data-play-notes={JSON.stringify(c.justFreqs)} data-play-label="play_chord">▶ Just version</button>{' '}
-    <button type="button" class="btn btn-small" data-play-notes={JSON.stringify(c.twelveFreqs)} data-play-label="play_chord">▶ 12-note version</button>{' '}
-    <CompareButton a={c.justFreqs} b={c.twelveFreqs} name="Just" label="▶ One then the other" ariaLabel="Play the just version, then the 12-note version" />
+    <button type="button" class="btn btn-small" data-play-notes={JSON.stringify(c.twelveFreqs)} data-play-label="play_chord">▶ 12-note version</button>
   </p>
 
   <About id={c.id} heading="How it sounds and where it's used" observations={c.observations} />

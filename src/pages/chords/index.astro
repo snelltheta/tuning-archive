@@ -2,7 +2,6 @@
 import Base from '../../layouts/Base.astro';
 import HubIntro from '../../components/HubIntro.astro';
 import Player from '../../components/Player.astro';
-import CompareButton from '../../components/CompareButton.astro';
 import { chords, chord } from '../../lib/data';
 import { HOME, familyCrumb, withSuffix } from '../../lib/pages';
 const demo = chord('harmonic-seventh');
@@ -12,7 +11,7 @@ const demo = chord('harmonic-seventh');
   <HubIntro id="chords" />
   <p>Hear one: the harmonic seventh chord.</p>
   <Player notes={demo.justFreqs} mode="chord" />
-  <p>And its 12-note version after it: <CompareButton a={demo.justFreqs} b={demo.twelveFreqs} name="Just" label="▶ Just, then 12-note" /></p>
+  <p>And the same chord in 12-note: <button type="button" class="btn btn-small" data-play-notes={JSON.stringify(demo.twelveFreqs)} data-play-label="compare">▶ 12-note version</button></p>
   <h2>All {chords.length} chords</h2>
   <div class="table-scroll">
     <table data-sortable>

@@ -1,0 +1,14 @@
+---
+// Two matching buttons for one chord: in the page's tuning, and in 12-note on the same root.
+// Each plays only its own chord, all notes at once, and turns into Stop meanwhile (client/player.ts).
+interface Props {
+  chord: string;
+  tuning: string;
+  freqs: number[];
+  /** Left out where the tuning is 12-note itself: then there's just a ▶. */
+  twelve?: number[] | null;
+}
+const { chord, tuning, freqs, twelve } = Astro.props;
+const short = tuning.length <= 12 ? tuning : 'This tuning'; // long names would fill a phone's row
+---
+<button type="button" class="btn btn-small" data-play-notes={JSON.stringify(freqs)} data-play-label="play_chord" aria-label={twelve ? `Play ${chord} in ${tuning}` : `Play ${chord}`}>{twelve ? `▶ ${short}` : '▶'}</button>{twelve && <>{' '}<button type="button" class="btn btn-small" data-play-notes={JSON.stringify(twelve)} data-play-label="compare" aria-label={`Play ${chord} in 12-note`}>▶ 12-note</button></>}

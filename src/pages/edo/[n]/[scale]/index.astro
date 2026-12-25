@@ -6,6 +6,7 @@ import LinkList from '../../../../components/LinkList.astro';
 import References from '../../../../components/References.astro';
 import Downloads from '../../../../components/Downloads.astro';
 import CompareButton from '../../../../components/CompareButton.astro';
+import ChordButtons from '../../../../components/ChordButtons.astro';
 import PitchCircle from '../../../../components/PitchCircle.astro';
 import { scales, scale, tuning, chord, content } from '../../../../lib/data';
 import { pageCites } from '../../../../lib/cites';
@@ -57,7 +58,7 @@ const nameOf = (step: number) => t.steps[((step % t.size) + t.size) % t.size].na
   {s.generator && <p>Generator: {s.generator.steps} steps ({fmtCents((s.generator.steps * 1200) / t.size)} cents), stacked from {s.generator.from} to {s.generator.to}.</p>}
   {s.unverified && <p class="note"><span class="unverified">unverified</span> This scale follows a maqam version from one documented source.</p>}
 
-  {compare && <p><CompareButton a={notes} b={compare} name={s.name} mode="scale" label="▶ Scale, then its nearest 12-note version" /></p>}
+  {compare && <p><CompareButton a={notes} b={compare} name={s.name} label="▶ Scale, then its nearest 12-note version" /></p>}
   {svg && <><h3>On the staff</h3><div class="notation" set:html={svg} /><p class="aka">{t.size === 31 ? '‡ is a half-sharp and d a half-flat.' : t.size === 24 ? 'Quarter-tone sharps and flats mark the in-between notes.' : 'Arrows mark ups and downs: one step of the EDO above or below the written note.'}</p></>}
 
   <h2>Modes</h2>
@@ -77,8 +78,7 @@ const nameOf = (step: number) => t.steps[((step % t.size) + t.size) % t.size].na
       <ul class="links">
         {chordItems.slice(0, 12).map(({ c, m, freqs, twelve }) => (
           <li>
-            <button type="button" class="btn btn-small" data-play-notes={JSON.stringify(freqs)} data-play-label="play_chord" aria-label={`Play ${c.name}`}>▶</button>{' '}
-            {t.size !== 12 && <><CompareButton a={freqs} b={twelve} name={t.name} ariaLabel={`Compare ${c.name} in ${t.name} with 12-note`} />{' '}</>}
+            <ChordButtons chord={c.name} tuning={t.name} freqs={freqs} twelve={t.size === 12 ? null : twelve} />{' '}
             <a href={c.url} data-link-type="chord">{c.name}</a> · on {m.roots.map(nameOf).join(', ')}
           </li>
         ))}
