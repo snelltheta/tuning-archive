@@ -303,3 +303,11 @@ Choices made where the build spec was silent or left an option open. One line ea
 - **Sustain pedal** (CC 64) holds notes until it lifts. All-notes-off and all-sound-off messages let go of everything. Any MIDI channel plays. Velocity isn't used yet: the synth plays every note at one level.
 - **The keyboard last played** (by mouse, touch or this button) gets the notes, as with typing keys. A new tuning lets go of held notes.
 - **Tested** with a stand-in MIDI device in the browser tests: no access asked until pressed, the mapping on 31 EDO and a 12-note piano, lit keys, note off and velocity-0 off, sustain, far notes, turning off, a new tuning, and the no-MIDI message. Not tested with a real MIDI keyboard.
+
+## Pressing at the edge of a key
+
+- **Steve reported keys pressing and unpressing rapidly at the edge.** Pressed hexagons and two-row keys are drawn at 94% size, and touches went by the drawn shape. A finger just inside the edge lost the key as it shrank, let go, and pressed it again as it grew back: three or four notes from one press. Piano keys don't shrink, so they were steady when held still.
+- **Touches and clicks now go by an unseen shape in the key's full size,** which never changes. The shrink is only for looks. The shapes are added in the browser, so pages don't get heavier.
+- **A held key keeps its finger or mouse until it's a few pixels past the edge** (12% of the key, 4 px at most). A finger trembling right on the line between two keys used to flutter between them, on the piano too. Now the note changes once.
+- **Found on the way: Chrome on Android gave touches at the very top edge of the keys to the button above** ("Full screen", "MIDI keyboard"), because it looks for the nearest tappable thing and didn't count the keys as one. An empty click listener on the keyboard settles it.
+- **Tests** (`tests/e2e/edges.spec.ts`): all three keyboard types, in and out of full screen, with a mouse and with a finger on an upright and a sideways phone.

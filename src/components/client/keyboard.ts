@@ -58,8 +58,13 @@ class TuningKeyboard extends HTMLElement {
     document.addEventListener('visibilitychange', () => document.hidden && this.releaseAll());
     for (const t of ['touchstart', 'touchend', 'touchcancel'] as const)
       document.addEventListener(t, (e) => this.dropLostTouches(e), { capture: true, passive: true });
+    // Does nothing itself, but marks the keyboard as something to tap. Without it, Chrome on
+    // Android hands a finger at the top edge of the keys to the nearest button above them.
+    this.addEventListener('click', () => {});
+    this.addTouchAreas();
     new MutationObserver(() => {
       this.releaseAll();
+      this.addTouchAreas();
       this.shift = 0; // a new keyboard starts at its home octave
       this.map = null;
       this.showShift();
@@ -236,10 +241,34 @@ class TuningKeyboard extends HTMLElement {
     }
   }
 
-  private keyAt(x: number, y: number): Element | null {
-    const el = document.elementFromPoint(x, y);
-    const k = el?.closest('[data-freq]');
+  /** Give each key an unseen touch area in its full, unpressed shape. A pressed key is drawn
+   *  smaller; if touches went by that shape, a finger at the edge would lose the key as it
+   *  shrank, let go, and press it again as it grew back, over and over. */
+  private addTouchAreas() {
+    for (const k of this.querySelectorAll('.key')) {
+      if (k.querySelector('.kb-hit')) continue;
+      const hit = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      hit.setAttribute('class', 'kb-hit');
+      hit.setAttribute('d', `M${k.querySelector('polygon')!.getAttribute('points')}z`);
+      k.appendChild(hit);
+    }
+  }
+
+  private hit(x: number, y: number): Element | null {
+    const k = document.elementFromPoint(x, y)?.closest('[data-freq]');
     return k && this.contains(k) ? k : null;
+  }
+
+  /** The key at a point. A finger or mouse already holding a key (`held`) keeps it until it's
+   *  a few pixels past the edge, so a tremble right on the line doesn't flutter between notes. */
+  private keyAt(x: number, y: number, held: Element | null = null): Element | null {
+    const key = this.hit(x, y);
+    if (!held?.isConnected || key === held) return key;
+    const box = held.querySelector('.kb-hit')!.getBoundingClientRect();
+    const m = Math.min(4, Math.min(box.width, box.height) * 0.12);
+    const d = m * Math.SQRT1_2;
+    const near = [[m, 0], [-m, 0], [0, m], [0, -m], [d, d], [d, -d], [-d, d], [-d, -d]];
+    return near.some(([dx, dy]) => this.hit(x + dx, y + dy) === held) ? held : key;
   }
 
   private on(id: string, key: Element, input: string) {
@@ -272,7 +301,7 @@ class TuningKeyboard extends HTMLElement {
         }
         continue;
       }
-      const key = this.keyAt(t.clientX, t.clientY);
+      const key = this.keyAt(t.clientX, t.clientY, prev);
       if (phase === 'start' && !key) continue;
       handled = true;
       if (key === prev) continue;
@@ -304,7 +333,7 @@ class TuningKeyboard extends HTMLElement {
     // reached plays. Forgetting the button there was why a mouse drag stopped after a note or two.
     if (!this.pointers.has(e.pointerId)) return;
     const prev = this.pointers.get(e.pointerId) ?? null;
-    const key = this.keyAt(e.clientX, e.clientY);
+    const key = this.keyAt(e.clientX, e.clientY, prev);
     if (key === prev) return;
     if (prev) this.off(String(e.pointerId), prev);
     this.pointers.set(e.pointerId, key);

@@ -55,6 +55,10 @@ h3 { font-size: 1.1rem; margin: 1.25rem 0 .35rem; }
 .kb svg { display: block; width: 100%; height: auto; max-height: 52vh; }
 .kb-piano { background: #222; }
 .kb .key { cursor: pointer; }
+/* Touches and clicks go by an unseen full-size shape (keyboard.ts), never by the drawn one,
+   which shrinks when pressed. */
+.kb .key polygon { pointer-events: none; }
+.kb .kb-hit { fill: none; stroke: none; pointer-events: all; }
 .kb .key text { pointer-events: none; font-family: system-ui, sans-serif; text-rendering: geometricPrecision; }
 /* Labels stay still while keys are played: the drawing keeps one steady graphics layer (phones
    otherwise move it between layers while a key animates, and text gets snapped to pixels

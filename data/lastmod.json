@@ -1,6 +1,6 @@
 {
  "/": {
-  "hash": "7985ab0294053d9d",
+  "hash": "5233d6d42c24c2f8",
   "date": "2026-12-25"
  },
  "/about/": {
@@ -12,963 +12,963 @@
   "date": "2026-12-25"
  },
  "/chords/add-nine/": {
-  "hash": "63404f5ba42d181c",
+  "hash": "1ca10ad994cbefdc",
   "date": "2026-12-25"
  },
  "/chords/added-sixth/": {
-  "hash": "ee734a9836b704bd",
+  "hash": "8e3d2be5456bade0",
   "date": "2026-12-25"
  },
  "/chords/augmented-triad/": {
-  "hash": "e51b1493535da705",
+  "hash": "7b5182c6fb3f320e",
   "date": "2026-12-25"
  },
  "/chords/diminished-triad/": {
-  "hash": "3280901109cdd01b",
+  "hash": "38c0c6540601e82f",
   "date": "2026-12-25"
  },
  "/chords/dominant-ninth/": {
-  "hash": "9fe17d01e8963133",
+  "hash": "40f1d3507a6a75bb",
   "date": "2026-12-25"
  },
  "/chords/dominant-seventh-5-limit/": {
-  "hash": "904200e73fb0e2b4",
+  "hash": "57148d6e2ec1e9c4",
   "date": "2026-12-25"
  },
  "/chords/dominant-seventh/": {
-  "hash": "faa5d29097ba5297",
+  "hash": "779b0af1430aea60",
   "date": "2026-12-25"
  },
  "/chords/half-diminished-5-6-7-9/": {
-  "hash": "fb9c0626bcfaf6d2",
+  "hash": "b989abc882f6b23d",
   "date": "2026-12-25"
  },
  "/chords/half-diminished-5-limit/": {
-  "hash": "be119ff190cab340",
+  "hash": "6bac0f4aa87a84e0",
   "date": "2026-12-25"
  },
  "/chords/harmonic-seventh/": {
-  "hash": "c462442e36d59a44",
+  "hash": "1f5dbd5a36da39d0",
   "date": "2026-12-25"
  },
  "/chords/italian-sixth/": {
-  "hash": "c2b31f6d648226b3",
+  "hash": "06f49e60857d0cf7",
   "date": "2026-12-25"
  },
  "/chords/major-ninth/": {
-  "hash": "49a289827832af9f",
+  "hash": "2eade0b656714188",
   "date": "2026-12-25"
  },
  "/chords/major-seventh/": {
-  "hash": "ede50d7e36c996bb",
+  "hash": "88b614d4cd301391",
   "date": "2026-12-25"
  },
  "/chords/major-triad/": {
-  "hash": "f0df058bf311ba13",
+  "hash": "65f964c0020c50f0",
   "date": "2026-12-25"
  },
  "/chords/minor-major-seventh/": {
-  "hash": "fae5f1af3a486c58",
+  "hash": "868bb923bafb0fca",
   "date": "2026-12-25"
  },
  "/chords/minor-ninth/": {
-  "hash": "31333de57e325421",
+  "hash": "959505f1c4290f9b",
   "date": "2026-12-25"
  },
  "/chords/minor-seventh/": {
-  "hash": "18a0f44b7861fa6b",
+  "hash": "f0646383d79dbde9",
   "date": "2026-12-25"
  },
  "/chords/minor-sixth/": {
-  "hash": "a5b84f81712af04d",
+  "hash": "f59b5b30c5efa490",
   "date": "2026-12-25"
  },
  "/chords/minor-triad/": {
-  "hash": "327f97c7c24e5227",
+  "hash": "9f2242b3f75ce6f9",
   "date": "2026-12-25"
  },
  "/chords/neutral-seventh/": {
-  "hash": "f5a9a2e40404acb5",
+  "hash": "ec31c840915b19eb",
   "date": "2026-12-25"
  },
  "/chords/neutral-triad/": {
-  "hash": "de71a3d271360f80",
+  "hash": "5c7a87b24d0a4c5e",
   "date": "2026-12-25"
  },
  "/chords/orwell-tetrad/": {
-  "hash": "65a9a75b8d0e2b5c",
+  "hash": "229b53d61da536a3",
   "date": "2026-12-25"
  },
  "/chords/otonal-hexad/": {
-  "hash": "5acee4cd0a1e4de8",
+  "hash": "acc77220636307ae",
   "date": "2026-12-25"
  },
  "/chords/power-chord/": {
-  "hash": "64d8b971c2fff9a3",
+  "hash": "1c32f3c6f60dd07b",
   "date": "2026-12-25"
  },
  "/chords/quartal-triad/": {
-  "hash": "e0cdb0b69a48b941",
+  "hash": "1e9d0dbf6f43146f",
   "date": "2026-12-25"
  },
  "/chords/septimal-diminished-seventh/": {
-  "hash": "6abb214b9c7e5f97",
+  "hash": "f23e7546cb1e678f",
   "date": "2026-12-25"
  },
  "/chords/septimal-diminished-triad/": {
-  "hash": "1101f6adc5e04ce0",
+  "hash": "64630da545159f82",
   "date": "2026-12-25"
  },
  "/chords/subminor-seventh/": {
-  "hash": "cced312d3535c27b",
+  "hash": "3fbdbf373fe415d8",
   "date": "2026-12-25"
  },
  "/chords/subminor-triad/": {
-  "hash": "77857bd9d1dbc69f",
+  "hash": "af45ee528480d6d9",
   "date": "2026-12-25"
  },
  "/chords/supermajor-triad/": {
-  "hash": "0d18b388bf315744",
+  "hash": "e4bc712bedf99239",
   "date": "2026-12-25"
  },
  "/chords/sus2/": {
-  "hash": "abf5e2c1260846f3",
+  "hash": "80c2599d1e432406",
   "date": "2026-12-25"
  },
  "/chords/sus4/": {
-  "hash": "90910998e7fd149b",
+  "hash": "805057e021ce40e9",
   "date": "2026-12-25"
  },
  "/chords/utonal-hexad/": {
-  "hash": "584a7a6a84226a41",
+  "hash": "89174e97bd7c6913",
   "date": "2026-12-25"
  },
  "/chords/utonal-tetrad/": {
-  "hash": "ca065612ca0cda93",
+  "hash": "5887b1099e47dd9d",
   "date": "2026-12-25"
  },
  "/compare/": {
-  "hash": "7215d2903946e207",
+  "hash": "2ec5e136373612a2",
   "date": "2026-12-25"
  },
  "/edo/": {
-  "hash": "feb68c6c702a701c",
+  "hash": "f4303e3495ac9deb",
   "date": "2026-12-25"
  },
  "/edo/10/": {
-  "hash": "c3deb01e7db65ed5",
+  "hash": "fa0fb7964b92434d",
   "date": "2026-12-25"
  },
  "/edo/11/": {
-  "hash": "3e3fa1ca4963b31c",
+  "hash": "589dc066374a041c",
   "date": "2026-12-25"
  },
  "/edo/12/": {
-  "hash": "6e4b45283e35cd95",
+  "hash": "7303360accc92a48",
   "date": "2026-12-25"
  },
  "/edo/12/augmented/": {
-  "hash": "42f7a3fe48d25277",
+  "hash": "e96cfa33662cff8e",
   "date": "2026-12-25"
  },
  "/edo/12/bebop-dominant/": {
-  "hash": "8f8cfc6ee232b44e",
+  "hash": "dcf5a39127dba913",
   "date": "2026-12-25"
  },
  "/edo/12/blues/": {
-  "hash": "1e55eacf81cd4543",
+  "hash": "36275c03bb7c5b0a",
   "date": "2026-12-25"
  },
  "/edo/12/double-harmonic/": {
-  "hash": "18bcc3f0d7d6f615",
+  "hash": "162122c104f75a15",
   "date": "2026-12-25"
  },
  "/edo/12/enigmatic/": {
-  "hash": "52f065ec4c379eb0",
+  "hash": "5ff980644be6f88f",
   "date": "2026-12-25"
  },
  "/edo/12/harmonic-major/": {
-  "hash": "6a06be028b837e94",
+  "hash": "b2d58c537beba892",
   "date": "2026-12-25"
  },
  "/edo/12/harmonic-minor/": {
-  "hash": "2cda674407c15387",
+  "hash": "61d7277253742a39",
   "date": "2026-12-25"
  },
  "/edo/12/hirajoshi/": {
-  "hash": "d75c920a15a6a8b0",
+  "hash": "993029f6eb9188df",
   "date": "2026-12-25"
  },
  "/edo/12/hungarian-minor/": {
-  "hash": "2c1234e4bd0c4b31",
+  "hash": "581bb7cc63327797",
   "date": "2026-12-25"
  },
  "/edo/12/in-scale/": {
-  "hash": "d5d184436ed2642e",
+  "hash": "9b4a3f61720d214c",
   "date": "2026-12-25"
  },
  "/edo/12/major/": {
-  "hash": "d9dc4a0bdd28c563",
+  "hash": "081511855ce679d5",
   "date": "2026-12-25"
  },
  "/edo/12/melodic-minor/": {
-  "hash": "390b4c7d69299145",
+  "hash": "be5b35397792798c",
   "date": "2026-12-25"
  },
  "/edo/12/neapolitan-major/": {
-  "hash": "69458e6ce77eb3c6",
+  "hash": "55ff9060a3f654cf",
   "date": "2026-12-25"
  },
  "/edo/12/neapolitan-minor/": {
-  "hash": "ea533bbd42ab77c6",
+  "hash": "c730ba8a33ae49a3",
   "date": "2026-12-25"
  },
  "/edo/12/octatonic/": {
-  "hash": "eaebb37735fcc067",
+  "hash": "be9a238e749f502e",
   "date": "2026-12-25"
  },
  "/edo/12/pentatonic/": {
-  "hash": "1bc782cfff25b0ee",
+  "hash": "51aee33f23d12731",
   "date": "2026-12-25"
  },
  "/edo/12/persian/": {
-  "hash": "4560cbb453e306a7",
+  "hash": "75fdc1a0a2ffa81d",
   "date": "2026-12-25"
  },
  "/edo/12/prometheus/": {
-  "hash": "48e125f4e732e270",
+  "hash": "7fff14937a2c0ec6",
   "date": "2026-12-25"
  },
  "/edo/12/whole-tone/": {
-  "hash": "bb99b7e9477b26b1",
+  "hash": "7d62f068ba2ddf58",
   "date": "2026-12-25"
  },
  "/edo/13/": {
-  "hash": "e1ada70b7bd72fad",
+  "hash": "c4775a182404b7b1",
   "date": "2026-12-25"
  },
  "/edo/14/": {
-  "hash": "22af6cd285d37dd7",
+  "hash": "686385fb94061c50",
   "date": "2026-12-25"
  },
  "/edo/15/": {
-  "hash": "4338c689ba1b460b",
+  "hash": "3be9317df3444ece",
   "date": "2026-12-25"
  },
  "/edo/15/porcupine-7/": {
-  "hash": "9fe5bef3eafc3721",
+  "hash": "4af286565fd86791",
   "date": "2026-12-25"
  },
  "/edo/15/porcupine-8/": {
-  "hash": "fd0a32647e4419a4",
+  "hash": "84cb8f385c979326",
   "date": "2026-12-25"
  },
  "/edo/16/": {
-  "hash": "6697049eb807cb63",
+  "hash": "c71c3ff8695d54d5",
   "date": "2026-12-25"
  },
  "/edo/16/mavila-7/": {
-  "hash": "722f7759ca38ae0c",
+  "hash": "ed6dec77e75ed7e6",
   "date": "2026-12-25"
  },
  "/edo/16/mavila-9/": {
-  "hash": "baeff06679987b9c",
+  "hash": "b417188478135307",
   "date": "2026-12-25"
  },
  "/edo/17/": {
-  "hash": "e37808744fc04d73",
+  "hash": "e02e1986befd71d3",
   "date": "2026-12-25"
  },
  "/edo/17/major/": {
-  "hash": "a136f80f9ad2cab4",
+  "hash": "a0c28252f804fd57",
   "date": "2026-12-25"
  },
  "/edo/17/mohajira-10/": {
-  "hash": "9669f4c4d3ba7ae3",
+  "hash": "bf6392b7c6418f6c",
   "date": "2026-12-25"
  },
  "/edo/17/mohajira-7/": {
-  "hash": "47e20b6277560c6a",
+  "hash": "28a5142fbe850745",
   "date": "2026-12-25"
  },
  "/edo/17/pentatonic/": {
-  "hash": "72f2ffdd863d8384",
+  "hash": "07c545584bbc1eeb",
   "date": "2026-12-25"
  },
  "/edo/17/superpyth-12/": {
-  "hash": "d87f31014a4a0717",
+  "hash": "acc2e70141261d24",
   "date": "2026-12-25"
  },
  "/edo/18/": {
-  "hash": "6e63f764ff628ece",
+  "hash": "c20bc41103f60f0b",
   "date": "2026-12-25"
  },
  "/edo/19/": {
-  "hash": "55c4f5b465add428",
+  "hash": "bbdabd5171382e7b",
   "date": "2026-12-25"
  },
  "/edo/19/harmonic-minor/": {
-  "hash": "7bdec6982877daf7",
+  "hash": "6e1ce9e0cd210668",
   "date": "2026-12-25"
  },
  "/edo/19/kleismic-11/": {
-  "hash": "9a268ccb0578963b",
+  "hash": "323adb7f555b4483",
   "date": "2026-12-25"
  },
  "/edo/19/kleismic-7/": {
-  "hash": "d34ca26280a1c0cb",
+  "hash": "f2ff182ecc9eed0f",
   "date": "2026-12-25"
  },
  "/edo/19/magic-10/": {
-  "hash": "0136a30bfffc20e1",
+  "hash": "744447bb30d905ee",
   "date": "2026-12-25"
  },
  "/edo/19/magic-7/": {
-  "hash": "2dd32aabe2dd0bdc",
+  "hash": "3fab8c86c5dbcf86",
   "date": "2026-12-25"
  },
  "/edo/19/major/": {
-  "hash": "c76089789cbb0a80",
+  "hash": "5282e0da19e046cd",
   "date": "2026-12-25"
  },
  "/edo/19/meantone-12/": {
-  "hash": "663a79f313a3ade5",
+  "hash": "db3e09277c81d026",
   "date": "2026-12-25"
  },
  "/edo/19/negri-10/": {
-  "hash": "4b4a0e89cf2c7d62",
+  "hash": "da8284c4835384ca",
   "date": "2026-12-25"
  },
  "/edo/19/negri-9/": {
-  "hash": "be4bfdca8eff3962",
+  "hash": "16708b8400faf21f",
   "date": "2026-12-25"
  },
  "/edo/19/pentatonic/": {
-  "hash": "2247d31dc3bf577d",
+  "hash": "381d549cf22aa1fe",
   "date": "2026-12-25"
  },
  "/edo/20/": {
-  "hash": "278890eb9d8e9399",
+  "hash": "ce3b2a2b6fd10c93",
   "date": "2026-12-25"
  },
  "/edo/21/": {
-  "hash": "d3807485737414a9",
+  "hash": "eccecbe09567617e",
   "date": "2026-12-25"
  },
  "/edo/22/": {
-  "hash": "c59fbaf55989ac3a",
+  "hash": "e03f01d1a980700e",
   "date": "2026-12-25"
  },
  "/edo/22/magic-10/": {
-  "hash": "2fd660ab2cfdcdf7",
+  "hash": "61bee2eb11756ec0",
   "date": "2026-12-25"
  },
  "/edo/22/magic-7/": {
-  "hash": "c43783f28af8c85d",
+  "hash": "ff1e2e37efc5d352",
   "date": "2026-12-25"
  },
  "/edo/22/major/": {
-  "hash": "d452c4ff91fd5aff",
+  "hash": "3614768349e58f13",
   "date": "2026-12-25"
  },
  "/edo/22/orwell-5/": {
-  "hash": "8ae8f22105f387a8",
+  "hash": "4f97a02edd1c4456",
   "date": "2026-12-25"
  },
  "/edo/22/orwell-9/": {
-  "hash": "605e9f146f9008d6",
+  "hash": "70958c89a4872bae",
   "date": "2026-12-25"
  },
  "/edo/22/pentatonic/": {
-  "hash": "d1c5f374e7f74464",
+  "hash": "deb0447232e0f426",
   "date": "2026-12-25"
  },
  "/edo/22/porcupine-5/": {
-  "hash": "ac25f4ab45dc5dc5",
+  "hash": "7c4386b50a19efb0",
   "date": "2026-12-25"
  },
  "/edo/22/porcupine-6/": {
-  "hash": "9a5246a2c9c83cc4",
+  "hash": "5d5c555972b11fad",
   "date": "2026-12-25"
  },
  "/edo/22/porcupine-7/": {
-  "hash": "c85688d94b72473b",
+  "hash": "14fbee7236dd88ed",
   "date": "2026-12-25"
  },
  "/edo/22/porcupine-8/": {
-  "hash": "74f68f226bbc72ec",
+  "hash": "5d01b2afac1680fc",
   "date": "2026-12-25"
  },
  "/edo/22/superpyth-12/": {
-  "hash": "958202f7a469a6e7",
+  "hash": "186ffc1701cf4809",
   "date": "2026-12-25"
  },
  "/edo/23/": {
-  "hash": "c7b0373c27705fcd",
+  "hash": "cd6d8f83ce3220fd",
   "date": "2026-12-25"
  },
  "/edo/24/": {
-  "hash": "052634c4be6dfb35",
+  "hash": "260f2f08a8b6dcae",
   "date": "2026-12-25"
  },
  "/edo/24/ajam/": {
-  "hash": "7d356493c86f304d",
+  "hash": "1345467defc69c62",
   "date": "2026-12-25"
  },
  "/edo/24/bayati/": {
-  "hash": "773e981a93a188dc",
+  "hash": "c8b8c38f4b8c950d",
   "date": "2026-12-25"
  },
  "/edo/24/hijaz/": {
-  "hash": "aeda0101d2197528",
+  "hash": "84823fc4902a9d4a",
   "date": "2026-12-25"
  },
  "/edo/24/huzam/": {
-  "hash": "33063942699c0acc",
+  "hash": "151a676577e6294f",
   "date": "2026-12-25"
  },
  "/edo/24/jiharkah/": {
-  "hash": "be59a6df5732f483",
+  "hash": "0ace04741c0fc23a",
   "date": "2026-12-25"
  },
  "/edo/24/kurd/": {
-  "hash": "20e87f6dac43beba",
+  "hash": "3cb92ae2df1bf9c0",
   "date": "2026-12-25"
  },
  "/edo/24/mohajira-10/": {
-  "hash": "d4edad75ded9faf5",
+  "hash": "e81f21b34cac3788",
   "date": "2026-12-25"
  },
  "/edo/24/mohajira-7/": {
-  "hash": "e1a657c045174e74",
+  "hash": "7a6182cc81444850",
   "date": "2026-12-25"
  },
  "/edo/24/nahawand/": {
-  "hash": "c044107ced146996",
+  "hash": "1e9ff5109412a909",
   "date": "2026-12-25"
  },
  "/edo/24/rast/": {
-  "hash": "07f775cdacf8f6fb",
+  "hash": "883f053c413abc28",
   "date": "2026-12-25"
  },
  "/edo/24/saba/": {
-  "hash": "3d38882a4ca6bc16",
+  "hash": "992f560f91971c90",
   "date": "2026-12-25"
  },
  "/edo/24/sikah/": {
-  "hash": "aa31cc8ce0a4db46",
+  "hash": "fd6229c9e288c7a9",
   "date": "2026-12-25"
  },
  "/edo/25/": {
-  "hash": "c267badb94112946",
+  "hash": "89383012af5c2a3f",
   "date": "2026-12-25"
  },
  "/edo/26/": {
-  "hash": "f842b19087dc40f5",
+  "hash": "96dd7941a9c8a43a",
   "date": "2026-12-25"
  },
  "/edo/26/flattone-12/": {
-  "hash": "9d6d8a813d54ee0f",
+  "hash": "c1d4a945159029ad",
   "date": "2026-12-25"
  },
  "/edo/26/flattone-7/": {
-  "hash": "50ceb507eaef2a25",
+  "hash": "7abe099f51062cdf",
   "date": "2026-12-25"
  },
  "/edo/27/": {
-  "hash": "e7f566e306cb1a37",
+  "hash": "75b8ed62f697fd09",
   "date": "2026-12-25"
  },
  "/edo/28/": {
-  "hash": "f51111cbdd277823",
+  "hash": "46b1b0997c3353d6",
   "date": "2026-12-25"
  },
  "/edo/29/": {
-  "hash": "a8da3e2595221297",
+  "hash": "207ac15c66ba0783",
   "date": "2026-12-25"
  },
  "/edo/30/": {
-  "hash": "f53f8a7dafc6b90d",
+  "hash": "b73a3119ad4c7ca8",
   "date": "2026-12-25"
  },
  "/edo/31/": {
-  "hash": "a3203f17cb2c8553",
+  "hash": "e5c8edfd15b3d902",
   "date": "2026-12-25"
  },
  "/edo/31/bayati/": {
-  "hash": "5347f1e09acdb010",
+  "hash": "92c682d24055ffd0",
   "date": "2026-12-25"
  },
  "/edo/31/double-harmonic/": {
-  "hash": "1950e232033aadac",
+  "hash": "e40ad76431431bda",
   "date": "2026-12-25"
  },
  "/edo/31/harmonic-8-16/": {
-  "hash": "260bd8d13f78c2b4",
+  "hash": "6c6e5fdb21d16392",
   "date": "2026-12-25"
  },
  "/edo/31/harmonic-major/": {
-  "hash": "938881131b0568d4",
+  "hash": "1a04572b257503ac",
   "date": "2026-12-25"
  },
  "/edo/31/harmonic-minor/": {
-  "hash": "4b09de95071703d6",
+  "hash": "953eb130b3d51f5c",
   "date": "2026-12-25"
  },
  "/edo/31/hijaz/": {
-  "hash": "87d4a8c2d69e649c",
+  "hash": "ba61b0f2e6c7367e",
   "date": "2026-12-25"
  },
  "/edo/31/hungarian-minor/": {
-  "hash": "e903a71a74bde16f",
+  "hash": "65ff9efe7f80cb1e",
   "date": "2026-12-25"
  },
  "/edo/31/major/": {
-  "hash": "045a81ceabceca80",
+  "hash": "2359877933d70612",
   "date": "2026-12-25"
  },
  "/edo/31/meantone-12/": {
-  "hash": "d0da7fc6aa229cd5",
+  "hash": "be3edcbf7781fec9",
   "date": "2026-12-25"
  },
  "/edo/31/meantone-19/": {
-  "hash": "3e3a1edce7de135b",
+  "hash": "eaa1437f929bd037",
   "date": "2026-12-25"
  },
  "/edo/31/melodic-minor/": {
-  "hash": "7cc730d0932c3cf2",
+  "hash": "cfd9b1c31b875968",
   "date": "2026-12-25"
  },
  "/edo/31/miracle-10/": {
-  "hash": "77a44a1eef493d9e",
+  "hash": "b83cad6ba41cfcbb",
   "date": "2026-12-25"
  },
  "/edo/31/miracle-11/": {
-  "hash": "ec7754b111d6b2a3",
+  "hash": "04b82b34bc46e26d",
   "date": "2026-12-25"
  },
  "/edo/31/mohajira-10/": {
-  "hash": "a6831bb874a38515",
+  "hash": "c8f85d4a8d4d54cc",
   "date": "2026-12-25"
  },
  "/edo/31/mosh/": {
-  "hash": "4af856c64aaf1601",
+  "hash": "c0c4b70b45b9ae58",
   "date": "2026-12-25"
  },
  "/edo/31/mothra-11/": {
-  "hash": "983956268d9176c2",
+  "hash": "1b7f9fd3d65da87d",
   "date": "2026-12-25"
  },
  "/edo/31/mothra-16/": {
-  "hash": "80461ab1ea2a1948",
+  "hash": "50ed0ae8d75fc981",
   "date": "2026-12-25"
  },
  "/edo/31/mothra-5/": {
-  "hash": "11d11095e893d44f",
+  "hash": "7f854f2d31b111f6",
   "date": "2026-12-25"
  },
  "/edo/31/mothra-6/": {
-  "hash": "179b6141b624e7a9",
+  "hash": "13429ab2c5f95b37",
   "date": "2026-12-25"
  },
  "/edo/31/orwell-13/": {
-  "hash": "ebc84dbdd6685fc7",
+  "hash": "d3881d3a75a86dff",
   "date": "2026-12-25"
  },
  "/edo/31/orwell-5/": {
-  "hash": "7b04d692391d78df",
+  "hash": "db4330e2dc9fda20",
   "date": "2026-12-25"
  },
  "/edo/31/orwell-9/": {
-  "hash": "7141afb2119c9e82",
+  "hash": "46d813d41133f8d9",
   "date": "2026-12-25"
  },
  "/edo/31/pentatonic/": {
-  "hash": "b1d32c240ee70a50",
+  "hash": "b816acbb3d9c5a4a",
   "date": "2026-12-25"
  },
  "/edo/31/rast-like-neutral/": {
-  "hash": "a83d15b14fdcad02",
+  "hash": "f11b4f4bc0964984",
   "date": "2026-12-25"
  },
  "/edo/31/saba/": {
-  "hash": "d05975bd9fc68eaf",
+  "hash": "9a2ee30ee812bff7",
   "date": "2026-12-25"
  },
  "/edo/31/sikah/": {
-  "hash": "e0e5f8c36b6d27d1",
+  "hash": "f5fc483d17cc7ca5",
   "date": "2026-12-25"
  },
  "/edo/31/subharmonic-16-8/": {
-  "hash": "450d55b4bee3810c",
+  "hash": "28bd5b56abae3926",
   "date": "2026-12-25"
  },
  "/edo/32/": {
-  "hash": "d6c4da8366f27d18",
+  "hash": "ce40d68a5e794ebd",
   "date": "2026-12-25"
  },
  "/edo/33/": {
-  "hash": "868d80cdec37e9ea",
+  "hash": "d17e82d97d6fdee8",
   "date": "2026-12-25"
  },
  "/edo/34/": {
-  "hash": "58b37e6562d545d2",
+  "hash": "117141b38fab5ee3",
   "date": "2026-12-25"
  },
  "/edo/35/": {
-  "hash": "d210f0266a9e1cf6",
+  "hash": "f5521568da994866",
   "date": "2026-12-25"
  },
  "/edo/36/": {
-  "hash": "24496924807850a8",
+  "hash": "a5f7730f93be5ce7",
   "date": "2026-12-25"
  },
  "/edo/37/": {
-  "hash": "9fae57fd270e4ece",
+  "hash": "892b0e9c1d59dedc",
   "date": "2026-12-25"
  },
  "/edo/38/": {
-  "hash": "ea149a23673569ff",
+  "hash": "20de3b60280a0686",
   "date": "2026-12-25"
  },
  "/edo/39/": {
-  "hash": "87856de7f466de32",
+  "hash": "812d64bb8e6753ed",
   "date": "2026-12-25"
  },
  "/edo/40/": {
-  "hash": "d71fe1348eab38f5",
+  "hash": "2839168d5f337d35",
   "date": "2026-12-25"
  },
  "/edo/41/": {
-  "hash": "c7f488b8ec7ba45e",
+  "hash": "8d5c3520c5996e98",
   "date": "2026-12-25"
  },
  "/edo/41/magic-10/": {
-  "hash": "a008dab7417a8328",
+  "hash": "34c539235d97503e",
   "date": "2026-12-25"
  },
  "/edo/41/magic-7/": {
-  "hash": "20ba21d8db1d2270",
+  "hash": "3f9a55eea078cb85",
   "date": "2026-12-25"
  },
  "/edo/41/major/": {
-  "hash": "67111209bf1eb29b",
+  "hash": "fd9b31a77f5cfeba",
   "date": "2026-12-25"
  },
  "/edo/41/pentatonic/": {
-  "hash": "8fe8363455021431",
+  "hash": "d5e6a0b1c652961d",
   "date": "2026-12-25"
  },
  "/edo/41/pythagorean-12/": {
-  "hash": "3b23d6e39726b180",
+  "hash": "1d195f3133ac1f43",
   "date": "2026-12-25"
  },
  "/edo/42/": {
-  "hash": "b417fbe852b70011",
+  "hash": "c0e417fe1d24fa34",
   "date": "2026-12-25"
  },
  "/edo/43/": {
-  "hash": "2228e154ce37b4d0",
+  "hash": "50d695eb2a5ff7d7",
   "date": "2026-12-25"
  },
  "/edo/44/": {
-  "hash": "0d4b6760104c30cc",
+  "hash": "dcfd93c6eb480219",
   "date": "2026-12-25"
  },
  "/edo/45/": {
-  "hash": "daa113e24ce891fb",
+  "hash": "67e5568abf4772b9",
   "date": "2026-12-25"
  },
  "/edo/46/": {
-  "hash": "f2881effcd7f4454",
+  "hash": "783f5d44c5f7b5f7",
   "date": "2026-12-25"
  },
  "/edo/47/": {
-  "hash": "340506d5c5dd3ee5",
+  "hash": "aee187451a55c3dc",
   "date": "2026-12-25"
  },
  "/edo/48/": {
-  "hash": "4b5d20ccad34835f",
+  "hash": "be81869af3f870c5",
   "date": "2026-12-25"
  },
  "/edo/49/": {
-  "hash": "09e516a57349397a",
+  "hash": "26b9b8bc374319bd",
   "date": "2026-12-25"
  },
  "/edo/5/": {
-  "hash": "85f082fd5391bc24",
+  "hash": "0f1a595711ff9ed0",
   "date": "2026-12-25"
  },
  "/edo/50/": {
-  "hash": "fc436cfa9d38fbb8",
+  "hash": "eb42f9ce2d2eb495",
   "date": "2026-12-25"
  },
  "/edo/51/": {
-  "hash": "1e8de1e03c5ae913",
+  "hash": "829b3070182b56cf",
   "date": "2026-12-25"
  },
  "/edo/52/": {
-  "hash": "122f6ff57c1d8961",
+  "hash": "5b8d6ea17fe4f0ed",
   "date": "2026-12-25"
  },
  "/edo/53/": {
-  "hash": "d8d661ff82163f13",
+  "hash": "b8e57ff1418b9217",
   "date": "2026-12-25"
  },
  "/edo/53/ajam/": {
-  "hash": "b56db490329317bc",
+  "hash": "501bf3a22731427d",
   "date": "2026-12-25"
  },
  "/edo/53/bayati/": {
-  "hash": "3a7833c43b739b53",
+  "hash": "8e4aa65994c14074",
   "date": "2026-12-25"
  },
  "/edo/53/hijaz/": {
-  "hash": "dba8b0d20fc5751b",
+  "hash": "5990e0ff6361a3e5",
   "date": "2026-12-25"
  },
  "/edo/53/huseyni/": {
-  "hash": "612241abca0169f9",
+  "hash": "88c56d9f44586be0",
   "date": "2026-12-25"
  },
  "/edo/53/huzam/": {
-  "hash": "1a08ec3de013c0cd",
+  "hash": "cc5a7020c6cc9f49",
   "date": "2026-12-25"
  },
  "/edo/53/jiharkah/": {
-  "hash": "f080e0b534ad47b0",
+  "hash": "eba31335e375a3f9",
   "date": "2026-12-25"
  },
  "/edo/53/kurd/": {
-  "hash": "3138f39b05632d5a",
+  "hash": "cfbe7ddcac5171a6",
   "date": "2026-12-25"
  },
  "/edo/53/major/": {
-  "hash": "32e92dd084f84a1c",
+  "hash": "27babbb4e3c79847",
   "date": "2026-12-25"
  },
  "/edo/53/nahawand/": {
-  "hash": "35603df219025cb5",
+  "hash": "9aa6b1a02718624e",
   "date": "2026-12-25"
  },
  "/edo/53/orwell-5/": {
-  "hash": "fe3c6e77b5972690",
+  "hash": "aa44a3b14be24146",
   "date": "2026-12-25"
  },
  "/edo/53/orwell-9/": {
-  "hash": "862a7677b9a246a6",
+  "hash": "bb4d3570b415d1a5",
   "date": "2026-12-25"
  },
  "/edo/53/pentatonic/": {
-  "hash": "134feffa0e6d1974",
+  "hash": "76fb5bcc39dc9671",
   "date": "2026-12-25"
  },
  "/edo/53/pythagorean-12/": {
-  "hash": "660c45bda9811d77",
+  "hash": "ba568d839c5bdede",
   "date": "2026-12-25"
  },
  "/edo/53/rast/": {
-  "hash": "3650b2d4dc3e29f0",
+  "hash": "0a4cb05c05ca2ed1",
   "date": "2026-12-25"
  },
  "/edo/53/saba/": {
-  "hash": "edff9ac40e3eb0d8",
+  "hash": "b4fc9330821aa2a6",
   "date": "2026-12-25"
  },
  "/edo/53/sikah/": {
-  "hash": "b8c3ada570e47892",
+  "hash": "df2a91d872a036c0",
   "date": "2026-12-25"
  },
  "/edo/53/turkish-rast/": {
-  "hash": "293f097113a1d0f4",
+  "hash": "8277dea4dd615978",
   "date": "2026-12-25"
  },
  "/edo/53/ussak/": {
-  "hash": "052322302aaec561",
+  "hash": "821e3d35436c7d6d",
   "date": "2026-12-25"
  },
  "/edo/54/": {
-  "hash": "ab0a16102b5603a7",
+  "hash": "8d8800de5472b9b9",
   "date": "2026-12-25"
  },
  "/edo/55/": {
-  "hash": "934b3b181293575d",
+  "hash": "648a795a66e7f80a",
   "date": "2026-12-25"
  },
  "/edo/56/": {
-  "hash": "07c8e33e2727bce9",
+  "hash": "31d957f702e128e7",
   "date": "2026-12-25"
  },
  "/edo/57/": {
-  "hash": "5ac97ca025dde3f7",
+  "hash": "e3a03340c3c94e71",
   "date": "2026-12-25"
  },
  "/edo/58/": {
-  "hash": "4b0b1cf9ee21b6dd",
+  "hash": "fe340ca608e7efea",
   "date": "2026-12-25"
  },
  "/edo/59/": {
-  "hash": "5f2e5e386ea122f1",
+  "hash": "31d144f494dcc4a3",
   "date": "2026-12-25"
  },
  "/edo/6/": {
-  "hash": "9232bf63fbe08eb9",
+  "hash": "e523d94a45c77496",
   "date": "2026-12-25"
  },
  "/edo/60/": {
-  "hash": "5db8db31743e43e3",
+  "hash": "60ec6a9869d35cc3",
   "date": "2026-12-25"
  },
  "/edo/61/": {
-  "hash": "8dfc28b7de6c5603",
+  "hash": "d3120be2dec96987",
   "date": "2026-12-25"
  },
  "/edo/62/": {
-  "hash": "ebfd726ff7bff524",
+  "hash": "e54790b7e410b193",
   "date": "2026-12-25"
  },
  "/edo/63/": {
-  "hash": "b758e2b53004f063",
+  "hash": "3920fa84f2e6cca2",
   "date": "2026-12-25"
  },
  "/edo/64/": {
-  "hash": "a42567fd16fef031",
+  "hash": "fd875fc31f15285a",
   "date": "2026-12-25"
  },
  "/edo/65/": {
-  "hash": "f899578fcd71016c",
+  "hash": "863bebd957bceb2d",
   "date": "2026-12-25"
  },
  "/edo/66/": {
-  "hash": "3e610965d1d3c455",
+  "hash": "4822fdbddecb6703",
   "date": "2026-12-25"
  },
  "/edo/67/": {
-  "hash": "f6a3971f36ee3071",
+  "hash": "a0428b8e03fbf96a",
   "date": "2026-12-25"
  },
  "/edo/68/": {
-  "hash": "39aafa0c76cd4cca",
+  "hash": "ad50e7223adbece1",
   "date": "2026-12-25"
  },
  "/edo/69/": {
-  "hash": "ade5e1bba095d662",
+  "hash": "59ae8c6783ed19be",
   "date": "2026-12-25"
  },
  "/edo/7/": {
-  "hash": "efbac74d70e1d645",
+  "hash": "3dcc6b5912c92ed7",
   "date": "2026-12-25"
  },
  "/edo/70/": {
-  "hash": "1a5cd84c86ff4df0",
+  "hash": "13d05a7ab878abe5",
   "date": "2026-12-25"
  },
  "/edo/71/": {
-  "hash": "3031b726b4b7565d",
+  "hash": "cf5e69de14c12c97",
   "date": "2026-12-25"
  },
  "/edo/72/": {
-  "hash": "117015707e7f9ffe",
+  "hash": "9d91222b32a7888d",
   "date": "2026-12-25"
  },
  "/edo/72/miracle-10/": {
-  "hash": "ca30ddad21cca625",
+  "hash": "5d546d5071d8704c",
   "date": "2026-12-25"
  },
  "/edo/72/miracle-11/": {
-  "hash": "9fb103de50e6e842",
+  "hash": "b0ed9e7b1fc0287a",
   "date": "2026-12-25"
  },
  "/edo/8/": {
-  "hash": "07db14592c697fc3",
+  "hash": "a278e15e304341a6",
   "date": "2026-12-25"
  },
  "/edo/9/": {
-  "hash": "cbd986ca2301d1c1",
+  "hash": "0271d497eb4a3181",
   "date": "2026-12-25"
  },
  "/historical/": {
-  "hash": "f7c27f341f839ddb",
+  "hash": "bf2be3c155240709",
   "date": "2026-12-25"
  },
  "/historical/fifth-comma-meantone/": {
-  "hash": "0603318a8e045bce",
+  "hash": "35aa69fd2c71dcad",
   "date": "2026-12-25"
  },
  "/historical/kirnberger-2/": {
-  "hash": "8545f72df680baa7",
+  "hash": "4fa2244b3ab7eeca",
   "date": "2026-12-25"
  },
  "/historical/kirnberger-3/": {
-  "hash": "d73f31f87943d36c",
+  "hash": "956d8014a988fecb",
   "date": "2026-12-25"
  },
  "/historical/pythagorean/": {
-  "hash": "1931f37d025f60de",
+  "hash": "7420929d5b66fb4f",
   "date": "2026-12-25"
  },
  "/historical/quarter-comma-meantone/": {
-  "hash": "9d03ed9d1e2021dc",
+  "hash": "9d7a0791ae39543d",
   "date": "2026-12-25"
  },
  "/historical/ramos/": {
-  "hash": "8e0d0bf37aed8033",
+  "hash": "5a595a40313479fc",
   "date": "2026-12-25"
  },
  "/historical/sixth-comma-meantone/": {
-  "hash": "cc1fb287fe6b6efe",
+  "hash": "a5eab085d60fa296",
   "date": "2026-12-25"
  },
  "/historical/third-comma-meantone/": {
-  "hash": "5f2f8c0f7cbc4b80",
+  "hash": "ee25ba4a6395a9d8",
   "date": "2026-12-25"
  },
  "/historical/two-sevenths-comma-meantone/": {
-  "hash": "00e1a1188a3d7a29",
+  "hash": "b8545d4c3ad744fc",
   "date": "2026-12-25"
  },
  "/historical/vallotti/": {
-  "hash": "4139c833521f0d69",
+  "hash": "546393d58ed834fa",
   "date": "2026-12-25"
  },
  "/historical/werckmeister-3/": {
-  "hash": "2f55a8878fa292d0",
+  "hash": "9ddb22d8afb5c1c5",
   "date": "2026-12-25"
  },
  "/historical/werckmeister-4/": {
-  "hash": "af85075249e7de63",
+  "hash": "5a3621ddae3d0e51",
   "date": "2026-12-25"
  },
  "/historical/young/": {
-  "hash": "8e2b8f6e5c4b986c",
+  "hash": "380114630cde51fa",
   "date": "2026-12-25"
  },
  "/just-intonation/": {
-  "hash": "59dceda7291c4846",
+  "hash": "a2276769dc6735b7",
   "date": "2026-12-25"
  },
  "/just-intonation/harmonic-series-8-16/": {
-  "hash": "45024bf96f94f243",
+  "hash": "f3137bf8d9472229",
   "date": "2026-12-25"
  },
  "/just-intonation/ji-5-limit-12/": {
-  "hash": "99ce13243088f817",
+  "hash": "17fb9a9de6086f21",
   "date": "2026-12-25"
  },
  "/just-intonation/ji-7-limit-12/": {
-  "hash": "e274dbe81a920246",
+  "hash": "1df3048fec13dbda",
   "date": "2026-12-25"
  },
  "/just-intonation/partch-43/": {
-  "hash": "fe6f4dbb53bd3661",
+  "hash": "bbcee8bc964ff10d",
   "date": "2026-12-25"
  },
  "/just-intonation/ptolemy-intense-diatonic/": {
-  "hash": "1fc11d762741c57b",
+  "hash": "4d95163832b89330",
   "date": "2026-12-25"
  },
  "/keyboard/": {
-  "hash": "0eec711c06387e04",
+  "hash": "da6e9c73d75f7c6c",
   "date": "2026-12-25"
  },
  "/learn/": {
@@ -976,47 +976,47 @@
   "date": "2026-12-21"
  },
  "/learn/cents/": {
-  "hash": "1185134b86d621f8",
+  "hash": "2aeab803dc65cd65",
   "date": "2026-12-25"
  },
  "/learn/comma/": {
-  "hash": "16c6a88f330da1bb",
+  "hash": "915dcf456e469e4d",
   "date": "2026-12-25"
  },
  "/learn/edo/": {
-  "hash": "7cdddec78a49d133",
+  "hash": "77be959ea03c06ef",
   "date": "2026-12-25"
  },
  "/learn/generator/": {
-  "hash": "fccf2bc9a42b4f83",
+  "hash": "0bc42ab7d4526997",
   "date": "2026-12-25"
  },
  "/learn/just-intonation/": {
-  "hash": "46686c7ea2cbe2b5",
+  "hash": "e11457023fc9f324",
   "date": "2026-12-25"
  },
  "/learn/mos-scale/": {
-  "hash": "8dae27b432a9597a",
+  "hash": "b0503ea1a7e8935d",
   "date": "2026-12-25"
  },
  "/learn/neutral-third/": {
-  "hash": "fdf7ad104523ee06",
+  "hash": "7d2c3766d4c5d9c4",
   "date": "2026-12-25"
  },
  "/learn/reading-the-keyboard/": {
-  "hash": "cd29efacb0589e21",
+  "hash": "fa1afd6665869d74",
   "date": "2026-12-25"
  },
  "/learn/seventh-harmonic/": {
-  "hash": "348f4d2facd2c592",
+  "hash": "4ebd2b0a77c819e2",
   "date": "2026-12-25"
  },
  "/learn/temperament/": {
-  "hash": "e427ba045eb30bbd",
+  "hash": "db2c6a64ddabef6e",
   "date": "2026-12-25"
  },
  "/learn/wolf-interval/": {
-  "hash": "3e64754646244e65",
+  "hash": "7c8ce2e971257392",
   "date": "2026-12-25"
  },
  "/scales/": {
@@ -1032,99 +1032,99 @@
   "date": "2026-12-21"
  },
  "/world/": {
-  "hash": "3022fd6ee63400f4",
+  "hash": "023a9683d8daf03e",
   "date": "2026-12-25"
  },
  "/world/chinese-pentatonic/": {
-  "hash": "e5eef84079efafaa",
+  "hash": "7c9d1856cd179094",
   "date": "2026-12-25"
  },
  "/world/dastgah-chahargah/": {
-  "hash": "bb69736f234b23f8",
+  "hash": "99bb8fb482ade663",
   "date": "2026-12-25"
  },
  "/world/dastgah-homayun/": {
-  "hash": "cd9eaf52cb8e6338",
+  "hash": "5111aa9abf9ec128",
   "date": "2026-12-25"
  },
  "/world/dastgah-segah/": {
-  "hash": "b3499941ff43ec7b",
+  "hash": "bdd04be7d030d066",
   "date": "2026-12-25"
  },
  "/world/dastgah-shur/": {
-  "hash": "5987790ec65ddb92",
+  "hash": "b613a4ecc359dde3",
   "date": "2026-12-25"
  },
  "/world/maqam-ajam/": {
-  "hash": "238fd08ce8cb5ec2",
+  "hash": "eb55bc30e50eff48",
   "date": "2026-12-25"
  },
  "/world/maqam-athar-kurd/": {
-  "hash": "db0989042c0270d4",
+  "hash": "9d102414414ad329",
   "date": "2026-12-25"
  },
  "/world/maqam-bayati/": {
-  "hash": "a864f9bf86786fbb",
+  "hash": "a4b46e683cabc3c5",
   "date": "2026-12-25"
  },
  "/world/maqam-hijaz/": {
-  "hash": "5ee0825eace4ac98",
+  "hash": "fadf60e31a35cbcc",
   "date": "2026-12-25"
  },
  "/world/maqam-hijazkar/": {
-  "hash": "e86e771bcb5f093b",
+  "hash": "b9caca3da81ae177",
   "date": "2026-12-25"
  },
  "/world/maqam-huzam/": {
-  "hash": "5dc45f485277c587",
+  "hash": "5c745acbdc8107a2",
   "date": "2026-12-25"
  },
  "/world/maqam-jiharkah/": {
-  "hash": "59f9c3830e08d450",
+  "hash": "f0eeccbf1ac666d2",
   "date": "2026-12-25"
  },
  "/world/maqam-kurd/": {
-  "hash": "486ab654d5221b21",
+  "hash": "37ef51b4fa5bfc61",
   "date": "2026-12-25"
  },
  "/world/maqam-nahawand/": {
-  "hash": "f29c7ee08cbaf664",
+  "hash": "cce67df18d8d1f5b",
   "date": "2026-12-25"
  },
  "/world/maqam-nawa-athar/": {
-  "hash": "cf2ef5ab4a1d9d4b",
+  "hash": "9c32da69fbdf2233",
   "date": "2026-12-25"
  },
  "/world/maqam-nikriz/": {
-  "hash": "7c9af92985e6a3c9",
+  "hash": "caca323d7b49c53d",
   "date": "2026-12-25"
  },
  "/world/maqam-rast/": {
-  "hash": "4c7e7caadb6473ab",
+  "hash": "9fae18baba1c3202",
   "date": "2026-12-25"
  },
  "/world/maqam-saba/": {
-  "hash": "769de3cd08996cc8",
+  "hash": "9f43daf75291a53e",
   "date": "2026-12-25"
  },
  "/world/maqam-sikah/": {
-  "hash": "eebd9d7d775ce5c3",
+  "hash": "6bfa0e3d9f1237e6",
   "date": "2026-12-25"
  },
  "/world/maqam-suznak/": {
-  "hash": "2be5c506bb834aff",
+  "hash": "c159ae54b05d68ff",
   "date": "2026-12-25"
  },
  "/world/pelog/": {
-  "hash": "42cacbf95f681e90",
+  "hash": "61f1b86d6d5e3e71",
   "date": "2026-12-25"
  },
  "/world/shruti-22/": {
-  "hash": "1210c3ee0fac4121",
+  "hash": "66a56aa3c29179d8",
   "date": "2026-12-25"
  },
  "/world/slendro/": {
-  "hash": "be8fb9a6f3c2c3f6",
+  "hash": "588fd60573a4c4d1",
   "date": "2026-12-25"
  }
 }
