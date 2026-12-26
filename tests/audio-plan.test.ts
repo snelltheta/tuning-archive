@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { plan, scaleNoteMs, envAt, type Planned } from '../src/components/client/audio';
+import { plan, scaleNoteMs, envAt, takeTurns, type Planned } from '../src/components/client/audio';
 
 describe('audio plan', () => {
   it('lays a scale out note after note, each held 90% of its slot', () => {
@@ -29,5 +29,33 @@ describe('envelope level', () => {
     expect(r.relFrom).toBeLessThan(0.12);
     expect(envAt(r, 1.042)).toBeCloseTo(r.relFrom / 2, 6);
     expect(envAt(r, 1.1)).toBe(0);
+  });
+});
+
+describe('sharing a run out between voices', () => {
+  const scale = (n: number) => {
+    const out: Planned[] = [];
+    plan(Array.from({ length: n }, (_, i) => 100 + i), 'scale', 'p', 0, out);
+    return out;
+  };
+  it('needs only two voices for a scale of any length', () => {
+    for (const n of [5, 12, 31, 72, 145]) expect(takeTurns(scale(n)).length, `${n} notes`).toBe(2);
+  });
+  it('keeps every note, at its own time and pitch', () => {
+    const notes = scale(145);
+    const got = takeTurns(notes).flat().sort((a, b) => a.on - b.on);
+    expect(got.map((n) => [n.key, n.freq, n.on, n.off])).toEqual(notes.map((n) => [n.key, n.freq, n.on, n.off]));
+  });
+  it('never starts a note on a voice still fading, and fades by 15 ms into the next note', () => {
+    const notes = scale(145);
+    for (const line of takeTurns(notes)) line.slice(1).forEach((n, i) => expect(n.on).toBeGreaterThanOrEqual(line[i].off + line[i].release));
+    const all = takeTurns(notes).flat().sort((a, b) => a.on - b.on);
+    all.slice(1).forEach((n, i) => expect(all[i].off + all[i].release).toBeLessThanOrEqual(n.on + 15.001));
+  });
+  it('gives each note of a chord its own voice, and a second chord after it the same ones', () => {
+    const out: Planned[] = [];
+    plan([100, 200, 300], 'chord', 'a', 0, out);
+    plan([101, 201, 301], 'chord', 'b', 2200, out);
+    expect(takeTurns(out).map((l) => l.length)).toEqual([2, 2, 2]);
   });
 });

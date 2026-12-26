@@ -320,3 +320,13 @@ Choices made where the build spec was silent or left an option open. One line ea
 - **Rows:** the grid has the rows it needs to show every step from the root to its octave: the usual 5 (7 on the Keyboard page) where that's enough, else the fewest that work, up to 9. 65, 67, 69 and 70 EDO would need 10 or more, so they use the one-step layout too.
 - **Never more columns,** so on an upright phone the keys keep their width and the keyboard gets a little taller instead. On a sideways phone outside full screen, where height is short, the tallest grids have smaller keys (72 EDO 28 px, 53 EDO 22 px, against 39 px on 31 EDO); full screen makes them 54 and 42 px.
 - **Typing keys** play four rows starting no more than two below the root's. On the biggest EDOs an octave is more rows than that, so some notes in the upper part can only be played by touch, mouse or MIDI, even after moving an octave.
+
+## Long scales clicked out on a phone
+
+- **Steve heard the audio click out when playing scales, only on long ones** (Android phone).
+- **Likely cause: too much work for the audio engine.** Since scales went onto the audio clock all at once, each note had its own oscillators, filter and gain, all made when Play was pressed. The browser processes every one until its note is over. 72 EDO up and down made 726 parts, 12 EDO 126. Measured by rendering the page's own Play, the first half second of 72 EDO took 7.4% of real time on a fast computer, against 1.4% for 12 EDO. A phone is several times slower and shares its processor with the page, so it can run out of time and leave holes in the sound.
+- **Not reproduced:** the test computer is fast enough that neither version dropped out. The waves themselves had no clicks, gaps or overload before or after, so the load is what fits "only long ones".
+- **Fix: a scale's notes take turns on two voices** (`takeTurns` in `src/components/client/audio.ts`), whatever its length. A voice changes pitch only once its last note has faded to nothing. Chords have one voice per note. Any scale is now 12 parts and about 0.8% of real time from start to end. The notes' timing, pitch, level and fades are the same.
+- **Pressing Play also takes less time,** so a slow phone is less likely to start the first notes late: at a sixth of the computer's speed, 72 EDO took 52 to 65 ms before, against a 60 ms head start.
+- **Stop fades the whole run through one gain** and leaves the voices alone until they're silent. Rewriting a sounding voice's schedule sometimes makes the browser put out one wrong sample, a faint tick: 8 in 440 stops before, none in 440 now.
+- **Keys played by hand are unchanged.** They still use one voice each and still end by rewriting their own fade.

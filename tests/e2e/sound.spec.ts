@@ -188,22 +188,91 @@ test('pitch circle: a played key lights its dot, the view switches, and tapping 
   await expect.poll(() => page.evaluate(() => (window as any).__notes.filter((n: any) => n.on).map((n: any) => n.freq).at(-1))).toBeCloseTo(freq, 1);
 });
 
-test('Play puts every note on the audio clock up front, evenly spaced, so a busy page cannot leave gaps', async ({ page }) => {
-  await page.goto('/keyboard/');
-  const n: number = await page.evaluate(() => JSON.parse((document.querySelector('tuning-player') as HTMLElement).dataset.notes!).length);
-  // Press Play, read the planned notes at once, then stall the page for half a second as a
-  // slow phone might: the notes are already on the audio clock, so the run carries on.
-  const starts: number[] = await page.evaluate(() => {
-    (document.querySelector('tuning-player button[data-play]') as HTMLButtonElement).click();
-    const s = (window as any).__taSynth.voices.map((v: any) => v.started);
-    const end = performance.now() + 500;
-    while (performance.now() < end);
-    return s;
+for (const path of ['/keyboard/', '/edo/72/']) {
+  test(`Play puts every note on the audio clock up front, evenly spaced, on just two voices: ${path}`, async ({ page }) => {
+    await page.goto(path);
+    await page.waitForFunction(() => customElements.get('tuning-player'));
+    const want: number[] = await page.evaluate(() => JSON.parse((document.querySelector('tuning-player') as HTMLElement).dataset.notes!));
+    // Press Play and note what goes on the clock before the page does anything else: a page
+    // that then stalls, as on a slow phone, can't delay it.
+    const got = await page.evaluate(() => {
+      const oscs: OscillatorNode[] = [];
+      const set: { p: AudioParam; v: number; t: number }[] = [];
+      const make = BaseAudioContext.prototype.createOscillator;
+      BaseAudioContext.prototype.createOscillator = function () {
+        const o = make.call(this);
+        oscs.push(o);
+        return o;
+      };
+      const at = AudioParam.prototype.setValueAtTime;
+      AudioParam.prototype.setValueAtTime = function (v, t) {
+        set.push({ p: this, v, t });
+        return at.call(this, v, t);
+      };
+      (document.querySelector('tuning-player button[data-play]') as HTMLButtonElement).click();
+      const pitch = new Set(oscs.filter((o) => o.type === 'triangle').map((o) => o.frequency));
+      return { oscs: oscs.length, notes: set.filter((x) => pitch.has(x.p)).sort((a, b) => a.t - b.t) };
+    });
+    // Two oscillators to a voice. A voice per note overloaded phones on long scales.
+    expect(got.oscs).toBe(4);
+    const n = 2 * want.length - 1; // up and back down
+    expect(got.notes.length).toBe(n);
+    const step = Math.max(80, Math.min(300, 6000 / n)) / 1000;
+    got.notes.forEach((x, i) => {
+      expect(Math.abs(x.v - want[Math.min(i, n - 1 - i)])).toBeLessThan(0.01);
+      if (i) expect(x.t - got.notes[i - 1].t).toBeCloseTo(step, 4);
+    });
   });
-  expect(starts.length).toBe(2 * n - 1);
-  const step = Math.max(80, Math.min(300, 6000 / (2 * n - 1))) / 1000;
-  for (let i = 1; i < starts.length; i++) expect(starts[i] - starts[i - 1]).toBeCloseTo(step, 4);
-});
+}
+
+for (const path of ['/edo/72/', '/edo/31/', '/world/maqam-hijaz/']) {
+  test(`the sound of Play, Stop and Play again has no clicks, gaps or overload: ${path}`, async ({ page }) => {
+    // Render what the page plays into samples, pausing the audio clock to press the button.
+    await page.addInitScript(() => {
+      (window as any).AudioContext = function () {
+        const c = new OfflineAudioContext(1, 48000 * 14, 48000);
+        c.resume = () => Promise.resolve();
+        return ((window as any).__ctx = c);
+      };
+    });
+    await page.goto(path);
+    await page.waitForFunction(() => customElements.get('tuning-player'));
+    const r = await page.evaluate(async () => {
+      const press = () => (document.querySelector('tuning-player [data-play]') as HTMLButtonElement).click();
+      press();
+      const c: OfflineAudioContext = (window as any).__ctx;
+      const at = (t: number, f: () => void | Promise<unknown>) =>
+        c.suspend(t).then(async () => {
+          await f();
+          await OfflineAudioContext.prototype.resume.call(c);
+        });
+      const settle = () => new Promise((r) => setTimeout(r, 400)); // the page's own clearing up after Stop
+      at(0.513, () => (press(), press())); // Stop, and Play again at once
+      at(0.7, settle);
+      at(1.137, press); // Stop
+      at(1.3, settle);
+      at(1.5, press); // Play to the end
+      const d = (await c.startRendering()).getChannelData(0);
+      let end = d.length - 1;
+      while (end && Math.abs(d[end]) < 1e-4) end--;
+      let peak = 0, bend = 0, quiet = 0, run = 0, stopped = 0;
+      for (let i = 2; i <= end; i++) {
+        peak = Math.max(peak, Math.abs(d[i]));
+        bend = Math.max(bend, Math.abs(d[i] - 2 * d[i - 1] + d[i - 2])); // a click is a sudden bend in the wave
+        run = Math.abs(d[i]) < 1e-3 ? run + 1 : 0;
+        if (i > 1.6 * 48000) quiet = Math.max(quiet, run);
+        if (i > 1.25 * 48000 && i < 1.5 * 48000) stopped = Math.max(stopped, Math.abs(d[i]));
+      }
+      return { peak, bend, quietMs: quiet / 48, stopped, seconds: end / 48000 };
+    });
+    expect(r.seconds).toBeGreaterThan(5); // it really played
+    expect(r.peak).toBeGreaterThan(0.05);
+    expect(r.peak).toBeLessThan(0.5);
+    expect(r.bend).toBeLessThan(0.006); // the notes' own waves reach 0.003
+    expect(r.quietMs).toBeLessThan(30);
+    expect(r.stopped).toBeLessThan(1e-4); // silent after Stop
+  });
+}
 
 for (const path of ['/edo/31/', '/edo/31/major/', '/keyboard/', '/', '/edo/', '/historical/', '/historical/werckmeister-3/']) {
   test(`Play lights each note on the keyboard as it sounds: ${path}`, async ({ page }) => {
