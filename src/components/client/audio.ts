@@ -268,9 +268,10 @@ class Synth {
     // together must get equal delays so their events fire in order.
     const now = ctx.currentTime;
     const base = now + buffer(ctx) + LOOKAHEAD;
-    // The lights wait for the sound to get through the buffer and out of the speaker.
-    const delay = Math.min(0.5, Math.max(buffer(ctx), ctx.outputLatency || 0));
-    const ms = (t: number) => Math.max(0, (t - now + delay) * 1000);
+    // The lights wait for the sound to get through the buffer, and no longer: the browser's own
+    // figure for the whole way to the speaker (outputLatency) can't be relied on, and following it
+    // put the lights half a second late on a phone.
+    const ms = (t: number) => Math.max(0, (t - now + buffer(ctx)) * 1000);
     const out = ctx.createGain();
     out.connect(this.runMaster!);
     const run: Run = { out, oscs: [], from: base };

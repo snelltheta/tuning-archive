@@ -1226,3 +1226,33 @@ test('Play has its own roomy audio buffer, keys played by hand keep the quick on
   await pointer(page, 'pointerup', 1, 0);
   expect(await page.evaluate(() => (window as any).__hints)).toEqual([0.04, 'default']);
 });
+
+for (const says of [0, 0.2, 1.2]) {
+  test(`the first light comes with the first note, even if the browser says sound takes ${says} s to come out`, async ({ page }) => {
+    await page.addInitScript((says) => {
+      Object.defineProperty(AudioContext.prototype, 'outputLatency', { get: () => says });
+      const start = OscillatorNode.prototype.start;
+      OscillatorNode.prototype.start = function (t = 0) {
+        // When this note is due, on the page's clock.
+        ((window as any).__due ??= []).push(performance.now() + (t - this.context.currentTime) * 1000);
+        return start.call(this, t);
+      };
+    }, says);
+    await page.goto('/edo/72/');
+    await page.waitForFunction(() => document.querySelector('tuning-keyboard .kb-hit') && customElements.get('tuning-player'));
+    const play = page.locator('tuning-player [data-play]');
+    await play.click(); // the first Play on a page also starts the audio engine
+    await page.waitForTimeout(600);
+    await play.click();
+    await page.waitForTimeout(300);
+    const late = await page.evaluate(async () => {
+      const w = window as any;
+      w.__due = [];
+      const lit = new Promise<number>((r) => window.addEventListener('ta-note', () => r(performance.now()), { once: true }));
+      (document.querySelector('tuning-player [data-play]') as HTMLButtonElement).click();
+      return (await lit) - Math.min(...w.__due);
+    });
+    expect(late).toBeGreaterThan(-60);
+    expect(late).toBeLessThan(150);
+  });
+}
