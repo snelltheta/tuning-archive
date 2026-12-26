@@ -1,6 +1,7 @@
 // One function draws every keyboard, at build time and in the keyboard tool's picker.
 import { shortNoteName } from './note-names';
 import { hexKeyboard, pianoKeyboard, stepKeyboard } from '../music/keyboard';
+import { hexRows, HEX_GRIDS } from '../music/edo';
 
 export interface KeyboardTuning {
   id: string;
@@ -25,10 +26,11 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 
 export function keyboardSvg(t: KeyboardTuning, opts: { lit?: number[]; ring?: number[]; large?: boolean; label?: string } = {}): { svg: string; shape: string } {
   const N = t.size;
-  const large = !!opts.large;
+  const usual = opts.large ? HEX_GRIDS.large : HEX_GRIDS.page;
+  const grid = (t.keyboard.type === 'hex' && hexRows(t.keyboard, N, usual)) || usual;
   const geo =
     t.keyboard.type === 'hex'
-      ? hexKeyboard(t.keyboard, large ? 16 : 12, large ? 4 : 3, large ? 2 : 1)
+      ? hexKeyboard(t.keyboard, grid)
       : t.keyboard.type === 'piano'
         ? pianoKeyboard(2)
         : stepKeyboard(N);
@@ -42,16 +44,19 @@ export function keyboardSvg(t: KeyboardTuning, opts: { lit?: number[]; ring?: nu
   // t the typing row (0 numbers, 1 QWERTY, 2 ASDF, 3 ZXCV) and u its place along the row in
   // key widths, each row half a key left of the one below (Z is 0, A -0.5, Q -1, 1 -1.5).
   const HEX_W = Math.sqrt(3) * 20;
-  const rootRow = large ? 4 : 3;
+  const rootRow = grid.above;
   const root = geo.keys.find((k) => k.step === 0 && k.row === rootRow) ?? geo.keys[0];
+  // The hex row the Z row plays: the bottom one, but never more than two below the root's, so
+  // the typing keys start near the root and go up from there.
+  const zRow = Math.min(maxRow, rootRow + 2);
   const half = (u: number) => String(Math.round(u * 2) / 2);
   const typing = (k: (typeof keys)[number]): string[] => {
     if (geo.shape === 'hex') {
-      // The bottom four rows of hexes are the four typing rows, root on the first letter key
-      // of its row; neighbouring typing keys are neighbouring hexes.
-      const t = 3 - (maxRow - k.row);
-      const t0 = 3 - (maxRow - root.row);
-      if (t < 0) return [];
+      // Four rows of hexes are the four typing rows, root on the first letter key of its row;
+      // neighbouring typing keys are neighbouring hexes.
+      const t = 3 - (zRow - k.row);
+      const t0 = 3 - (zRow - root.row);
+      if (t < 0 || t > 3) return [];
       return [`${t}:${half((k.x - root.x) / HEX_W + (t0 - 3) / 2)}`];
     }
     if (geo.shape === 'piano') {

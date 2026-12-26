@@ -289,7 +289,7 @@ Choices made where the build spec was silent or left an option open. One line ea
 - **← and → move the typing keys down and up an octave,** on every keyboard type. The − and + buttons beside "Show typing keys" do the same and show where you are ("Octave +1"). Like "Show typing keys", they appear only where there's a mouse.
 - **Arrow keys** don't clash with any note key and have an obvious direction. Shift+arrow, and arrows while typing in a box, are left alone.
 - **How a move works:** each typing key plays the key with the same note one octave (the tuning's own number of steps) up or down, the nearest such key on screen to where it was. Letters move with it. A typing key with nothing to land on stays silent.
-- **Limit:** a move is allowed while at least half the notes the typing keys play would still be on screen; at the end the button greys out. The on-screen keyboards cover two or three octaves, so there's usually one move each way.
+- **Limit:** a move is allowed while at least half the notes the typing keys play would still be on screen, or when it reaches notes they don't reach at home; at the end the button greys out. (The second part came later: with the first alone, 33 tunings, mostly big EDOs, had no move at all.) The on-screen keyboards cover two or three octaves, so there's usually one move each way.
 - **A note held during a move** lets go of the key it pressed, not the new one, so nothing gets stuck.
 - **A new tuning** starts back at octave 0.
 - Every tuning on the site repeats at the octave. If one with another repeat is added, the move follows its period, as the steps already do.
@@ -311,3 +311,12 @@ Choices made where the build spec was silent or left an option open. One line ea
 - **A held key keeps its finger or mouse until it's a few pixels past the edge** (12% of the key, 4 px at most). A finger trembling right on the line between two keys used to flutter between them, on the piano too. Now the note changes once.
 - **Found on the way: Chrome on Android gave touches at the very top edge of the keys to the button above** ("Full screen", "MIDI keyboard"), because it looks for the nearest tappable thing and didn't count the keys as one. An empty click listener on the keyboard settles it.
 - **Tests** (`tests/e2e/edges.spec.ts`): all three keyboard types, in and out of full screen, with a mouse and with a finger on an upright and a sideways phone.
+
+## Every note of every EDO has a key
+
+- **Steve reported that the highlighted keys on 72 EDO made no sense and didn't show up correctly.** The hexagon grid moves by a semitone to the right and a whole tone up-right, both built from the EDO's fifth. In 72 those are 6 and 12 steps, so the grid only ever reached every sixth note: 12 of 72, each drawn several times. During Play only one note in six lit a key, and the outlined Cs repeated in five places.
+- **Which EDOs:** the moves shared a factor in 24, 34, 36, 38, 44, 48, 51, 52, 54, 57, 58, 60, 62, 66, 68 and 72. On other EDOs from 20 up, the moves reach every note but the grid on tuning pages stopped short of a few between the root and its octave.
+- **Rule now:** if the moves can't reach every note, right is one step and up-right stays a whole tone. On 72 EDO each row runs note by note, each row up is about a whole tone higher, and there are two outlined Cs, an octave apart. EDOs whose moves work keep the layout in the spec, 31 and 53 included.
+- **Rows:** the grid has the rows it needs to show every step from the root to its octave: the usual 5 (7 on the Keyboard page) where that's enough, else the fewest that work, up to 9. 65, 67, 69 and 70 EDO would need 10 or more, so they use the one-step layout too.
+- **Never more columns,** so on an upright phone the keys keep their width and the keyboard gets a little taller instead. On a sideways phone outside full screen, where height is short, the tallest grids have smaller keys (72 EDO 28 px, 53 EDO 22 px, against 39 px on 31 EDO); full screen makes them 54 and 42 px.
+- **Typing keys** play four rows starting no more than two below the root's. On the biggest EDOs an octave is more rows than that, so some notes in the upper part can only be played by touch, mouse or MIDI, even after moving an octave.

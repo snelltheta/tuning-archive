@@ -1,5 +1,5 @@
 // Keyboard geometry, computed at build time so keyboards render with scripts off.
-import { hexStep, type HexLayout } from './edo';
+import { hexCells, hexStep, HEX_GRIDS, type HexGrid, type HexLayout } from './edo';
 
 export interface Key {
   step: number;
@@ -25,19 +25,17 @@ const SQ3 = Math.sqrt(3);
 
 /**
  * Pointy-top hexes in axial coordinates (q, r); r grows downward, so (1, -1) is up-right.
- * Step 0 sits in the second row from the bottom, one column in from the left.
+ * Step 0 sits one column in from the left, with `above` rows over it and `below` under it.
  */
-export function hexKeyboard(layout: Pick<HexLayout, 'right' | 'upLeft'>, cols = 12, rowsAbove = 3, rowsBelow = 1, R = 20): KeyboardGeometry {
-  const keys: Key[] = [];
-  for (let r = -rowsAbove; r <= rowsBelow; r++) {
-    const qMin = Math.ceil(-1 - r / 2);
-    const qMax = Math.floor(cols - 1 - r / 2);
-    for (let q = qMin; q <= qMax; q++) {
-      const x = SQ3 * R * (q + r / 2);
-      const y = 1.5 * R * r;
-      keys.push({ step: hexStep(layout as HexLayout, q, r), x, y, points: '', col: q - qMin, row: r + rowsAbove });
-    }
-  }
+export function hexKeyboard(layout: Pick<HexLayout, 'right' | 'upLeft'>, grid: HexGrid = HEX_GRIDS.page, R = 20): KeyboardGeometry {
+  const keys: Key[] = hexCells(grid).map(({ q, r, first }) => ({
+    step: hexStep(layout, q, r),
+    x: SQ3 * R * (q + r / 2),
+    y: 1.5 * R * r,
+    points: '',
+    col: q - first,
+    row: r + grid.above,
+  }));
   const minX = Math.min(...keys.map((k) => k.x)) - (SQ3 * R) / 2;
   const minY = Math.min(...keys.map((k) => k.y)) - R;
   const maxX = Math.max(...keys.map((k) => k.x)) + (SQ3 * R) / 2;

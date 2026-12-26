@@ -1,6 +1,6 @@
 # Quality report
 
-Built 2026-12-25. 282 pages checked: 0 indexed, 282 marked noindex and left out of the sitemap.
+Built 2026-12-26. 282 pages checked: 0 indexed, 282 marked noindex and left out of the sitemap.
 
 ## Failures by gate
 

@@ -398,10 +398,16 @@ class TuningKeyboard extends HTMLElement {
     return m;
   }
 
-  /** A move is allowed while at least half the typing keys' notes would still land on a key. */
+  /** A move is allowed while at least half the typing keys' notes would still land on a key, or
+   *  when a few land and some are notes the typing keys don't reach at home. (On big EDOs an
+   *  octave is most of the keyboard, so fewer than half can land.) */
   private canShift(shift: number): boolean {
-    const home = new Set(this.targets(0).values()).size;
-    return new Set(this.targets(shift).values()).size >= Math.ceil(home / 2);
+    const home = new Set(this.targets(0).values());
+    const there = new Set(this.targets(shift).values());
+    if (there.size >= Math.ceil(home.size / 2)) return true;
+    const step = (k: Element) => k.getAttribute('data-step');
+    const known = new Set([...home].map(step));
+    return there.size >= 5 && [...there].some((k) => !known.has(step(k)));
   }
 
   /** Move the typing keys up or down an octave (the tuning's period). */

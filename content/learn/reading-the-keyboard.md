@@ -17,6 +17,8 @@ Because the layout is based on whole tones and half steps, a major scale has the
 
 For tunings where that rule doesn't work well, such as 5 and 7 EDO, the grid instead moves one step to the right and about a sixth of an octave up and to the right.
 
+Some bigger EDOs also move one step to the right, because the usual moves would leave notes out. In 72 EDO a whole tone is 12 steps and a semitone is 6, so those moves would only ever reach every sixth note. With single steps to the right, every note has a key, and up and to the right is still a whole tone.
+
 ## Try the shape
 
 Here is a major chord in 31 EDO, then the same chord shape moved up a whole tone.

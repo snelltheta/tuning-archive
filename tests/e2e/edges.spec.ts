@@ -5,7 +5,7 @@ import { instrument } from './helpers';
 
 test.beforeEach(async ({ page }) => instrument(page));
 
-const PAGES = { piano: '/historical/werckmeister-3/', hexagons: '/edo/31/', 'two-row': '/world/maqam-hijaz/' };
+const PAGES = { piano: '/historical/werckmeister-3/', hexagons: '/edo/31/', '72 EDO': '/edo/72/', 'two-row': '/world/maqam-hijaz/' };
 type P = { x: number; y: number };
 
 /** Points just inside every edge of a spread of keys, on screen and with that key on top. */

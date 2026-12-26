@@ -1031,3 +1031,92 @@ test.describe('MIDI keyboard in', () => {
     await expect(box.locator('button')).toHaveAttribute('aria-pressed', 'false');
   });
 });
+
+test.describe('big EDOs: every note has a key', () => {
+  for (const [name, use] of Object.entries({ 'phone upright': { viewport: { width: 412, height: 915 }, hasTouch: true, isMobile: true }, desktop: { viewport: { width: 1280, height: 800 } } }))
+    test.describe(name, () => {
+      test.use(use);
+      test('72 EDO: Play lights one key for each note, all the way up', async ({ page }) => {
+        await page.goto('/edo/72/');
+        await page.evaluate(() => {
+          (window as any).__lit = [];
+          window.addEventListener('ta-note', (e: any) => {
+            if (!e.detail.on) return;
+            const f = e.detail.freq;
+            queueMicrotask(() => {
+              const on = [...document.querySelectorAll('tuning-keyboard .key.sounding')];
+              (window as any).__lit.push(on.filter((k) => Math.abs(Number(k.getAttribute('data-freq')) / f - 1) < 0.0002).map((k) => Number(k.getAttribute('data-step'))));
+            });
+          });
+        });
+        await page.locator('tuning-player [data-play]').click();
+        await expect.poll(() => page.evaluate(() => (window as any).__lit.length), { timeout: 15000 }).toBeGreaterThan(80);
+        await page.locator('tuning-player [data-play]').click();
+        const lit: number[][] = await page.evaluate(() => (window as any).__lit);
+        expect(lit.slice(0, 73)).toEqual([...Array(73).keys()].map((s) => [s])); // steps 0 to 72, each on its own key
+        expect(lit.slice(73, 80)).toEqual([71, 70, 69, 68, 67, 66, 65].map((s) => [s])); // and back down
+        // Keys are no narrower than 31 EDO's, and the keyboard still fits across the screen.
+        const width = () => page.evaluate(() => [document.querySelector('tuning-keyboard .key polygon')!.getBoundingClientRect().width, document.documentElement.scrollWidth - innerWidth]);
+        const [w72, over] = await width();
+        expect(over).toBeLessThanOrEqual(0);
+        if (name === 'phone upright') {
+          await page.goto('/edo/31/');
+          expect(w72).toBeCloseTo((await width())[0], 0);
+        }
+      });
+    });
+
+  test('72 EDO: a MIDI keyboard and the typing keys play the keys drawn', async ({ page }) => {
+    await page.goto('/keyboard/?t=72-edo');
+    await page.waitForFunction(() => document.querySelector('#kb-host tuning-keyboard svg[data-n="72"]'));
+    const stepOf = (f: number) => page.evaluate((f) => Number([...document.querySelectorAll('#kb-host .key')].find((k) => Math.abs(Number(k.getAttribute('data-freq')) / f - 1) < 0.0002)?.getAttribute('data-step') ?? NaN), f);
+    const press = async (code: string) => {
+      await page.evaluate(() => ((window as any).__notes = []));
+      await page.keyboard.press(code);
+      return stepOf(await page.evaluate(() => (window as any).__notes.find((n: any) => n.on)?.freq ?? 0));
+    };
+    // One step to the right along a typing row; from the row below, a whole tone up-right.
+    const root = await page.evaluate(() => document.querySelector('#kb-host .key[data-step="0"] .kb-hint')?.textContent);
+    expect(['Q', 'A', 'Z']).toContain(root);
+    const row = { Q: ['KeyQ', 'KeyW', 'KeyE'], A: ['KeyA', 'KeyS', 'KeyD'], Z: ['KeyZ', 'KeyX', 'KeyC'] }[root as 'Q' | 'A' | 'Z'];
+    expect([await press(row[0]), await press(row[1]), await press(row[2])]).toEqual([0, 1, 2]);
+    // → moves the typing keys up an octave, letters too: the root's key now plays the top C.
+    await page.keyboard.press('ArrowRight');
+    await expect(page.locator('#kb-host [data-oct-label]')).toHaveText('Octave +1');
+    expect(await press(row[0])).toBe(72);
+    await expect.poll(() => page.evaluate(() => document.querySelector('#kb-host .key[data-step="72"] .kb-hint')?.textContent)).toBe(root);
+    await page.keyboard.press('ArrowLeft');
+    expect(await press(row[0])).toBe(0);
+    // MIDI: middle C and the keys after it, one step each, all lit on screen.
+    for (const [note, step] of [[60, 0], [61, 1], [77, 17], [127, 67]]) {
+      const down = await page.evaluate(([note, step]) => {
+        const send = (type: string) => window.dispatchEvent(new CustomEvent('ta-midi', { detail: { type, note } }));
+        send('on');
+        const is = document.querySelector(`#kb-host .key[data-step="${step}"]`)?.classList.contains('down');
+        send('off');
+        return is;
+      }, [note, step]);
+      expect(down, `MIDI ${note}`).toBe(true);
+    }
+  });
+});
+
+test('Keyboard page: the typing keys can move an octave on every tuning drawn with more than one', async ({ page }) => {
+  await page.goto('/keyboard/');
+  await page.waitForFunction(() => document.querySelector('#kb-host .kb-hit'));
+  const ids = await page.evaluate(() => [...document.querySelectorAll('#tuning-pick option')].map((o) => (o as HTMLOptionElement).value));
+  expect(ids.length).toBeGreaterThan(100);
+  const stuck: string[] = [];
+  for (const id of ids) {
+    await page.evaluate(() => document.querySelector('#kb-host tuning-keyboard svg')!.setAttribute('data-old', ''));
+    await page.evaluate((id) => {
+      const s = document.querySelector<HTMLSelectElement>('#tuning-pick')!;
+      s.value = id;
+      s.dispatchEvent(new Event('change', { bubbles: true }));
+    }, id);
+    await page.waitForFunction(() => document.querySelector('#kb-host tuning-keyboard svg:not([data-old]) .kb-hit'));
+    if (await page.evaluate(() => [...document.querySelectorAll('#kb-host [data-oct]')].every((b) => (b as HTMLButtonElement).disabled))) stuck.push(id);
+  }
+  // These two show a single octave, all of it under the typing keys already.
+  expect(stuck.sort()).toEqual(['partch-43', 'shruti-22']);
+});
