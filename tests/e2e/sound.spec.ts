@@ -1189,3 +1189,40 @@ test('Keyboard page: the typing keys can move an octave on every tuning drawn wi
   // These two show a single octave, all of it under the typing keys already.
   expect(stuck.sort()).toEqual(['partch-43', 'shruti-22']);
 });
+
+test('Play has its own roomy audio buffer, keys played by hand keep the quick one, and a scale redraws the keyboard once a note', async ({ page }) => {
+  await page.addInitScript(() => {
+    const A = window.AudioContext;
+    (window as any).__hints = [];
+    (window as any).AudioContext = class extends A {
+      constructor(o?: AudioContextOptions) {
+        super(o);
+        (window as any).__hints.push(o?.latencyHint ?? 'default');
+      }
+    };
+  });
+  await page.goto('/edo/72/');
+  await page.waitForFunction(() => document.querySelector('tuning-keyboard .kb-hit') && customElements.get('tuning-player'));
+  await page.evaluate(() => {
+    // Frames in which a key's look changed.
+    const w = window as any;
+    w.__draws = 0;
+    let due = false;
+    new MutationObserver(() => {
+      if (due) return;
+      due = true;
+      requestAnimationFrame(() => ((due = false), w.__draws++));
+    }).observe(document.querySelector('tuning-keyboard svg')!, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  });
+  await page.locator('tuning-player [data-play]').click();
+  await page.waitForFunction(() => (window as any).__notes.filter((n: any) => n.on).length >= 20);
+  const r = await page.evaluate(() => ({ draws: (window as any).__draws, notes: (window as any).__notes.filter((n: any) => n.on).length }));
+  expect(r.draws).toBeLessThan(r.notes * 1.5);
+  // Nothing on the keys fades: every frame of a fade is another redraw.
+  expect(await page.evaluate(() => getComputedStyle(document.querySelector('tuning-keyboard .key polygon')!).transitionDuration)).toBe('0s');
+  await page.locator('tuning-player [data-play]').click(); // Stop
+  await expect.poll(() => page.evaluate(() => document.querySelectorAll('tuning-keyboard .key.sounding').length)).toBe(0);
+  await pointer(page, 'pointerdown', 1, 0);
+  await pointer(page, 'pointerup', 1, 0);
+  expect(await page.evaluate(() => (window as any).__hints)).toEqual([0.04, 'default']);
+});

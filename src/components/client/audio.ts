@@ -6,6 +6,8 @@
 // a busy page (or a slow phone) used to delay notes and leave gaps of silence.
 // Their notes take turns on a few reusable voices ("lines"), two for any scale. A voice per
 // note put hundreds of parts in the audio engine for a long scale, and phones dropped out.
+// They also have an AudioContext of their own with a bigger buffer. A key pressed by hand must
+// sound at once, so it gets the smallest buffer, which runs dry if the page is busy for 10 ms.
 
 const MAX_VOICES = 10;
 const ATTACK = 0.01;
@@ -52,55 +54,69 @@ export interface Planned {
   off: number;
 }
 
-/** How far ahead of now a played run starts, in seconds, so the first notes are not late. */
+/** How far ahead of now a played run starts, in seconds, so the first notes are not late. The
+ *  audio thread fills a whole buffer at a time, so the buffer's length goes on top. */
 const LOOKAHEAD = 0.06;
-/** How far ahead of now the fade starts when a run is stopped, in seconds. */
+/** How far ahead of now the fade starts when a run is stopped, on top of the buffer. */
 const STOP_AHEAD = 0.02;
+/** The buffer asked for when playing scales and chords, in seconds. */
+const PLAY_BUFFER = 0.04;
 
 class Synth {
   ctx: AudioContext | null = null;
   private master: GainNode | null = null;
+  /** The same again for played runs, with a bigger buffer. */
+  private runCtx: AudioContext | null = null;
+  private runMaster: GainNode | null = null;
   /** Notes sounding now: live ones, and the run's current ones. */
   private voices: Voice[] = [];
   private playing: Run | null = null;
   private volume = 0.8;
   private timers: number[] = [];
 
-  /** Create the AudioContext. Call only from a user gesture. */
+  /** Create the AudioContext for keys played by hand. Call only from a user gesture. */
   ensure(): AudioContext {
-    if (!this.ctx) {
-      // iPhone: play through the ring/silent switch where the API exists.
-      const nav = navigator as Navigator & { audioSession?: { type: string } };
-      if (nav.audioSession) {
-        try {
-          nav.audioSession.type = 'playback';
-        } catch {
-          /* ignore */
-        }
-      }
-      const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-      this.ctx = new AC();
-      this.master = this.ctx.createGain();
-      this.master.gain.value = this.volume;
-      // A limiter after the volume: ten notes held at once can add up past full scale, which
-      // would clip. Below about -3 dB it does nothing, so normal playing sounds the same.
-      const limit = this.ctx.createDynamicsCompressor();
-      limit.threshold.value = -3;
-      limit.knee.value = 0;
-      limit.ratio.value = 20;
-      limit.attack.value = 0.002;
-      limit.release.value = 0.1;
-      this.master.connect(limit).connect(this.ctx.destination);
-    }
-    // Safari reports 'interrupted' after a phone call or another app took the sound.
-    const state = this.ctx.state as string;
-    if (state === 'suspended' || state === 'interrupted') void this.ctx.resume();
+    if (!this.ctx) [this.ctx, this.master] = this.open();
+    wake(this.ctx);
     return this.ctx;
+  }
+
+  private ensureRun(): AudioContext {
+    if (!this.runCtx) [this.runCtx, this.runMaster] = this.open({ latencyHint: PLAY_BUFFER });
+    wake(this.runCtx);
+    return this.runCtx;
+  }
+
+  private open(options?: AudioContextOptions): [AudioContext, GainNode] {
+    // iPhone: play through the ring/silent switch where the API exists.
+    const nav = navigator as Navigator & { audioSession?: { type: string } };
+    if (nav.audioSession) {
+      try {
+        nav.audioSession.type = 'playback';
+      } catch {
+        /* ignore */
+      }
+    }
+    const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    const ctx = new AC(options);
+    const master = ctx.createGain();
+    master.gain.value = this.volume;
+    // A limiter after the volume: ten notes held at once can add up past full scale, which
+    // would clip. Below about -3 dB it does nothing, so normal playing sounds the same.
+    const limit = ctx.createDynamicsCompressor();
+    limit.threshold.value = -3;
+    limit.knee.value = 0;
+    limit.ratio.value = 20;
+    limit.attack.value = 0.002;
+    limit.release.value = 0.1;
+    master.connect(limit).connect(ctx.destination);
+    return [ctx, master];
   }
 
   setVolume(v: number) {
     this.volume = v;
     if (this.master && this.ctx) this.master.gain.setTargetAtTime(v, this.ctx.currentTime, 0.02);
+    if (this.runMaster && this.runCtx) this.runMaster.gain.setTargetAtTime(v, this.runCtx.currentTime, 0.02);
   }
 
   getVolume() {
@@ -117,8 +133,7 @@ class Synth {
 
   /** The nodes of one voice. The octave's pitch is set along with the note's, so the two stay
    *  in step when a line changes note. */
-  private nodes(to: AudioNode): { oscs: OscillatorNode[]; env: GainNode } {
-    const ctx = this.ctx!;
+  private nodes(ctx: AudioContext, to: AudioNode): { oscs: OscillatorNode[]; env: GainNode } {
     const env = ctx.createGain();
     const filter = ctx.createBiquadFilter();
     filter.type = 'lowpass';
@@ -137,7 +152,7 @@ class Synth {
 
   /** Build one live voice, starting at time t on the audio clock. */
   private voice(key: string, freq: number, t: number): Voice {
-    const { oscs, env } = this.nodes(this.master!);
+    const { oscs, env } = this.nodes(this.ctx!, this.master!);
     env.gain.setValueAtTime(0, t);
     env.gain.linearRampToValueAtTime(PEAK, t + ATTACK);
     oscs.forEach((o, i) => {
@@ -186,7 +201,6 @@ class Synth {
     window.dispatchEvent(new Event('ta-stop'));
     this.timers.forEach((t) => clearTimeout(t));
     this.timers = [];
-    if (!this.ctx) return;
     this.stopRun();
     const planned = this.voices.filter((v) => v.planned);
     this.voices = this.voices.filter((v) => !v.planned);
@@ -200,11 +214,12 @@ class Synth {
     const r = this.playing;
     this.playing = null;
     if (!r) return;
-    const t = this.ctx!.currentTime;
+    const t = this.runCtx!.currentTime;
     if (t < r.from) return r.out.disconnect(); // nothing has sounded yet
     // Start a moment ahead: the audio thread may already be past t, and would jump to catch up.
-    r.out.gain.setValueAtTime(1, t + STOP_AHEAD);
-    r.out.gain.linearRampToValueAtTime(0, t + RELEASE);
+    const fade = t + buffer(this.runCtx!) + STOP_AHEAD;
+    r.out.gain.setValueAtTime(1, fade);
+    r.out.gain.linearRampToValueAtTime(0, fade + RELEASE);
     window.setTimeout(() => {
       r.out.disconnect();
       for (const o of r.oscs) {
@@ -215,7 +230,7 @@ class Synth {
           /* an older browser refuses a second stop; it's disconnected anyway */
         }
       }
-    }, RELEASE * 1000 + 150);
+    }, (fade + RELEASE - t) * 1000 + 150);
   }
 
   private kill(v: Voice, release: number) {
@@ -245,19 +260,22 @@ class Synth {
   }
 
   /** Put a whole run of notes on the audio clock at once. The audio thread then plays them
-   *  on time even if the page is busy; timers only move the lights and MIDI. */
-  private run(notes: Planned[], cues: { at: number; f: () => void }[] = []) {
-    const ctx = this.ensure();
+   *  on time even if the page is busy; timers only move the lights and MIDI. Returns how long
+   *  from now the first note is heard, in ms. */
+  private run(notes: Planned[], cues: { at: number; f: () => void }[] = []): number {
+    const ctx = this.ensureRun();
     // Read the clock once: it can move on while this runs, and timers for notes that start
     // together must get equal delays so their events fire in order.
     const now = ctx.currentTime;
-    const base = now + LOOKAHEAD;
-    const ms = (t: number) => Math.max(0, (t - now) * 1000);
+    const base = now + buffer(ctx) + LOOKAHEAD;
+    // The lights wait for the sound to get through the buffer and out of the speaker.
+    const delay = Math.min(0.5, Math.max(buffer(ctx), ctx.outputLatency || 0));
+    const ms = (t: number) => Math.max(0, (t - now + delay) * 1000);
     const out = ctx.createGain();
-    out.connect(this.master!);
+    out.connect(this.runMaster!);
     const run: Run = { out, oscs: [], from: base };
     for (const turns of takeTurns(notes)) {
-      const { oscs, env } = this.nodes(out);
+      const { oscs, env } = this.nodes(ctx, out);
       env.gain.value = 0;
       for (const { key, freq, on, off, release } of turns) {
         const started = base + on / 1000;
@@ -297,24 +315,22 @@ class Synth {
         if (this.playing === run) this.playing = null;
       };
     this.playing = run;
-    for (const c of cues) this.timers.push(window.setTimeout(c.f, Math.max(0, (base + c.at / 1000 - now) * 1000)));
+    for (const c of cues) this.timers.push(window.setTimeout(c.f, ms(base + c.at / 1000)));
+    return ms(base);
   }
 
   /** Play notes one after another (a scale) or together (a chord).
-   *  Returns how long it takes in ms. */
+   *  Returns how long until it ends, in ms. */
   play(freqs: number[], mode: PlayMode, prefix = 'play') {
-    this.ensure();
     this.allOff();
     const notes: Planned[] = [];
     const len = plan(freqs, mode, prefix, 0, notes);
-    this.run(notes);
-    return len;
+    return this.run(notes) + len;
   }
 
   /** Play groups one after another with a pause between (for "compare with 12-note").
    *  onGroup(i) runs as each group starts, and onGroup(-1) when the last one ends. */
   sequence(groups: { freqs: number[]; mode: PlayMode }[], onGroup?: (i: number) => void) {
-    this.ensure();
     this.allOff();
     const notes: Planned[] = [];
     const cues: { at: number; f: () => void }[] = [];
@@ -324,10 +340,18 @@ class Synth {
       t += plan(g.freqs, g.mode, `seq${gi}`, t, notes) + GROUP_GAP;
     });
     if (onGroup) cues.push({ at: t - GROUP_GAP, f: () => onGroup(-1) });
-    this.run(notes, cues);
-    return t - GROUP_GAP;
+    return this.run(notes, cues) + t - GROUP_GAP;
   }
 }
+
+/** Safari reports 'interrupted' after a phone call or another app took the sound. */
+function wake(ctx: AudioContext) {
+  const state = ctx.state as string;
+  if (state === 'suspended' || state === 'interrupted') void ctx.resume();
+}
+
+/** How much sound the browser makes at a time, in seconds. */
+const buffer = (ctx: AudioContext) => ctx.baseLatency || 0;
 
 /** The envelope's level at time t, from its attack and release ramps. */
 export function envAt(v: Pick<Voice, 'started' | 'relAt' | 'relFrom' | 'endsAt'>, t: number): number {

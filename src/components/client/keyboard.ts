@@ -126,7 +126,7 @@ class TuningKeyboard extends HTMLElement {
       const k = this.shown.get(d.key);
       if (k) {
         this.shown.delete(d.key);
-        if (![...this.shown.values()].includes(k)) k.classList.remove('sounding');
+        this.dim(k);
       }
       return;
     }
@@ -150,6 +150,23 @@ class TuningKeyboard extends HTMLElement {
     this.shown.set(d.key, key);
     this.lastShown = key;
     key.classList.add('sounding');
+    this.dimNow();
+  }
+
+  private dimming = new Set<Element>();
+
+  /** Put a playback light out as the next key lights, or a moment later if none does, so a scale
+   *  needs one redraw a note. Each redraw is of the whole keyboard, and on a phone too many of
+   *  them starve the sound. */
+  private dim(k: Element) {
+    if (!this.dimming.size) window.setTimeout(() => this.dimNow(), 12);
+    this.dimming.add(k);
+  }
+
+  private dimNow() {
+    const lit = [...this.shown.values()];
+    for (const k of this.dimming) if (!lit.includes(k)) k.classList.remove('sounding');
+    this.dimming.clear();
   }
 
   disconnectedCallback() {

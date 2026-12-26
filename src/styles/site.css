@@ -66,8 +66,9 @@ h3 { font-size: 1.1rem; margin: 1.25rem 0 .35rem; }
    are drawn at exact positions instead of being snapped to the pixel grid. */
 .kb svg { will-change: transform; }
 .kb, .kb * { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; outline: none; }
-.kb .key polygon { fill: var(--f); transform-box: fill-box; transform-origin: center; transition: fill .06s; }
+.kb .key polygon { fill: var(--f); transform-box: fill-box; transform-origin: center; }
 .kb .key.down polygon, .kb .key.sounding polygon { fill: var(--fd); stroke: rgba(255,255,255,.85); stroke-width: 2; transform: scale(.94); }
+/* No fade on these: each frame of one redraws the whole keyboard, which starved the sound on phones. */
 .kb:not(.kb-piano) .key.down text, .kb:not(.kb-piano) .key.sounding text { fill: #fff; }
 .kb-piano .key.down polygon, .kb-piano .key.sounding polygon { transform: none; stroke: none; }
 .kb .key.ring polygon { stroke: #fff; stroke-width: 3; }

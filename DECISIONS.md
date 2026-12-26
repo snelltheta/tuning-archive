@@ -330,3 +330,14 @@ Choices made where the build spec was silent or left an option open. One line ea
 - **Pressing Play also takes less time,** so a slow phone is less likely to start the first notes late: at a sixth of the computer's speed, 72 EDO took 52 to 65 ms before, against a 60 ms head start.
 - **Stop fades the whole run through one gain** and leaves the voices alone until they're silent. Rewriting a sounding voice's schedule sometimes makes the browser put out one wrong sample, a faint tick: 8 in 440 stops before, none in 440 now.
 - **Keys played by hand are unchanged.** They still use one voice each and still end by rewriting their own fade.
+
+### Second round: the page's drawing starved the sound
+
+- **Steve still heard it after the change above.** This time dropouts were reproduced first: the browser was held to 10% of one processor core and its own count of audio dropouts (`AudioContext.playbackStats`) read over a whole Play, on a phone-sized page.
+- **Cause: lighting the keys.** Playing 72 EDO dropped out 95 times (nearly a second of sound lost), 53 EDO 80 and 31 EDO 59. With the lights off, or the keyboard hidden, 72 EDO had none; hiding only the pitch circle barely helped. Every change to a key redraws the whole keyboard, and the 60 ms colour fade made each change several redraws. Long scales change notes fastest, so they redrew without a break. The build before the first round dropped out 543 times on 72 EDO, so that fix was real but not enough.
+- **Fix 1: one redraw a note.** Keys change colour at once, with no fade, and a key's light goes out in the same redraw that lights the next.
+- **Fix 2: Play has its own AudioContext with a 40 ms buffer** instead of the smallest one, about 10 ms. Keys played by hand keep the smallest, so they still sound at once. This makes two contexts on a page where both are used.
+- **Result:** no dropouts on 31, 53 and 72 EDO in the same test. Buffers of 25, 40, 55 and 80 ms all gave none; 40 leaves some margin for longer stalls on a real phone.
+- **Cost:** Play starts about 0.2 s after the press (it was under 0.1), and Stop goes quiet a little later. 80 ms made that nearly 0.4 s, which seemed too slow.
+- **The lights wait for the sound:** they now allow for the browser's own figure for how long sound takes to reach the speaker, up to half a second, so they should also line up better on Bluetooth.
+- **Noticed, not changed:** the level dips between notes, 3 to 10 dB on 72 EDO, and unevenly, because two notes 17 cents apart partly cancel as one hands over to the next. Shorter scales dip as much or more but far less often. If long scales still sound choppy with no dropouts, this is the next thing to look at.
